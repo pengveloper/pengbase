@@ -48,3 +48,27 @@ CREATE TABLE IF NOT EXISTS meta (
   k TEXT PRIMARY KEY,
   v TEXT NOT NULL
 );
+
+-- 공개 로드맵. 첫 화면 '지금 어디까지'의 항목. 운영자가 관리 화면에서 고친다.
+CREATE TABLE IF NOT EXISTS roadmap (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  lane       TEXT    NOT NULL DEFAULT 'next',   -- doing | next | idea | done
+  label_ko   TEXT    NOT NULL DEFAULT '',       -- 굵게 보이는 앞말 (없어도 됨). 예: PENGBASE
+  label_en   TEXT    NOT NULL DEFAULT '',
+  title_ko   TEXT    NOT NULL,
+  title_en   TEXT    NOT NULL DEFAULT '',
+  sort       INTEGER NOT NULL DEFAULT 0,
+  votes      INTEGER NOT NULL DEFAULT 0,
+  hidden     INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+-- 추천 중복 막기. key 는 (그날의 무작위 값 + IP + 항목) 해시라 IP 를 되돌릴 수 없다.
+-- 추천 수 자체는 roadmap.votes 에 쌓이고, 이 표는 이틀이 지나면 지운다.
+CREATE TABLE IF NOT EXISTS roadmap_votes (
+  item_id INTEGER NOT NULL,
+  key     TEXT    NOT NULL,
+  ts      INTEGER NOT NULL,
+  PRIMARY KEY (item_id, key)
+);

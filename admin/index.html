@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>관리 — PENGBASE</title>
 <link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
-<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=ed67f002">
+<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=0fb4fad3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=02943038">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="sub admin">
@@ -50,9 +50,20 @@
 
   <div class="adm" data-list></div>
   <button class="btn-s btn-s--wide" type="button" data-more hidden>더 보기</button>
+
+  <section class="rmadmin" data-rm hidden aria-labelledby="t-rm">
+    <h2 class="rmadmin__h" id="t-rm">로드맵</h2>
+    <p class="head__p">첫 화면 '지금 어디까지'에 나오는 항목입니다. 다음 차례와 생각만 해둔 것은 물고기 수가 많은 순서로, 같으면 순서 칸의 숫자가 작은 쪽이 위로 갑니다. 끝난 항목은 첫 화면에서 빠집니다.</p>
+    <div class="adm" data-rm-list></div>
+    <form class="arow rmform" data-rm-new>
+      <strong>새 항목</strong>
+      <div class="rmform__grid" data-rm-fields></div>
+      <button class="btn-s btn-s--ink" type="submit">더하기</button>
+    </form>
+  </section>
 </main>
 
 <div class="toast" data-toast role="status" aria-live="polite"></div>
-<script src="../assets/admin.js?v=f08afc06" defer></script>
+<script src="../assets/admin.js?v=29f09e08" defer></script>
 </body>
 </html>

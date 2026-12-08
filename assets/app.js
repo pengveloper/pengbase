@@ -172,6 +172,85 @@
   }
 
   /* ── 한마디 칸: 게시판 최근 글 세 개 ──────────────────────── */
+  /* 로드맵: 서버에 적힌 항목으로 바꾸고, 다음 차례·생각만 해둔 것에 물고기(추천)를 단다.
+     서버에 닿지 못하면 HTML 에 적힌 목록이 그대로 남는다. */
+  (function roadmap() {
+    var box = document.querySelector("[data-roadmap]");
+    if (!box || !window.fetch) return;
+    var en = document.documentElement.lang === "en";
+    var T = en
+      ? { give: "Give a fish", take: "Take back the fish", n: function (v) { return v + (v === 1 ? " fish" : " fish"); }, slow: "Too many taps. Try again in a bit.", fail: "Couldn't send that. Try again." }
+      : { give: "물고기 주기", take: "물고기 거두기", n: function (v) { return "물고기 " + v; }, slow: "너무 자주 눌렀어요. 조금 뒤에 다시 눌러 주세요.", fail: "보내지 못했어요. 다시 눌러 주세요." };
+    var lanes = {};
+    box.querySelectorAll("[data-lane]").forEach(function (ul) { lanes[ul.getAttribute("data-lane")] = ul; });
+    var live = document.createElement("p");
+    live.className = "sr-only"; live.setAttribute("aria-live", "polite");
+    box.appendChild(live);
+
+    var fish = '<svg viewBox="0 0 24 14" width="22" height="13" aria-hidden="true" focusable="false"><path d="M2 7c3.5-5 9.5-6.5 14-3l5-3-1.6 6L21 13l-5-3C11.5 13.5 5.5 12 2 7z" fill="currentColor"/><circle cx="7" cy="6" r="1.1" fill="#0b1d33"/></svg>';
+
+    var paint = function (btn, it) {
+      btn.setAttribute("aria-pressed", it.voted ? "true" : "false");
+      btn.setAttribute("aria-label", (it.voted ? T.take : T.give) + " · " + T.n(it.votes));
+      btn.querySelector(".vote__n").textContent = it.votes;
+    };
+
+    var row = function (it) {
+      var li = document.createElement("li");
+      li.className = "rm";
+      var txt = document.createElement("span");
+      txt.className = "rm__t";
+      var label = (en ? it.label.en : it.label.ko) || "";
+      if (label) { var b = document.createElement("b"); b.textContent = label; txt.appendChild(b); txt.appendChild(document.createTextNode(" ")); }
+      txt.appendChild(document.createTextNode(en ? it.title.en : it.title.ko));
+      li.appendChild(txt);
+      if (it.lane === "next" || it.lane === "idea") {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "vote";
+        btn.innerHTML = fish + '<span class="vote__n"></span>';
+        paint(btn, it);
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          // 먼저 화면을 바꾸고, 서버 답으로 맞춘다
+          var was = { voted: it.voted, votes: it.votes };
+          it.voted = !it.voted; it.votes += it.voted ? 1 : -1;
+          paint(btn, it);
+          if (it.voted) { btn.classList.remove("is-pop"); void btn.offsetWidth; btn.classList.add("is-pop"); }
+          fetch("/api/roadmap/" + it.id + "/vote", { method: "POST", credentials: "same-origin" })
+            .then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }); })
+            .then(function (x) {
+              if (!x.r.ok || !x.d.ok) throw x.r.status === 429 ? "slow" : "fail";
+              it.voted = x.d.voted; it.votes = x.d.votes; paint(btn, it);
+              live.textContent = T.n(it.votes);
+            })
+            .catch(function (e) { it.voted = was.voted; it.votes = was.votes; paint(btn, it); live.textContent = e === "slow" ? T.slow : T.fail; })
+            .then(function () { btn.disabled = false; });
+        });
+        li.appendChild(btn);
+      }
+      return li;
+    };
+
+    fetch("/api/roadmap", { credentials: "same-origin" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.ok || !d.items || !d.items.length) return;
+        var by = { doing: [], next: [], idea: [] };
+        d.items.forEach(function (it) { if (by[it.lane]) by[it.lane].push(it); });
+        Object.keys(by).forEach(function (k) {
+          var ul = lanes[k];
+          if (!ul || !by[k].length) return;
+          ul.textContent = "";
+          by[k].forEach(function (it) { ul.appendChild(row(it)); });
+        });
+        box.classList.add("is-live");
+        var hint = document.querySelector("[data-roadmap-hint]");
+        if (hint) hint.hidden = false;
+      })
+      .catch(function () {});
+  })();
+
   (function peek() {
     var ul = document.querySelector("[data-peek]");
     if (!ul || !window.fetch) return;

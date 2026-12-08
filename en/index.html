@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="../assets/art/head-512.webp?v=1f0abb49">
-<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=ed67f002">
+<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=0fb4fad3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=02943038">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="home">
@@ -86,28 +86,29 @@
       <div class="head">
         <h2 class="head__h f-display" id="t-now">Where things stand</h2>
         <p class="head__p">Nothing hidden. If something stalled, it says so.</p>
+        <p class="board__hint" data-roadmap-hint hidden>Toss a fish at anything up next or in ideas. The ones with the most fish move to the top.</p>
       </div>
 
-      <div class="board">
+      <div class="board" data-roadmap>
         <section class="lane lane--on" aria-labelledby="l1">
           <h3 class="lane__h" id="l1"><span class="lamp" aria-hidden="true"></span>Working on</h3>
-          <ul class="lane__l">
-            <li><b>PENGBASE</b> opening the board and the English pages</li>
+          <ul class="lane__l" data-lane="doing">
+            <li><b>PENGBASE</b> adding roadmap votes and a changelog</li>
             <li><b>Glim</b> look-and-ask apps for Rokid Glasses</li>
             <li><b>Pengssaem</b> adding topics and polishing the English edition</li>
           </ul>
         </section>
         <section class="lane lane--next" aria-labelledby="l2">
           <h3 class="lane__h" id="l2"><span class="lamp" aria-hidden="true"></span>Up next</h3>
-          <ul class="lane__l">
-            <li>Upvotes on roadmap posts</li>
-            <li>A page that collects what changed</li>
-            <li>Reorder the roadmap by votes</li>
+          <ul class="lane__l" data-lane="next">
+            <li>A page that collects what changed, with RSS</li>
+            <li>Upvotes on board posts too</li>
+            <li>Move Glim under the PENGBASE address</li>
           </ul>
         </section>
         <section class="lane lane--idea" aria-labelledby="l3">
           <h3 class="lane__h" id="l3"><span class="lamp" aria-hidden="true"></span>Just ideas</h3>
-          <ul class="lane__l">
+          <ul class="lane__l" data-lane="idea">
             <li>One account across everything I build</li>
             <li>A weekly work update by email</li>
             <li>More penguins living at the base</li>
@@ -303,6 +304,6 @@
   </div>
 </footer>
 
-<script src="../assets/app.js?v=d3c2f6c0" defer></script>
+<script src="../assets/app.js?v=a9624210" defer></script>
 </body>
 </html>

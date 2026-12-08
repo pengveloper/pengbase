@@ -150,6 +150,74 @@
     api("PATCH", "/api/admin/comments/" + cid, body).then(function (r) { toast(r.ok ? msg : (r.message || "바꾸지 못했습니다.")); openDetail(pid, el); });
   }
 
+  /* 로드맵 */
+  var LANES = { doing: "손대는 중", next: "다음 차례", idea: "생각만 해둔 것", done: "끝남" };
+  function rmFields(box, it) {
+    var F = {};
+    var add = function (key, label, el) {
+      var w = h("label", "rmf rmf--" + key); w.appendChild(h("span", "rmf__l", label)); w.appendChild(el); box.appendChild(w); F[key] = el;
+    };
+    var lane = select(LANES, it.lane || "next"); add("lane", "자리", lane);
+    var inp = function (v, max, ph) { var i = h("input", "inp inp--sm"); i.value = v || ""; i.maxLength = max; if (ph) i.placeholder = ph; return i; };
+    add("label_ko", "앞말 (한국어)", inp(it.label && it.label.ko, 30, "예: 펭쌤"));
+    add("title_ko", "내용 (한국어)", inp(it.title && it.title.ko, 120));
+    add("label_en", "앞말 (영어)", inp(it.label && it.label.en, 30, "e.g. Pengssaem"));
+    add("title_en", "내용 (영어)", inp(it.title && it.title.en, 160));
+    var sort = inp(String(it.sort || 0), 4); sort.type = "number"; sort.inputMode = "numeric"; add("sort", "순서", sort);
+    return F;
+  }
+  function rmValues(F) {
+    var o = {};
+    Object.keys(F).forEach(function (k) { o[k] = k === "sort" ? parseInt(F[k].value, 10) || 0 : F[k].value.trim(); });
+    return o;
+  }
+  function rmLoad() {
+    var box = $("[data-rm-list]");
+    api("GET", "/api/admin/roadmap").then(function (r) {
+      box.innerHTML = "";
+      if (!r.ok) { box.appendChild(h("p", "note note--err", r.message || "불러오지 못했습니다.")); return; }
+      if (!r.items.length) box.appendChild(h("p", "note note--empty", "항목이 없습니다."));
+      r.items.forEach(function (it) {
+        var row = h("div", "arow rmrow" + (it.hidden ? " is-hidden" : ""));
+        var grid = h("div", "rmform__grid"); row.appendChild(grid);
+        var F = rmFields(grid, it);
+        var bar = h("div", "arow__bar");
+        bar.appendChild(h("span", "rmrow__v", "물고기 " + it.votes));
+        var save = btn("저장", "btn-s--ink"), hide = btn(it.hidden ? "다시 보이기" : "숨기기"), del = btn("지우기", "btn-s--danger");
+        save.addEventListener("click", function () {
+          var v = rmValues(F);
+          if (!v.title_ko) { toast("한국어 내용을 적어 주세요."); return; }
+          api("PATCH", "/api/admin/roadmap/" + it.id, v).then(function (x) { toast(x.ok ? "저장했습니다." : (x.message || "저장하지 못했습니다.")); if (x.ok) rmLoad(); });
+        });
+        hide.addEventListener("click", function () {
+          api("PATCH", "/api/admin/roadmap/" + it.id, { hidden: !it.hidden }).then(function (x) { toast(x.ok ? (it.hidden ? "다시 보이게 했습니다." : "숨겼습니다.") : (x.message || "바꾸지 못했습니다.")); rmLoad(); });
+        });
+        var armed = false;
+        del.addEventListener("click", function () {
+          if (!armed) { armed = true; del.textContent = "한 번 더 누르면 지웁니다"; setTimeout(function () { armed = false; del.textContent = "지우기"; }, 3000); return; }
+          api("DELETE", "/api/admin/roadmap/" + it.id).then(function (x) { toast(x.ok ? "지웠습니다." : (x.message || "지우지 못했습니다.")); rmLoad(); });
+        });
+        [save, hide, del].forEach(function (b) { bar.appendChild(b); });
+        row.appendChild(bar);
+        box.appendChild(row);
+      });
+    });
+  }
+  function rmSetup() {
+    var form = $("[data-rm-new]"), F = rmFields($("[data-rm-fields]"), { lane: "next" });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = rmValues(F);
+      if (!v.title_ko) { toast("한국어 내용을 적어 주세요."); return; }
+      api("POST", "/api/admin/roadmap", v).then(function (x) {
+        toast(x.ok ? "더했습니다." : (x.message || "더하지 못했습니다."));
+        if (x.ok) { ["label_ko", "title_ko", "label_en", "title_en"].forEach(function (k) { F[k].value = ""; }); rmLoad(); }
+      });
+    });
+    $("[data-rm]").hidden = false;
+    rmLoad();
+  }
+
   /* 시작: 관리자 확인 */
   api("GET", "/api/admin/me").then(function (r) {
     var state = $("[data-state]");
@@ -158,6 +226,7 @@
     state.textContent = "글 제목을 누르면 본문과 댓글을 고칠 수 있습니다.";
     $("[data-tools]").hidden = false;
     load(true);
+    rmSetup();
   });
   $("[data-a-vis]").addEventListener("change", function (e) { f.vis = e.target.value; load(true); });
   $("[data-a-status]").addEventListener("change", function (e) { f.status = e.target.value; load(true); });

@@ -8,6 +8,8 @@
  *   POST   /api/posts/:id/delete      글쓴이가 지우기 (삭제 키 또는 비밀번호)
  *   POST   /api/comments/:id/delete   댓글 쓴 사람이 지우기
  *   GET    /api/config                화면이 쓰는 공개 설정 (Turnstile 사이트 키)
+ *   GET    /api/roadmap               공개 로드맵과 내가 추천한 항목
+ *   POST   /api/roadmap/:id/vote      추천 / 추천 취소 (같은 사람은 하루에 한 번)
  *
  * 관리자 (Cloudflare Access 뒤에 있고, 여기서도 Access 토큰을 다시 검증한다)
  *   GET    /api/admin/me
@@ -17,6 +19,10 @@
  *   POST   /api/admin/posts/:id/comments   운영자 댓글
  *   PATCH  /api/admin/comments/:id    본문·숨김
  *   DELETE /api/admin/comments/:id
+ *   GET    /api/admin/roadmap         숨긴 항목까지
+ *   POST   /api/admin/roadmap         항목 더하기
+ *   PATCH  /api/admin/roadmap/:id     고치기·옮기기·숨기기
+ *   DELETE /api/admin/roadmap/:id
  *
  * 환경 값 (Pages 프로젝트 설정)
  *   DB                  D1 바인딩
@@ -37,7 +43,8 @@ const PAGE = 20;
 const LIMIT = {
   title: [2, 80], body: [2, 4000], comment: [1, 1000], nickname: [0, 20], password: [4, 64]
 };
-const THROTTLE = { post: [3, 600], comment: [10, 600], delete: [20, 600] }; // [횟수, 초]
+const THROTTLE = { post: [3, 600], comment: [10, 600], delete: [20, 600], vote: [40, 600] }; // [횟수, 초]
+const LANES = ["doing", "next", "idea", "done"];
 const DEFAULT_SITEKEY = "0x4AAAAAAGlphPvG7wZAJBpx"; // Turnstile 사이트 키 (공개 값)
 const DEFAULT_TEAM = "round-rain-6aef.cloudflareaccess.com"; // Zero Trust 팀 도메인 (공개 값)
 const DEFAULT_AUD = "";
@@ -135,6 +142,23 @@ async function throttled(db, request, action) {
     db.prepare("DELETE FROM throttle WHERE ts < ?").bind(t - 86400)
   ]);
   return false;
+}
+
+/* ── 로드맵 ────────────────────────────────────────────────── */
+function roadmapItem(r, voted) {
+  return {
+    id: r.id, lane: r.lane, votes: r.votes, sort: r.sort,
+    label: { ko: r.label_ko, en: r.label_en }, title: { ko: r.title_ko, en: r.title_en || r.title_ko },
+    ...(voted !== undefined ? { voted } : {}), ...(r._admin ? { hidden: !!r.hidden } : {})
+  };
+}
+const LANE_ORDER = "CASE lane WHEN 'doing' THEN 0 WHEN 'next' THEN 1 WHEN 'idea' THEN 2 ELSE 3 END";
+async function voterKeys(db, request, ids) {
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  const base = await sha256((await daySalt(db)) + "|" + ip + "|vote");
+  const out = {};
+  for (const id of ids) out[id] = await sha256(base + "|" + id);
+  return out;
 }
 
 /* ── Turnstile ─────────────────────────────────────────────── */
@@ -283,6 +307,44 @@ export async function onRequest(context) {
       return await admin(db, request, url, path, m, who);
     }
 
+    /* ── 공개: 로드맵 ── */
+    if (path === "/api/roadmap" && m === "GET") {
+      const rows = (await db.prepare(
+        `SELECT * FROM roadmap WHERE hidden = 0 AND lane != 'done' ORDER BY ${LANE_ORDER}, CASE WHEN lane = 'doing' THEN 0 ELSE -votes END, sort, id`
+      ).all()).results || [];
+      const keys = await voterKeys(db, request, rows.map((r) => r.id));
+      const list = Object.values(keys);
+      const mine = new Set();
+      if (list.length) {
+        const got = await db.prepare(`SELECT item_id FROM roadmap_votes WHERE key IN (${list.map(() => "?").join(",")})`).bind(...list).all();
+        (got.results || []).forEach((g) => mine.add(g.item_id));
+      }
+      return json({ ok: true, items: rows.map((r) => roadmapItem(r, mine.has(r.id))) });
+    }
+    let rv = path.match(/^\/api\/roadmap\/(\d+)\/vote$/);
+    if (rv && m === "POST") {
+      const item = await db.prepare("SELECT * FROM roadmap WHERE id = ? AND hidden = 0 AND lane IN ('next', 'idea')").bind(+rv[1]).first();
+      if (!item) return fail(404, "not_found", "없는 항목입니다.");
+      if (await throttled(db, request, "vote")) return fail(429, "slow_down", "조금 뒤에 다시 눌러 주세요.");
+      const key = (await voterKeys(db, request, [item.id]))[item.id];
+      const t = now();
+      const had = await db.prepare("SELECT 1 FROM roadmap_votes WHERE item_id = ? AND key = ?").bind(item.id, key).first();
+      if (had) {
+        await db.batch([
+          db.prepare("DELETE FROM roadmap_votes WHERE item_id = ? AND key = ?").bind(item.id, key),
+          db.prepare("UPDATE roadmap SET votes = MAX(0, votes - 1) WHERE id = ?").bind(item.id)
+        ]);
+      } else {
+        await db.batch([
+          db.prepare("INSERT OR IGNORE INTO roadmap_votes (item_id, key, ts) VALUES (?, ?, ?)").bind(item.id, key, t),
+          db.prepare("UPDATE roadmap SET votes = votes + 1 WHERE id = ?").bind(item.id),
+          db.prepare("DELETE FROM roadmap_votes WHERE ts < ?").bind(t - 2 * 86400)
+        ]);
+      }
+      const after = await db.prepare("SELECT votes FROM roadmap WHERE id = ?").bind(item.id).first();
+      return json({ ok: true, voted: !had, votes: after.votes });
+    }
+
     /* ── 공개 ── */
     if (path === "/api/posts" && m === "GET") {
       return json(await listPosts(db, url, false), 200, { "cache-control": "no-store" });
@@ -379,6 +441,51 @@ async function admin(db, request, url, path, m, who) {
   if (path === "/api/admin/me") return json({ ok: true, email: who });
 
   if (path === "/api/admin/posts" && m === "GET") return json(await listPosts(db, url, true));
+
+  /* 로드맵 */
+  if (path === "/api/admin/roadmap" && m === "GET") {
+    const rows = (await db.prepare(`SELECT * FROM roadmap ORDER BY ${LANE_ORDER}, sort, id`).all()).results || [];
+    return json({ ok: true, items: rows.map((r) => roadmapItem({ ...r, _admin: true })) });
+  }
+  const roadmapFields = (b, sets, args) => {
+    if (b.lane !== undefined) { if (!LANES.includes(b.lane)) return "lane"; sets.push("lane = ?"); args.push(b.lane); }
+    for (const k of ["label_ko", "label_en"]) if (b[k] !== undefined) { sets.push(`${k} = ?`); args.push(clean(b[k], 30)); }
+    if (b.title_ko !== undefined) { const v = clean(b.title_ko, 120); if (!v) return "title"; sets.push("title_ko = ?"); args.push(v); }
+    if (b.title_en !== undefined) { sets.push("title_en = ?"); args.push(clean(b.title_en, 160)); }
+    if (b.sort !== undefined) { sets.push("sort = ?"); args.push(Math.max(-999, Math.min(999, parseInt(b.sort, 10) || 0))); }
+    if (b.hidden !== undefined) { sets.push("hidden = ?"); args.push(b.hidden ? 1 : 0); }
+    if (b.votes !== undefined) { sets.push("votes = ?"); args.push(Math.max(0, parseInt(b.votes, 10) || 0)); }
+    return null;
+  };
+  if (path === "/api/admin/roadmap" && m === "POST") {
+    const b = await readJson(request);
+    if (!b || !clean(b.title_ko, 120)) return fail(400, "title", "한국어 제목을 적어 주세요.");
+    const t = now();
+    const r = await db.prepare(
+      "INSERT INTO roadmap (lane, label_ko, label_en, title_ko, title_en, sort, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?) RETURNING id"
+    ).bind(LANES.includes(b.lane) ? b.lane : "next", clean(b.label_ko, 30), clean(b.label_en, 30), clean(b.title_ko, 120),
+      clean(b.title_en, 160), parseInt(b.sort, 10) || 0, t, t).first();
+    return json({ ok: true, id: r.id }, 201);
+  }
+  let rm = path.match(/^\/api\/admin\/roadmap\/(\d+)$/);
+  if (rm && m === "PATCH") {
+    const b = await readJson(request);
+    if (!b) return fail(400, "bad_request", "보낸 내용을 읽지 못했습니다.");
+    const sets = [], args = [];
+    const bad = roadmapFields(b, sets, args);
+    if (bad) return fail(400, bad, "값을 확인해 주세요.");
+    if (!sets.length) return fail(400, "nothing", "바꿀 것이 없습니다.");
+    sets.push("updated_at = ?"); args.push(now());
+    await db.prepare(`UPDATE roadmap SET ${sets.join(", ")} WHERE id = ?`).bind(...args, +rm[1]).run();
+    return json({ ok: true });
+  }
+  if (rm && m === "DELETE") {
+    await db.batch([
+      db.prepare("DELETE FROM roadmap_votes WHERE item_id = ?").bind(+rm[1]),
+      db.prepare("DELETE FROM roadmap WHERE id = ?").bind(+rm[1])
+    ]);
+    return json({ ok: true });
+  }
 
   let mm = path.match(/^\/api\/admin\/posts\/(\d+)$/);
   if (mm && m === "GET") {

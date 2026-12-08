@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="assets/art/head-512.webp?v=1f0abb49">
-<link rel="preload" href="assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=ed67f002">
+<link rel="preload" href="assets/fonts/bagel-sub.woff2?v=0fb4fad3" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=02943038">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="home">
@@ -86,28 +86,29 @@
       <div class="head">
         <h2 class="head__h f-display" id="t-now">지금 어디까지</h2>
         <p class="head__p">숨기지 않고 적습니다. 멈춘 것도 멈췄다고 적습니다.</p>
+        <p class="board__hint" data-roadmap-hint hidden>다음 차례와 생각만 해둔 것에는 물고기를 줄 수 있어요. 물고기를 많이 받은 것부터 위로 올라갑니다.</p>
       </div>
 
-      <div class="board">
+      <div class="board" data-roadmap>
         <section class="lane lane--on" aria-labelledby="l1">
           <h3 class="lane__h" id="l1"><span class="lamp" aria-hidden="true"></span>손대는 중</h3>
-          <ul class="lane__l">
-            <li><b>PENGBASE</b> 게시판과 영문 페이지를 여는 중입니다</li>
+          <ul class="lane__l" data-lane="doing">
+            <li><b>PENGBASE</b> 로드맵 추천과 바뀐 것 모아 보기를 붙이는 중</li>
             <li><b>Glim</b> 로키드 글래스에서 보고 묻는 앱</li>
             <li><b>펭쌤</b> 주제를 더 넣고 영어판을 다듬는 중</li>
           </ul>
         </section>
         <section class="lane lane--next" aria-labelledby="l2">
           <h3 class="lane__h" id="l2"><span class="lamp" aria-hidden="true"></span>다음 차례</h3>
-          <ul class="lane__l">
-            <li>로드맵 글에 추천 누르기</li>
-            <li>바뀐 것을 모아 보는 자리</li>
-            <li>추천 순으로 로드맵 순서 바꾸기</li>
+          <ul class="lane__l" data-lane="next">
+            <li>바뀐 것을 모아 보는 자리와 RSS</li>
+            <li>게시판 글에도 추천 누르기</li>
+            <li>Glim 을 펭베이스 주소로 옮기기</li>
           </ul>
         </section>
         <section class="lane lane--idea" aria-labelledby="l3">
           <h3 class="lane__h" id="l3"><span class="lamp" aria-hidden="true"></span>생각만 해둔 것</h3>
-          <ul class="lane__l">
+          <ul class="lane__l" data-lane="idea">
             <li>만든 것들을 한 계정으로 묶기</li>
             <li>주마다 한 통씩 보내는 작업 소식</li>
             <li>기지에 사는 펭귄 식구 늘리기</li>
@@ -305,6 +306,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=d3c2f6c0" defer></script>
+<script src="assets/app.js?v=a9624210" defer></script>
 </body>
 </html>
