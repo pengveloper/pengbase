@@ -1,0 +1,30 @@
+#!/bin/sh
+# 새로 넣는 파일 이름과 줄에 도구 표기가 있으면 커밋을 멈춘다.
+# 켜기: git config core.hooksPath tools/hooks
+
+root=$(git rev-parse --show-toplevel) || exit 1
+. "$root/tools/hooks/marks.sh"
+
+bad=0
+
+names=$(git diff --cached --name-only --diff-filter=ACR | grep -Ei "$NAME_MARKS")
+if [ -n "$names" ]; then
+  echo "커밋을 멈췄습니다: 파일 이름에 도구 이름이 들어 있습니다." >&2
+  printf '%s\n' "$names" | sed 's/^/  /' >&2
+  bad=1
+fi
+
+# 추가되는 줄만 본다. 이 폴더는 검사 목록 자체가 있어서 뺀다.
+lines=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude)tools/hooks/*' \
+  | grep -E '^\+[^+]' | grep -Ei "$LINE_MARKS")
+if [ -n "$lines" ]; then
+  echo "커밋을 멈췄습니다: 넣지 않기로 한 표기가 들어가는 줄이 있습니다." >&2
+  printf '%s\n' "$lines" | cut -c1-160 | sed 's/^/  /' >&2
+  bad=1
+fi
+
+if [ "$bad" -ne 0 ]; then
+  echo "고친 뒤 다시 커밋하세요. (CONTRIBUTING.md 참고)" >&2
+  exit 1
+fi
+exit 0

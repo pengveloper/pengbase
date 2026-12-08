@@ -65,6 +65,13 @@
 /light/
   Cache-Control: public, max-age=300
 
+# ── 개인정보처리방침 ────────────────────────
+/privacy/*
+  Permissions-Policy: camera=(), microphone=()
+
+/privacy/
+  Cache-Control: public, max-age=3600
+
 # ── 큐노트 소개 ──────────────────────────────
 /cuenote/*
   Permissions-Policy: camera=(), microphone=()
