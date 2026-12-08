@@ -3,7 +3,7 @@
 /* ──────────────────────────────────────────────────────────────
    펭베이스 — 눈밭 위의 기지.
    밝은 바탕에 짙은 남색 글씨, 오로라 한 줄기.
-   오드유닛(어두운 사업자 페이지)과 일부러 다르게 간다.
+   다른 사이트들과 겹치지 않게 밝은 쪽으로 간다.
    ────────────────────────────────────────────────────────────── */
 
 :root{
@@ -64,10 +64,13 @@ b,strong{ font-weight:700; color:var(--ink); }
 .top__in{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4);
   min-height:58px; }
 
-.mark{ display:inline-flex; align-items:center; gap:var(--s2);
-  color:var(--ink); text-decoration:none; font-weight:800; letter-spacing:-.03em; }
-.mark__ico{ color:var(--sky); flex:none; }
-.mark__txt{ font-size:18px; }
+.mark{ display:inline-flex; align-items:center; gap:10px;
+  color:var(--ink); text-decoration:none; }
+.mark__ico{ width:34px; height:34px; border-radius:50%; flex:none;
+  background:#dbe8f3; }
+.mark__w{ display:flex; flex-direction:column; line-height:1.05; }
+.mark__en{ font-size:16.5px; font-weight:800; letter-spacing:.09em; }
+.mark__ko{ font-size:10.5px; letter-spacing:.14em; color:var(--ink3); font-weight:600; }
 
 .nav{ display:flex; gap:var(--s3); font-size:14px; }
 .nav a{ color:var(--ink2); text-decoration:none; padding:var(--s1) 0; border-bottom:2px solid transparent; }
@@ -76,21 +79,18 @@ b,strong{ font-weight:700; color:var(--ink); }
 @media (max-width:560px){ .nav a:nth-child(3){ display:none; } }
 
 /* ── 첫 화면 ─────────────────────────────────────────────────── */
-.hero{ position:relative; padding:var(--s7) 0 var(--s6); overflow:hidden; }
-.hero__snow{
-  position:absolute; inset:auto 0 0 0; height:62%; z-index:0; pointer-events:none;
-  background:
-    radial-gradient(120% 90% at 18% 110%, rgba(120,200,255,.30), transparent 62%),
-    radial-gradient(110% 80% at 82% 115%, rgba(160,255,215,.26), transparent 60%),
-    radial-gradient(90% 70% at 50% 125%, rgba(255,200,130,.20), transparent 64%);
-  filter:blur(6px);
-  /* 구역 끝에서 딱 잘리면 가로줄처럼 보인다. 아래로 갈수록 사라지게 한다. */
-  -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);
-  mask-image:linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);
-  animation:drift 26s ease-in-out infinite alternate;
+.hero{ padding:var(--s5) 0 var(--s6); }
+
+.hero__in{ display:grid; gap:var(--s4); align-items:center; }
+.hero__art{ display:block; }
+.hero__art img{ width:100%; height:auto; border-radius:var(--r-lg); }
+
+/* 넓어지면 글과 그림을 나란히. 겹치지 않으니 글씨가 늘 또렷하다. */
+@media (min-width:880px){
+  .hero{ padding:var(--s6) 0 var(--s7); }
+  .hero__in{ grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:var(--s6); }
+  .hero__txt{ order:-1; }
 }
-@keyframes drift{ from{ transform:translate3d(-2%,0,0) } to{ transform:translate3d(2%,-3%,0) } }
-.hero .wrap{ position:relative; z-index:1; }
 
 .eyebrow{
   margin:0 0 var(--s3); font-family:var(--mono); font-size:12.5px; letter-spacing:.06em;
@@ -191,11 +191,17 @@ b,strong{ font-weight:700; color:var(--ink); }
 
 /* ── 꼬리말 ─────────────────────────────────────────────────── */
 .foot{ padding:var(--s6) 0 var(--s7); border-top:1px solid var(--line2); }
-.foot__in{ max-width:62ch; }
-.foot__p{ margin:0 0 var(--s3); font-size:14.5px; color:var(--ink2); }
-.foot__p--dim{ color:var(--ink3); }
-.foot__meta{ margin:var(--s4) 0 0; font-family:var(--mono); font-size:13px;
+.foot__in{ display:flex; align-items:center; gap:var(--s4); }
+.foot__ico{ width:44px; height:44px; border-radius:50%; flex:none; background:#dbe8f3; }
+.foot__p{ margin:0 0 var(--s2); font-size:14.5px; color:var(--ink2); }
+.foot__meta{ margin:0; font-family:var(--mono); font-size:13px;
   display:flex; gap:var(--s3); align-items:center; color:var(--ink3); }
+
+/* ── 구역 옆에 서 있는 펭귄 ─────────────────────────────────── */
+.logz-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s4); }
+.peng{ flex:none; height:auto; }
+.peng--log{ width:clamp(96px,16vw,160px); margin-bottom:var(--s3); }
+@media (max-width:640px){ .peng--log{ display:none; } }
 
 /* ── 들어오며 떠오름 (JS 있을 때만) ───────────────────────────── */
 .js .reveal{ opacity:0; transform:translateY(14px); }
@@ -206,14 +212,13 @@ b,strong{ font-weight:700; color:var(--ink); }
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
   *,*::before,*::after{ animation:none !important; transition:none !important; }
-  .hero__snow{ animation:none !important; }
   .js .reveal{ opacity:1 !important; transform:none !important; }
   .btn:hover,.card:hover,.way:hover{ transform:none !important; }
 }
 
 /* ── 인쇄 ───────────────────────────────────────────────────── */
 @media print{
-  .top,.skip,.hero__snow,.hero__cta{ display:none !important; }
+  .top,.skip,.hero__cta{ display:none !important; }
   body{ background:#fff; color:#000; font-size:11pt; }
   .sec,.hero{ padding:12pt 0; }
   .sec--tint{ background:#fff; }
