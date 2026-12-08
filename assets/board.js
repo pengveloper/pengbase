@@ -20,6 +20,8 @@
       commentPh: "댓글을 적어 주세요", send: "올리기", sending: "올리는 중…", posted: "올렸습니다.",
       keyTitle: "삭제 키를 받아 두세요", keyText: "이 글을 지울 때 필요합니다. 다시 보여 드리지 않으니 어딘가에 적어 두세요.",
       copy: "복사", copied: "복사했습니다", close: "닫기", edited: "수정됨",
+      fishGive: "물고기 주기", fishGiven: "물고기 줬어요", fishTake: "물고기 거두기", fishN: function (n) { return "물고기 " + n; },
+      fishHint: "공감하거나 나도 원하면 물고기를 주세요. 많이 받은 글부터 살펴봅니다.",
       err: { title: "제목은 2자에서 80자 사이로 적어 주세요.", body: "본문 길이를 확인해 주세요.", nickname: "이름은 20자까지입니다.",
         password: "비밀번호는 4자 이상으로 정해 주세요.", turnstile: "사람인지 확인하지 못했습니다. 확인 칸을 다시 눌러 주세요.",
         slow_down: "조금 뒤에 다시 써 주세요.", wrong_secret: "삭제 키나 비밀번호가 맞지 않습니다.",
@@ -30,7 +32,7 @@
     en: {
       kinds: { wish: "Wish", idea: "Idea", bug: "Bug report", chat: "Just saying" },
       services: { pengbase: "PENGBASE", pengssaem: "Pengssaem", pengzip: "Pengzip", wavrel: "Wavrel", cuenote: "CueNote",
-        glim: "Glim", glasses: "Beyond the Lens", light: "Ceiling Mood Light", seoul: "Seoul Survivor", etc: "Other" },
+        glim: "Glim", glasses: "Beyond the Lens", light: "Ceiling Light", seoul: "Seoul Survivor", etc: "Other" },
       status: { seen: "Seen", doing: "In progress", done: "Done" },
       anon: "Anonymous penguin", admin: "Maintainer", pinned: "Pinned", comments: "comments",
       empty: "No posts yet. Be the first to leave one.", emptyFilter: "No posts match these filters.",
@@ -39,6 +41,8 @@
       commentPh: "Write a comment", send: "Post", sending: "Posting…", posted: "Posted.",
       keyTitle: "Keep your delete key", keyText: "You need it to delete this post. We won't show it again, so save it somewhere.",
       copy: "Copy", copied: "Copied", close: "Close", edited: "edited",
+      fishGive: "Give a fish", fishGiven: "Fish given", fishTake: "Take back the fish", fishN: function (n) { return n + " fish"; },
+      fishHint: "Agree or want this too? Give it a fish. Posts with the most fish get looked at first.",
       err: { title: "Titles need 2 to 80 characters.", body: "Please check the length of your text.", nickname: "Names can be up to 20 characters.",
         password: "Passwords need at least 4 characters.", turnstile: "We couldn't confirm you're human. Please tick the check again.",
         slow_down: "You're posting quickly. Please try again in a bit.", wrong_secret: "That delete key or password doesn't match.",
@@ -180,9 +184,10 @@
 
   /* ── 목록 ──────────────────────────────────────────────────── */
   var view = $("[data-view]");
-  var filters = { kind: "", service: "", status: "", q: "" };
+  var filters = { kind: "", service: "", status: "", q: "", sort: "" };
   var page = 1;
 
+  var FISH = '<svg viewBox="0 0 24 14" width="20" height="12" aria-hidden="true" focusable="false"><path d="M2 7c3.5-5 9.5-6.5 14-3l5-3-1.6 6L21 13l-5-3C11.5 13.5 5.5 12 2 7z" fill="currentColor"/><circle cx="7" cy="6" r="1.1" fill="#fff"/></svg>';
   function postCard(p) {
     var a = h("a", "post" + (p.pinned ? " is-pinned" : ""));
     a.href = "#p" + p.id;
@@ -199,6 +204,7 @@
     meta.appendChild(h("span", "", p.nickname || T.anon));
     meta.appendChild(h("span", "", ago(p.created)));
     if (p.comments) meta.appendChild(h("span", "post__cc", (L === "ko" ? T.comments + " " + p.comments : p.comments + " " + T.comments)));
+    if (p.votes) { var fs = h("span", "post__fish" + (p.voted ? " is-mine" : "")); fs.innerHTML = FISH; fs.appendChild(h("span", "", String(p.votes))); fs.setAttribute("aria-label", T.fishN(p.votes)); meta.appendChild(fs); }
     a.appendChild(meta);
     return a;
   }
@@ -235,6 +241,37 @@
     });
   }
 
+
+  function fishButton(p) {
+    var box = h("div", "rfish");
+    var b = h("button", "rfish__b"); b.type = "button";
+    b.innerHTML = FISH.replace('width="20" height="12"', 'width="30" height="18"');
+    var lab = h("span", "rfish__l"), n = h("span", "rfish__n");
+    b.appendChild(lab); b.appendChild(n);
+    var live = h("span", "sr"); live.setAttribute("aria-live", "polite");
+    var paint = function () {
+      b.setAttribute("aria-pressed", p.voted ? "true" : "false");
+      lab.textContent = p.voted ? T.fishGiven : T.fishGive;
+      n.textContent = p.votes || 0;
+      b.setAttribute("aria-label", (p.voted ? T.fishTake : T.fishGive) + " · " + T.fishN(p.votes || 0));
+    };
+    paint();
+    b.addEventListener("click", function () {
+      if (b.disabled) return;
+      b.disabled = true;
+      var was = { voted: p.voted, votes: p.votes || 0 };
+      p.voted = !p.voted; p.votes = was.votes + (p.voted ? 1 : -1); paint();
+      if (p.voted) { b.classList.remove("is-pop"); void b.offsetWidth; b.classList.add("is-pop"); }
+      api("POST", "/api/posts/" + p.id + "/vote").then(function (r) {
+        if (!r.ok) { p.voted = was.voted; p.votes = was.votes; paint(); live.textContent = errText(r); }
+        else { p.voted = r.voted; p.votes = r.votes; paint(); live.textContent = T.fishN(r.votes); }
+        b.disabled = false;
+      });
+    });
+    box.appendChild(b); box.appendChild(h("p", "rfish__p", T.fishHint)); box.appendChild(live);
+    return box;
+  }
+
   /* ── 글 하나 ───────────────────────────────────────────────── */
   function renderPost(id) {
     root.classList.add("is-reading");
@@ -262,6 +299,7 @@
       if (p.updated > p.created + 60) meta.appendChild(h("span", "", T.edited));
       art.appendChild(meta);
       art.appendChild(h("div", "read__body", p.body));
+      art.appendChild(fishButton(p));
       art.appendChild(deleteControl("posts", p.id, function () { location.hash = ""; }));
       view.appendChild(art);
       document.title = p.title + " — PENGBASE";
@@ -358,7 +396,7 @@
       if (location.hash) location.hash = ""; else renderList(true);
     });
   });
-  [["[data-f-service]", "service"], ["[data-f-status]", "status"]].forEach(function (pair) {
+  [["[data-f-service]", "service"], ["[data-f-status]", "status"], ["[data-f-sort]", "sort"]].forEach(function (pair) {
     var el = $(pair[0]);
     if (el) el.addEventListener("change", function () { filters[pair[1]] = el.value; if (location.hash) location.hash = ""; else renderList(true); });
   });

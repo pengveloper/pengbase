@@ -55,7 +55,7 @@
     meta.appendChild(h("span", "chip chip--svc", SERVICES[p.service]));
     if (p.hidden) meta.appendChild(h("span", "chip chip--bug", "숨김"));
     if (p.pinned) meta.appendChild(h("span", "chip chip--pin", "고정"));
-    meta.appendChild(h("span", "", (p.nickname || "익명") + " · " + when(p.created) + " · 댓글 " + p.comments));
+    meta.appendChild(h("span", "", (p.nickname || "익명") + " · " + when(p.created) + " · 댓글 " + p.comments + " · 물고기 " + (p.votes || 0)));
     head.appendChild(meta);
     box.appendChild(head);
 

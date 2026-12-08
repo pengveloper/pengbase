@@ -2,6 +2,30 @@
  "_": "작업 일지. 위가 최신. tools/build_changes.py 가 /changes/, /en/changes/, feed.xml, en/feed.xml 과 첫 화면의 최근 일지를 굽는다.",
  "items": [
   {
+   "id": "2026-12-08-post-fish",
+   "date": "2026-12-08",
+   "ko": {
+    "title": "게시판 글에도 물고기를 줄 수 있습니다",
+    "body": "공감하거나 나도 원하는 글에 물고기를 주세요. 목록을 '물고기 많은 순'으로 바꿔 보면 많이 받은 글부터 보이고, 저도 그 순서로 살펴봅니다. 소개 페이지 아래에는 그 서비스에 남은 최근 글이 같이 보입니다."
+   },
+   "en": {
+    "title": "Board posts take fish too",
+    "body": "Give a fish to posts you agree with or want too. Sort the list by most fish to see them first, which is also the order I go through them. Each project page now shows the latest board posts about it."
+   }
+  },
+  {
+   "id": "2026-12-08-lost",
+   "date": "2026-12-08",
+   "ko": {
+    "title": "길을 잃어도 기지로 돌아옵니다",
+    "body": "없는 주소로 들어오면 빈 화면 대신 펭귄이 기지의 건물들로 안내합니다. 영문 주소에서는 영어로 나옵니다."
+   },
+   "en": {
+    "title": "Getting lost leads back to the base",
+    "body": "A wrong address now shows a penguin pointing you to the buildings instead of an empty page, in English under the English addresses."
+   }
+  },
+  {
    "id": "2026-12-08-projects",
    "date": "2026-12-08",
    "ko": {

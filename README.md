@@ -28,6 +28,8 @@ assets/fonts/bagel-sub.woff2  제목 글꼴(쓰는 글자만 남긴 것)
 tools/content/                소개 페이지(projects.json)와 작업 일지(changes.json)의 내용
 tools/build_projects.py       소개 페이지를 굽는다
 tools/build_changes.py        일지 페이지·RSS·첫 화면의 최근 일지를 굽는다
+tools/build_notfound.py       길을 잃었을 때 페이지(404.html, en/404.html). build_projects.py 가 같이 부른다
+db/migrations/                이미 있는 D1 에 한 번만 돌리는 변경
 assets/shots/                 소개 페이지의 실제 화면 사진
 tools/stamp_assets.py         자산 주소에 내용 해시를 붙인다
 tools/subset_display_font.py  제목 글꼴을 쓰는 글자만 남겨 굽는다
@@ -51,4 +53,3 @@ _headers                      Cloudflare Pages 응답 헤더
 
 ## 앞으로
 
-- 게시판 글에도 추천 누르기

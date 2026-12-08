@@ -8,73 +8,87 @@
   <language>en</language>
   <lastBuildDate>Tue, 08 Dec 2026 21:00:00 +0900</lastBuildDate>
   <item>
+    <title>Board posts take fish too</title>
+    <link>https://pengbase.com/en/changes/#2026-12-08-post-fish</link>
+    <guid isPermaLink="false">pengbase-en-2026-12-08-post-fish</guid>
+    <pubDate>Tue, 08 Dec 2026 21:00:00 +0900</pubDate>
+    <description>Give a fish to posts you agree with or want too. Sort the list by most fish to see them first, which is also the order I go through them. Each project page now shows the latest board posts about it.</description>
+  </item>
+  <item>
+    <title>Getting lost leads back to the base</title>
+    <link>https://pengbase.com/en/changes/#2026-12-08-lost</link>
+    <guid isPermaLink="false">pengbase-en-2026-12-08-lost</guid>
+    <pubDate>Tue, 08 Dec 2026 20:59:00 +0900</pubDate>
+    <description>A wrong address now shows a penguin pointing you to the buildings instead of an empty page, in English under the English addresses.</description>
+  </item>
+  <item>
     <title>Every project has its own page</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-projects</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-projects</guid>
-    <pubDate>Tue, 08 Dec 2026 21:00:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:58:00 +0900</pubDate>
     <description>Tapping a building on the map now opens that project&#x27;s page, with real screenshots you can swipe through, what it does, how to use it and what isn&#x27;t done yet. The screen arrows didn&#x27;t move at first because they were reading the padding wrong.</description>
   </item>
   <item>
     <title>All changes in one place, with RSS</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-changes</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-changes</guid>
-    <pubDate>Tue, 08 Dec 2026 20:59:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:57:00 +0900</pubDate>
     <description>This log now lives on its own page. The home page shows only the latest entries. Add the RSS feed to a reader to hear about new ones.</description>
   </item>
   <item>
     <title>You can toss fish at the roadmap</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-fish</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-fish</guid>
-    <pubDate>Tue, 08 Dec 2026 20:58:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:56:00 +0900</pubDate>
     <description>Items under up next and ideas now have a fish button. The ones with the most fish move up, and that&#x27;s the order I plan to build them in. Votes count once a day and aren&#x27;t tied to who you are.</description>
   </item>
   <item>
     <title>Pengssaem moved under PENGBASE</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-pengssaem</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-pengssaem</guid>
-    <pubDate>Tue, 08 Dec 2026 20:57:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:55:00 +0900</pubDate>
     <description>Pengssaem now lives at pengssaem.pengbase.com. The old address forwards to the same page, and Telegram lessons keep arriving as before.</description>
   </item>
   <item>
     <title>The board is open</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-board</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-board</guid>
-    <pubDate>Tue, 08 Dec 2026 20:56:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:54:00 +0900</pubDate>
     <description>You can now leave a note without a GitHub account. No sign-up: just pick a delete key or a password for later. It shares every post with the Korean board. Right after launch I noticed that closing the write dialog nudged the top banner sideways, and fixed it.</description>
   </item>
   <item>
     <title>Repainted the base</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-repaint</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-repaint</guid>
-    <pubDate>Tue, 08 Dec 2026 20:55:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:53:00 +0900</pubDate>
     <description>An aurora now drifts across the night sky and snow falls. Everything I&#x27;ve built became a little building on the snowfield, and it lights up when you can step inside. On devices set to reduce motion, all of it stays still.</description>
   </item>
   <item>
     <title>Three tools moved in</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-moved-in</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-moved-in</guid>
-    <pubDate>Tue, 08 Dec 2026 20:54:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:52:00 +0900</pubDate>
     <description>Beyond the Lens, Mood Light and the CueNote page lived at other addresses, so I moved them here. It&#x27;s a move, not a copy: old links follow along. I got the order wrong and the old addresses pointed at nothing for a while. I should have opened the new place before redirecting.</description>
   </item>
   <item>
     <title>The penguins arrived</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-penguins</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-penguins</guid>
-    <pubDate>Tue, 08 Dec 2026 20:53:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:51:00 +0900</pubDate>
     <description>The page used to be just text. Reusing the penguins from my other projects would have looked identical, so I redrew the same character in new outfits: headphones and a mug, a headlamp and a work vest. The igloo and the aurora are new too.</description>
   </item>
   <item>
     <title>Founded the base</title>
     <link>https://pengbase.com/en/changes/#2026-12-08-founded</link>
     <guid isPermaLink="false">pengbase-en-2026-12-08-founded</guid>
-    <pubDate>Tue, 08 Dec 2026 20:52:00 +0900</pubDate>
+    <pubDate>Tue, 08 Dec 2026 20:50:00 +0900</pubDate>
     <description>My projects were scattered, so I gathered them in one place. Picking the name took longest: four rounds, each checked against trademark searches. I put the site up the day I bought the domain.</description>
   </item>
   <item>
     <title>Old files almost stuck around for a year</title>
     <link>https://pengbase.com/en/changes/#2026-12-07-cache</link>
     <guid isPermaLink="false">pengbase-en-2026-12-07-cache</guid>
-    <pubDate>Mon, 07 Dec 2026 20:51:00 +0900</pubDate>
+    <pubDate>Mon, 07 Dec 2026 20:49:00 +0900</pubDate>
     <description>I overwrote images without changing their addresses. The server had the new files, visitors kept seeing the old ones. Adding a content hash to every address fixed it.</description>
   </item>
 </channel>

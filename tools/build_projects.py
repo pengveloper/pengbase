@@ -8,7 +8,8 @@ tools/content/projects.json 을 읽어 /p/<slug>/index.html (한국어) 와
 내용을 고쳤으면 이걸 돌리고, 그다음 subset_display_font.py 와 stamp_assets.py 를
 돌린다. 저장소 기준 상대경로만 쓴다.
 """
-import html, json, pathlib, struct
+import html, json, pathlib, struct, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "content" / "projects.json"
@@ -23,6 +24,7 @@ T = {
         "rail": "화면 모음", "prev_s": "앞 화면", "next_s": "다음 화면", "zoom_close": "닫기",
         "what": "이런 걸 해요", "how": "이렇게 써요", "notes": "알아 둘 점",
         "notes_p": "숨기지 않고 적습니다.",
+        "talk": "게시판에 남은 이야기", "talk_all": "게시판에서 전부 보기",
         "prev": "앞 기지", "next": "다음 기지", "all": "지도에서 전부 보기",
         "foot": "펭베이스. 혼자 만드는 것들을 열어 두는 기지입니다.", "mail": "메일", "priv": "개인정보처리방침",
         "title": "{name} — PENGBASE", "ext": "새 창에서 열립니다", "locale": "ko_KR",
@@ -35,6 +37,7 @@ T = {
         "rail": "Screens", "prev_s": "Previous screen", "next_s": "Next screen", "zoom_close": "Close",
         "what": "What it does", "how": "How to use it", "notes": "Good to know",
         "notes_p": "Nothing hidden.",
+        "talk": "From the board", "talk_all": "See all on the board",
         "prev": "Previous", "next": "Next", "all": "See them all on the map",
         "foot": "A base where I keep what I build, open to everyone.", "mail": "Email", "priv": "Privacy",
         "title": "{name} — PENGBASE", "ext": "opens in a new tab", "locale": "en_US",
@@ -114,6 +117,19 @@ def page(p, lang, prev, nxt):
       </a>'''
 
     title = t["title"].format(name=c["name"])
+    abs_url = url if ext else SITE + url
+    ld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebApplication", "name": c["name"], "description": c["desc"], "url": abs_url,
+             "image": SITE + og, "inLanguage": lang, "isAccessibleForFree": True,
+             "applicationCategory": p.get("category", "UtilitiesApplication"), "operatingSystem": "Web",
+             "author": {"@type": "Person", "name": "PENGBASE"}},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "PENGBASE", "item": SITE + t["home"]},
+                {"@type": "ListItem", "position": 2, "name": t["map"], "item": SITE + t["home"] + "#made"},
+                {"@type": "ListItem", "position": 3, "name": c["name"], "item": SITE + path}]}
+        ]}, ensure_ascii=False).replace("</", "<\\/")
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -137,6 +153,7 @@ def page(p, lang, prev, nxt):
 <link rel="preload" href="/assets/fonts/bagel-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <script>document.documentElement.className += " js";</script>
+<script type="application/ld+json">{ld}</script>
 </head>
 <body class="proj" style="--c:{p["color"]}">
 
@@ -221,6 +238,11 @@ def page(p, lang, prev, nxt):
         <ul class="notes__l">
 {notes}
         </ul>
+        <div class="talk" data-talk hidden>
+          <h3 class="notes__h">{t["talk"]}</h3>
+          <ul class="peek peek--in" data-peek data-base="{t["board"]}" data-service="{p["service"]}"></ul>
+          <a class="talk__all" href="{board}">{t["talk_all"]}</a>
+        </div>
       </aside>
     </div>
   </section>
@@ -269,6 +291,8 @@ def main():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(page(p, lang, prev, nxt), encoding="utf-8")
     print(f"소개 페이지 {n * 2}장을 썼습니다.")
+    import build_notfound
+    build_notfound.main()
 
 
 if __name__ == "__main__":

@@ -314,19 +314,25 @@
     var ul = document.querySelector("[data-peek]");
     if (!ul || !window.fetch) return;
     var base = ul.getAttribute("data-base") || "/board/";
+    var svc = ul.getAttribute("data-service");
+    var wrap = ul.closest("[data-talk]");
     var en = document.documentElement.lang === "en";
     var kinds = en ? { wish: "Wish", idea: "Idea", bug: "Bug", chat: "Hi" }
                    : { wish: "아쉬운 점", idea: "아이디어", bug: "버그", chat: "한마디" };
-    fetch("/api/posts", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.ok || !d.posts || !d.posts.length) { ul.remove(); return; }
+    var gone = function () { (wrap || ul).remove(); };
+    fetch("/api/posts" + (svc ? "?service=" + encodeURIComponent(svc) : ""), { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.posts || !d.posts.length) { gone(); return; }
+      if (wrap) wrap.hidden = false;
       d.posts.slice(0, 3).forEach(function (p) {
         var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("span"), t = document.createElement("span");
-        a.href = base + "#p" + p.id;
+        a.href = base + (svc ? "?service=" + encodeURIComponent(svc) : "") + "#p" + p.id;
         c.className = "chip chip--" + p.kind; c.textContent = kinds[p.kind] || p.kind;
         t.className = "peek__t"; t.textContent = p.title;
-        a.appendChild(c); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
+        a.appendChild(c); a.appendChild(t);
+        if (p.votes) { var f = document.createElement("span"); f.className = "peek__f"; f.textContent = (en ? "fish " : "물고기 ") + p.votes; a.appendChild(f); }
+        li.appendChild(a); ul.appendChild(li);
       });
-    }).catch(function () { ul.remove(); });
+    }).catch(gone);
   })();
 
   /* ── 지금 보고 있는 구역을 머리말에 표시 ───────────────────── */

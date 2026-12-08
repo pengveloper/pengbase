@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS posts (
   pinned        INTEGER NOT NULL DEFAULT 0,
   hidden        INTEGER NOT NULL DEFAULT 0,
   comment_count INTEGER NOT NULL DEFAULT 0,
+  votes         INTEGER NOT NULL DEFAULT 0,      -- 물고기 수 (db/migrations/0002 에서 더함)
   created_at    INTEGER NOT NULL,
   updated_at    INTEGER NOT NULL
 );
@@ -71,4 +72,12 @@ CREATE TABLE IF NOT EXISTS roadmap_votes (
   key     TEXT    NOT NULL,
   ts      INTEGER NOT NULL,
   PRIMARY KEY (item_id, key)
+);
+
+-- 게시판 글 물고기. 로드맵 추천과 같은 셈법 (그날의 무작위 값 + IP + 글 해시, 이틀 뒤 지움).
+CREATE TABLE IF NOT EXISTS post_votes (
+  post_id INTEGER NOT NULL,
+  key     TEXT    NOT NULL,
+  ts      INTEGER NOT NULL,
+  PRIMARY KEY (post_id, key)
 );

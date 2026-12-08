@@ -10,6 +10,7 @@
  *   GET    /api/config                화면이 쓰는 공개 설정 (Turnstile 사이트 키)
  *   GET    /api/roadmap               공개 로드맵과 내가 추천한 항목
  *   POST   /api/roadmap/:id/vote      추천 / 추천 취소 (같은 사람은 하루에 한 번)
+ *   POST   /api/posts/:id/vote        게시판 글에 물고기 / 거두기 (같은 셈법)
  *
  * 관리자 (Cloudflare Access 뒤에 있고, 여기서도 Access 토큰을 다시 검증한다)
  *   GET    /api/admin/me
@@ -152,10 +153,19 @@ function roadmapItem(r, voted) {
     ...(voted !== undefined ? { voted } : {}), ...(r._admin ? { hidden: !!r.hidden } : {})
   };
 }
+async function votedPosts(db, request, ids) {
+  const out = new Set();
+  if (!ids.length) return out;
+  const keys = await voterKeys(db, request, ids, "pvote");
+  const list = Object.values(keys);
+  const got = await db.prepare(`SELECT post_id FROM post_votes WHERE key IN (${list.map(() => "?").join(",")})`).bind(...list).all();
+  (got.results || []).forEach((g) => out.add(g.post_id));
+  return out;
+}
 const LANE_ORDER = "CASE lane WHEN 'doing' THEN 0 WHEN 'next' THEN 1 WHEN 'idea' THEN 2 ELSE 3 END";
-async function voterKeys(db, request, ids) {
+async function voterKeys(db, request, ids, scope = "vote") {
   const ip = request.headers.get("cf-connecting-ip") || "local";
-  const base = await sha256((await daySalt(db)) + "|" + ip + "|vote");
+  const base = await sha256((await daySalt(db)) + "|" + ip + "|" + scope);
   const out = {};
   for (const id of ids) out[id] = await sha256(base + "|" + id);
   return out;
@@ -228,7 +238,7 @@ function publicPost(r) {
   return {
     id: r.id, lang: r.lang, kind: r.kind, service: r.service, status: r.status,
     title: r.title, body: r.body, nickname: r.nickname, pinned: !!r.pinned,
-    comments: r.comment_count, created: r.created_at, updated: r.updated_at,
+    comments: r.comment_count, votes: r.votes || 0, created: r.created_at, updated: r.updated_at,
     ...(r.hidden !== undefined && r._admin ? { hidden: !!r.hidden } : {})
   };
 }
@@ -251,7 +261,7 @@ async function recount(db, postId) {
 }
 
 /* ── 목록 ──────────────────────────────────────────────────── */
-async function listPosts(db, url, admin) {
+async function listPosts(db, url, admin, request) {
   const where = admin ? ["1 = 1"] : ["hidden = 0"];
   const args = [];
   const kind = url.searchParams.get("kind");
@@ -263,14 +273,18 @@ async function listPosts(db, url, admin) {
   if (status && STATUSES.includes(status)) { where.push("status = ?"); args.push(status); }
   if (q) { where.push("(title LIKE ? ESCAPE '\\' OR body LIKE ? ESCAPE '\\')"); const like = "%" + q.replace(/[\\%_]/g, (m) => "\\" + m) + "%"; args.push(like, like); }
   const page = Math.max(1, Math.min(500, parseInt(url.searchParams.get("page") || "1", 10) || 1));
-  const sql = `SELECT * FROM posts WHERE ${where.join(" AND ")} ORDER BY pinned DESC, created_at DESC LIMIT ? OFFSET ?`;
+  const order = url.searchParams.get("sort") === "fish" ? "pinned DESC, votes DESC, created_at DESC" : "pinned DESC, created_at DESC";
+  const sql = `SELECT * FROM posts WHERE ${where.join(" AND ")} ORDER BY ${order} LIMIT ? OFFSET ?`;
   const rows = await db.prepare(sql).bind(...args, PAGE + 1, (page - 1) * PAGE).all();
   const list = rows.results || [];
   const more = list.length > PAGE;
+  const shown = list.slice(0, PAGE);
+  const mine = request ? await votedPosts(db, request, shown.map((r) => r.id)) : new Set();
   return {
     ok: true, page, more,
-    posts: list.slice(0, PAGE).map((r) => {
+    posts: shown.map((r) => {
       const p = publicPost({ ...r, _admin: admin });
+      if (request) p.voted = mine.has(r.id);
       // 목록에서는 본문을 줄여 보낸다
       p.excerpt = r.body.length > 160 ? r.body.slice(0, 160) + "…" : r.body;
       delete p.body;
@@ -347,7 +361,7 @@ export async function onRequest(context) {
 
     /* ── 공개 ── */
     if (path === "/api/posts" && m === "GET") {
-      return json(await listPosts(db, url, false), 200, { "cache-control": "no-store" });
+      return json(await listPosts(db, url, false, request), 200, { "cache-control": "no-store" });
     }
 
     let mm = path.match(/^\/api\/posts\/(\d+)$/);
@@ -355,7 +369,32 @@ export async function onRequest(context) {
       const post = await db.prepare("SELECT * FROM posts WHERE id = ? AND hidden = 0").bind(+mm[1]).first();
       if (!post) return fail(404, "not_found", "글이 없거나 지워졌습니다.");
       const cs = await db.prepare("SELECT * FROM comments WHERE post_id = ? AND hidden = 0 ORDER BY created_at ASC").bind(post.id).all();
-      return json({ ok: true, post: publicPost(post), comments: (cs.results || []).map((c) => publicComment(c, false)) });
+      const pv = publicPost(post); pv.voted = (await votedPosts(db, request, [post.id])).has(post.id);
+      return json({ ok: true, post: pv, comments: (cs.results || []).map((c) => publicComment(c, false)) });
+    }
+
+    let pvm = path.match(/^\/api\/posts\/(\d+)\/vote$/);
+    if (pvm && m === "POST") {
+      const post = await db.prepare("SELECT id FROM posts WHERE id = ? AND hidden = 0").bind(+pvm[1]).first();
+      if (!post) return fail(404, "not_found", "글이 없거나 지워졌습니다.");
+      if (await throttled(db, request, "vote")) return fail(429, "slow_down", "조금 뒤에 다시 눌러 주세요.");
+      const key = (await voterKeys(db, request, [post.id], "pvote"))[post.id];
+      const t = now();
+      const had = await db.prepare("SELECT 1 FROM post_votes WHERE post_id = ? AND key = ?").bind(post.id, key).first();
+      if (had) {
+        await db.batch([
+          db.prepare("DELETE FROM post_votes WHERE post_id = ? AND key = ?").bind(post.id, key),
+          db.prepare("UPDATE posts SET votes = MAX(0, votes - 1) WHERE id = ?").bind(post.id)
+        ]);
+      } else {
+        await db.batch([
+          db.prepare("INSERT OR IGNORE INTO post_votes (post_id, key, ts) VALUES (?, ?, ?)").bind(post.id, key, t),
+          db.prepare("UPDATE posts SET votes = votes + 1 WHERE id = ?").bind(post.id),
+          db.prepare("DELETE FROM post_votes WHERE ts < ?").bind(t - 2 * 86400)
+        ]);
+      }
+      const after = await db.prepare("SELECT votes FROM posts WHERE id = ?").bind(post.id).first();
+      return json({ ok: true, voted: !had, votes: after.votes });
     }
 
     if (path === "/api/posts" && m === "POST") {
@@ -421,6 +460,7 @@ export async function onRequest(context) {
       if (table === "posts") {
         await db.batch([
           db.prepare("DELETE FROM comments WHERE post_id = ?").bind(row.id),
+          db.prepare("DELETE FROM post_votes WHERE post_id = ?").bind(row.id),
           db.prepare("DELETE FROM posts WHERE id = ?").bind(row.id)
         ]);
       } else {
@@ -513,6 +553,7 @@ async function admin(db, request, url, path, m, who) {
   if (mm && m === "DELETE") {
     await db.batch([
       db.prepare("DELETE FROM comments WHERE post_id = ?").bind(+mm[1]),
+      db.prepare("DELETE FROM post_votes WHERE post_id = ?").bind(+mm[1]),
       db.prepare("DELETE FROM posts WHERE id = ?").bind(+mm[1])
     ]);
     return json({ ok: true });
