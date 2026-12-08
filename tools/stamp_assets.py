@@ -19,7 +19,7 @@ import hashlib, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = [
-    "assets/styles.css", "assets/app.js",
+    "assets/styles.css", "assets/app.js", "assets/board.js", "assets/admin.js",
     "assets/shared/legacy.css", "assets/shared/legacy.js",
     "light/light.css",
     "cuenote/cuenote.css", "cuenote/cuenote.js",

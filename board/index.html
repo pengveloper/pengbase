@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>게시판 — PENGBASE</title>
+<meta name="description" content="펭베이스에서 만든 것들을 써 보고 아쉬운 점, 아이디어, 버그를 남기는 게시판입니다. 가입 없이 바로 씁니다.">
+<meta name="theme-color" content="#14264a">
+<link rel="canonical" href="https://pengbase.com/board/">
+<link rel="alternate" hreflang="ko" href="https://pengbase.com/board/">
+<link rel="alternate" hreflang="en" href="https://pengbase.com/en/board/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pengbase.com/board/">
+<meta property="og:title" content="게시판 — PENGBASE">
+<meta property="og:description" content="아쉬운 점, 아이디어, 버그를 남겨 주세요. 가입 없이 바로 씁니다.">
+<meta property="og:image" content="https://pengbase.com/assets/art/sky-base.webp?v=28167ed6">
+<link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
+<link rel="apple-touch-icon" href="../assets/art/head-512.webp?v=1f0abb49">
+<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=13f9ea63">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="sub">
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="mark" href="/" aria-label="PENGBASE 홈">
+      <img class="mark__ico" src="../assets/art/head-180.webp?v=78cb05e3" width="34" height="34" alt="" aria-hidden="true">
+      <span class="mark__w f-display">PENGBASE</span>
+    </a>
+    <nav class="nav" aria-label="바로 가기">
+      <a href="/#made">만든 것</a>
+      <a href="/board/" aria-current="page">게시판</a>
+      <a class="nav__lang" href="/en/board/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band" aria-labelledby="t-board">
+    <div class="band__sky" aria-hidden="true"><span class="ribbon ribbon--a"></span><span class="ribbon ribbon--b"></span></div>
+    <div class="wrap band__in">
+      <div>
+        <h1 class="band__h f-display" id="t-board">펭베이스 게시판</h1>
+        <p class="band__p">써 보다가 막힌 데, 있었으면 하는 것, 그냥 하고 싶은 말. 가입 없이 바로 씁니다.
+        영문 게시판과 글이 이어져 있어서 누구나 모든 글을 봅니다.</p>
+      </div>
+      <a class="btn btn--glow" href="#write" data-write>글쓰기</a>
+      <img class="band__peng" src="../assets/art/peng-say.webp?v=70955287" width="440" height="632" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <section class="wrap boardwrap" data-board>
+    <div class="bbar" role="search">
+      <div class="seg" role="group" aria-label="글 종류">
+        <button type="button" data-kind="" aria-pressed="true">전체</button>
+        <button type="button" data-kind="wish" aria-pressed="false">아쉬운 점</button>
+        <button type="button" data-kind="idea" aria-pressed="false">아이디어</button>
+        <button type="button" data-kind="bug" aria-pressed="false">버그 제보</button>
+        <button type="button" data-kind="chat" aria-pressed="false">그냥 한마디</button>
+      </div>
+      <div class="bbar__row">
+        <label class="sel"><span class="sr">서비스</span>
+          <select data-f-service>
+            <option value="">모든 서비스</option>
+            <option value="pengbase">펭베이스</option><option value="pengssaem">펭쌤</option>
+            <option value="pengzip">펭집</option><option value="wavrel">Wavrel</option>
+            <option value="cuenote">큐노트</option><option value="glim">Glim</option>
+            <option value="glasses">렌즈 너머</option><option value="light">천장 무드등</option>
+            <option value="seoul">Seoul Survivor</option><option value="etc">기타</option>
+          </select>
+        </label>
+        <label class="sel"><span class="sr">처리 상태</span>
+          <select data-f-status>
+            <option value="">모든 상태</option>
+            <option value="seen">확인함</option><option value="doing">만드는 중</option><option value="done">해결됨</option>
+          </select>
+        </label>
+        <form class="search" data-search>
+          <label class="sr" for="q">검색</label>
+          <input class="inp" id="q" type="search" placeholder="검색" maxlength="40">
+        </form>
+      </div>
+    </div>
+
+    <div class="bview" data-view aria-live="polite"></div>
+    <noscript><p class="note">게시판은 자바스크립트가 켜져 있어야 보입니다.
+      <a href="mailto:jason.jang.ko@gmail.com">메일</a>로 보내 주셔도 됩니다.</p></noscript>
+  </section>
+</main>
+
+<!-- 글쓰기 -->
+<dialog class="dlg" data-composer aria-labelledby="t-write">
+  <form class="form" novalidate>
+    <div class="dlg__head">
+      <h2 class="dlg__h f-display" id="t-write">글쓰기</h2>
+      <button class="dlg__x" type="button" data-close aria-label="닫기">×</button>
+    </div>
+    <fieldset class="field">
+      <legend>어떤 글인가요</legend>
+      <div class="pick">
+        <label><input type="radio" name="kind" value="wish" checked><span>아쉬운 점</span></label>
+        <label><input type="radio" name="kind" value="idea"><span>아이디어</span></label>
+        <label><input type="radio" name="kind" value="bug"><span>버그 제보</span></label>
+        <label><input type="radio" name="kind" value="chat"><span>그냥 한마디</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span>어느 서비스</span>
+      <select class="inp" name="service">
+        <option value="pengbase">펭베이스</option><option value="pengssaem">펭쌤</option>
+        <option value="pengzip">펭집</option><option value="wavrel">Wavrel</option>
+        <option value="cuenote">큐노트</option><option value="glim">Glim</option>
+        <option value="glasses">렌즈 너머</option><option value="light">천장 무드등</option>
+        <option value="seoul">Seoul Survivor</option><option value="etc" selected>기타</option>
+      </select>
+    </label>
+    <label class="field"><span>제목</span><input class="inp" name="title" required minlength="2" maxlength="80"></label>
+    <label class="field"><span>내용 <small data-count>0 / 4000</small></span>
+      <textarea class="inp" name="body" rows="6" required minlength="2" maxlength="4000"
+        placeholder="어디서, 무엇을 하다가, 어떻게 됐는지 적어 주시면 빨리 고칠 수 있어요."></textarea></label>
+    <label class="field"><span>이름 <small>비워 두면 익명 펭귄</small></span><input class="inp" name="nickname" maxlength="20" autocomplete="nickname"></label>
+    <fieldset class="field">
+      <legend>나중에 지우는 방법</legend>
+      <div class="pick">
+        <label><input type="radio" name="secretMode" value="key" checked><span>삭제 키 받기</span></label>
+        <label><input type="radio" name="secretMode" value="password"><span>비밀번호 정하기</span></label>
+      </div>
+      <label class="field field--pw" data-pw hidden><span class="sr">비밀번호</span>
+        <input class="inp" type="password" name="password" minlength="4" maxlength="64" autocomplete="new-password" placeholder="4자 이상"></label>
+      <p class="hint">이메일이나 연락처는 받지 않습니다. 삭제 키와 비밀번호는 알아볼 수 없게 바꿔서만 저장합니다.</p>
+    </fieldset>
+    <div class="ts" data-ts></div>
+    <p class="form__msg" data-msg role="alert"></p>
+    <div class="form__go"><button class="btn btn--ink" type="submit">올리기</button></div>
+  </form>
+</dialog>
+
+<!-- 댓글 쓰기 틀 -->
+<template data-tpl-comment>
+  <form class="form form--cmt" novalidate>
+    <label class="field"><span class="sr">댓글</span>
+      <textarea class="inp" name="body" rows="3" required maxlength="1000" placeholder="댓글을 적어 주세요"></textarea></label>
+    <div class="form__row">
+      <label class="field"><span class="sr">이름</span><input class="inp" name="nickname" maxlength="20" placeholder="이름 (비워 두면 익명 펭귄)"></label>
+      <div class="pick pick--sm" role="radiogroup" aria-label="나중에 지우는 방법">
+        <label><input type="radio" name="secretMode" value="key" checked><span>삭제 키</span></label>
+        <label><input type="radio" name="secretMode" value="password"><span>비밀번호</span></label>
+      </div>
+      <label class="field field--pw" data-pw hidden><span class="sr">비밀번호</span>
+        <input class="inp" type="password" name="password" minlength="4" maxlength="64" autocomplete="new-password" placeholder="비밀번호 4자 이상"></label>
+    </div>
+    <div class="ts" data-ts></div>
+    <p class="form__msg" data-msg role="alert"></p>
+    <div class="form__go"><button class="btn-s btn-s--ink" type="submit">올리기</button></div>
+  </form>
+</template>
+
+<!-- 삭제 키 보여 주기 -->
+<dialog class="dlg dlg--sm" data-keybox aria-labelledby="t-key">
+  <div class="form">
+    <h2 class="dlg__h f-display" id="t-key">삭제 키를 받아 두세요</h2>
+    <p class="hint">이 글을 지울 때 필요합니다. 다시 보여 드리지 않으니 어딘가에 적어 두세요.</p>
+    <div class="keyrow"><input class="inp" data-key readonly aria-label="삭제 키"><button class="btn-s btn-s--ink" type="button" data-copy>복사</button></div>
+    <div class="form__go"><button class="btn-s" type="button" data-keyclose>닫기</button></div>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img class="foot__ico" src="../assets/art/head-180.webp?v=78cb05e3" width="44" height="44" loading="lazy" alt="" aria-hidden="true">
+    <div>
+      <p class="foot__p"><b class="f-display">PENGBASE</b> 펭베이스. 혼자 만드는 것들을 열어 두는 기지입니다.</p>
+      <p class="foot__meta">
+        <a href="mailto:jason.jang.ko@gmail.com">메일</a>
+        <a href="/privacy/">개인정보처리방침</a>
+        <a href="/en/board/" hreflang="en" lang="en">English</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/board.js?v=a624f03d" defer></script>
+</body>
+</html>

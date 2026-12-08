@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Board — PENGBASE</title>
+<meta name="description" content="Try the things built at PENGBASE and leave wishes, ideas and bug reports. No sign-up needed.">
+<meta name="theme-color" content="#14264a">
+<link rel="canonical" href="https://pengbase.com/en/board/">
+<link rel="alternate" hreflang="ko" href="https://pengbase.com/board/">
+<link rel="alternate" hreflang="en" href="https://pengbase.com/en/board/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pengbase.com/en/board/">
+<meta property="og:title" content="Board — PENGBASE">
+<meta property="og:description" content="Leave wishes, ideas and bug reports. No sign-up needed.">
+<meta property="og:image" content="https://pengbase.com/assets/art/sky-base.webp?v=28167ed6">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="../../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
+<link rel="apple-touch-icon" href="../../assets/art/head-512.webp?v=1f0abb49">
+<link rel="preload" href="../../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/styles.css?v=13f9ea63">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="sub">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="mark" href="/en/" aria-label="PENGBASE home">
+      <img class="mark__ico" src="../../assets/art/head-180.webp?v=78cb05e3" width="34" height="34" alt="" aria-hidden="true">
+      <span class="mark__w f-display">PENGBASE</span>
+    </a>
+    <nav class="nav" aria-label="Shortcuts">
+      <a href="/en/#made">Projects</a>
+      <a href="/en/board/" aria-current="page">Board</a>
+      <a class="nav__lang" href="/board/" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band" aria-labelledby="t-board">
+    <div class="band__sky" aria-hidden="true"><span class="ribbon ribbon--a"></span><span class="ribbon ribbon--b"></span></div>
+    <div class="wrap band__in">
+      <div>
+        <h1 class="band__h f-display" id="t-board">PENGBASE Board</h1>
+        <p class="band__p">Got stuck somewhere, wish something existed, or just want to say hi? Post right away, no sign-up.
+        This board shares every post with the Korean board, so everyone sees everything.</p>
+      </div>
+      <a class="btn btn--glow" href="#write" data-write>Write a post</a>
+      <img class="band__peng" src="../../assets/art/peng-say.webp?v=70955287" width="440" height="632" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <section class="wrap boardwrap" data-board>
+    <div class="bbar" role="search">
+      <div class="seg" role="group" aria-label="Post type">
+        <button type="button" data-kind="" aria-pressed="true">All</button>
+        <button type="button" data-kind="wish" aria-pressed="false">Wish</button>
+        <button type="button" data-kind="idea" aria-pressed="false">Idea</button>
+        <button type="button" data-kind="bug" aria-pressed="false">Bug report</button>
+        <button type="button" data-kind="chat" aria-pressed="false">Just saying</button>
+      </div>
+      <div class="bbar__row">
+        <label class="sel"><span class="sr">Project</span>
+          <select data-f-service>
+            <option value="">All projects</option>
+            <option value="pengbase">PENGBASE</option><option value="pengssaem">Pengssaem</option>
+            <option value="pengzip">Pengzip</option><option value="wavrel">Wavrel</option>
+            <option value="cuenote">CueNote</option><option value="glim">Glim</option>
+            <option value="glasses">Beyond the Lens</option><option value="light">Ceiling Mood Light</option>
+            <option value="seoul">Seoul Survivor</option><option value="etc">Other</option>
+          </select>
+        </label>
+        <label class="sel"><span class="sr">Status</span>
+          <select data-f-status>
+            <option value="">Any status</option>
+            <option value="seen">Seen</option><option value="doing">In progress</option><option value="done">Done</option>
+          </select>
+        </label>
+        <form class="search" data-search>
+          <label class="sr" for="q">Search</label>
+          <input class="inp" id="q" type="search" placeholder="Search" maxlength="40">
+        </form>
+      </div>
+    </div>
+
+    <div class="bview" data-view aria-live="polite"></div>
+    <noscript><p class="note">The board needs JavaScript.
+      You can also <a href="mailto:jason.jang.ko@gmail.com">send an email</a>.</p></noscript>
+  </section>
+</main>
+
+<dialog class="dlg" data-composer aria-labelledby="t-write">
+  <form class="form" novalidate>
+    <div class="dlg__head">
+      <h2 class="dlg__h f-display" id="t-write">Write a post</h2>
+      <button class="dlg__x" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <fieldset class="field">
+      <legend>What kind of post</legend>
+      <div class="pick">
+        <label><input type="radio" name="kind" value="wish" checked><span>Wish</span></label>
+        <label><input type="radio" name="kind" value="idea"><span>Idea</span></label>
+        <label><input type="radio" name="kind" value="bug"><span>Bug report</span></label>
+        <label><input type="radio" name="kind" value="chat"><span>Just saying</span></label>
+      </div>
+    </fieldset>
+    <label class="field"><span>Which project</span>
+      <select class="inp" name="service">
+        <option value="pengbase">PENGBASE</option><option value="pengssaem">Pengssaem</option>
+        <option value="pengzip">Pengzip</option><option value="wavrel">Wavrel</option>
+        <option value="cuenote">CueNote</option><option value="glim">Glim</option>
+        <option value="glasses">Beyond the Lens</option><option value="light">Ceiling Mood Light</option>
+        <option value="seoul">Seoul Survivor</option><option value="etc" selected>Other</option>
+      </select>
+    </label>
+    <label class="field"><span>Title</span><input class="inp" name="title" required minlength="2" maxlength="80"></label>
+    <label class="field"><span>Message <small data-count>0 / 4000</small></span>
+      <textarea class="inp" name="body" rows="6" required minlength="2" maxlength="4000"
+        placeholder="Where were you, what were you doing, and what happened? It helps us fix things fast."></textarea></label>
+    <label class="field"><span>Name <small>leave empty to stay anonymous</small></span><input class="inp" name="nickname" maxlength="20" autocomplete="nickname"></label>
+    <fieldset class="field">
+      <legend>How to delete it later</legend>
+      <div class="pick">
+        <label><input type="radio" name="secretMode" value="key" checked><span>Get a delete key</span></label>
+        <label><input type="radio" name="secretMode" value="password"><span>Set a password</span></label>
+      </div>
+      <label class="field field--pw" data-pw hidden><span class="sr">Password</span>
+        <input class="inp" type="password" name="password" minlength="4" maxlength="64" autocomplete="new-password" placeholder="At least 4 characters"></label>
+      <p class="hint">We don't ask for an email or any contact. Delete keys and passwords are stored only in a form nobody can read back.</p>
+    </fieldset>
+    <div class="ts" data-ts></div>
+    <p class="form__msg" data-msg role="alert"></p>
+    <div class="form__go"><button class="btn btn--ink" type="submit">Post</button></div>
+  </form>
+</dialog>
+
+<template data-tpl-comment>
+  <form class="form form--cmt" novalidate>
+    <label class="field"><span class="sr">Comment</span>
+      <textarea class="inp" name="body" rows="3" required maxlength="1000" placeholder="Write a comment"></textarea></label>
+    <div class="form__row">
+      <label class="field"><span class="sr">Name</span><input class="inp" name="nickname" maxlength="20" placeholder="Name (optional)"></label>
+      <div class="pick pick--sm" role="radiogroup" aria-label="How to delete it later">
+        <label><input type="radio" name="secretMode" value="key" checked><span>Delete key</span></label>
+        <label><input type="radio" name="secretMode" value="password"><span>Password</span></label>
+      </div>
+      <label class="field field--pw" data-pw hidden><span class="sr">Password</span>
+        <input class="inp" type="password" name="password" minlength="4" maxlength="64" autocomplete="new-password" placeholder="Password, 4+ characters"></label>
+    </div>
+    <div class="ts" data-ts></div>
+    <p class="form__msg" data-msg role="alert"></p>
+    <div class="form__go"><button class="btn-s btn-s--ink" type="submit">Post</button></div>
+  </form>
+</template>
+
+<dialog class="dlg dlg--sm" data-keybox aria-labelledby="t-key">
+  <div class="form">
+    <h2 class="dlg__h f-display" id="t-key">Keep your delete key</h2>
+    <p class="hint">You need it to delete this post. We won't show it again, so save it somewhere.</p>
+    <div class="keyrow"><input class="inp" data-key readonly aria-label="Delete key"><button class="btn-s btn-s--ink" type="button" data-copy>Copy</button></div>
+    <div class="form__go"><button class="btn-s" type="button" data-keyclose>Close</button></div>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img class="foot__ico" src="../../assets/art/head-180.webp?v=78cb05e3" width="44" height="44" loading="lazy" alt="" aria-hidden="true">
+    <div>
+      <p class="foot__p"><b class="f-display">PENGBASE</b> A penguin-loving developer's base, where everything is built in the open.</p>
+      <p class="foot__meta">
+        <a href="mailto:jason.jang.ko@gmail.com">Email</a>
+        <a href="/en/privacy/">Privacy policy</a>
+        <a href="/board/" hreflang="ko" lang="ko">한국어</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/board.js?v=a624f03d" defer></script>
+</body>
+</html>

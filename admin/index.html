@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리 — PENGBASE</title>
+<link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
+<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=13f9ea63">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="sub admin">
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="mark" href="/" aria-label="PENGBASE 홈">
+      <img class="mark__ico" src="../assets/art/head-180.webp?v=78cb05e3" width="34" height="34" alt="" aria-hidden="true">
+      <span class="mark__w f-display">PENGBASE</span>
+    </a>
+    <nav class="nav" aria-label="바로 가기">
+      <a href="/board/">게시판 보기</a>
+      <span class="who" data-who></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap boardwrap" data-admin>
+  <h1 class="head__h f-display">게시판 관리</h1>
+  <p class="head__p" data-state>확인하는 중…</p>
+
+  <div class="bbar" data-tools hidden>
+    <div class="bbar__row">
+      <label class="sel"><span class="sr">보기</span>
+        <select data-a-vis>
+          <option value="">전체 글</option>
+          <option value="hidden">숨긴 글만</option>
+          <option value="shown">보이는 글만</option>
+        </select>
+      </label>
+      <label class="sel"><span class="sr">처리 상태</span>
+        <select data-a-status>
+          <option value="">모든 상태</option>
+          <option value="seen">확인함</option><option value="doing">만드는 중</option><option value="done">해결됨</option>
+        </select>
+      </label>
+      <form class="search" data-a-search><label class="sr" for="aq">검색</label><input class="inp" id="aq" type="search" placeholder="제목·본문 검색"></form>
+    </div>
+  </div>
+
+  <div class="adm" data-list></div>
+  <button class="btn-s btn-s--wide" type="button" data-more hidden>더 보기</button>
+</main>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script src="../assets/admin.js?v=f08afc06" defer></script>
+</body>
+</html>

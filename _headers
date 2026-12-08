@@ -72,6 +72,31 @@
 /privacy/
   Cache-Control: public, max-age=3600
 
+# ── 게시판 ──────────────────────────────────
+/board/*
+  Permissions-Policy: camera=(), microphone=()
+
+/board/
+  Cache-Control: public, max-age=300
+
+/en/*
+  Permissions-Policy: camera=(), microphone=()
+
+/en/
+  Cache-Control: public, max-age=300
+
+/en/board/
+  Cache-Control: public, max-age=300
+
+/en/privacy/
+  Cache-Control: public, max-age=3600
+
+# 관리 화면은 검색에 걸리지 않게, 캐시도 하지 않는다
+/admin/*
+  Permissions-Policy: camera=(), microphone=()
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
 # ── 큐노트 소개 ──────────────────────────────
 /cuenote/*
   Permissions-Policy: camera=(), microphone=()
