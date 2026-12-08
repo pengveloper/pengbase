@@ -171,6 +171,26 @@
     }
   }
 
+  /* ── 한마디 칸: 게시판 최근 글 세 개 ──────────────────────── */
+  (function peek() {
+    var ul = document.querySelector("[data-peek]");
+    if (!ul || !window.fetch) return;
+    var base = ul.getAttribute("data-base") || "/board/";
+    var en = document.documentElement.lang === "en";
+    var kinds = en ? { wish: "Wish", idea: "Idea", bug: "Bug", chat: "Hi" }
+                   : { wish: "아쉬운 점", idea: "아이디어", bug: "버그", chat: "한마디" };
+    fetch("/api/posts", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok || !d.posts || !d.posts.length) { ul.remove(); return; }
+      d.posts.slice(0, 3).forEach(function (p) {
+        var li = document.createElement("li"), a = document.createElement("a"), c = document.createElement("span"), t = document.createElement("span");
+        a.href = base + "#p" + p.id;
+        c.className = "chip chip--" + p.kind; c.textContent = kinds[p.kind] || p.kind;
+        t.className = "peek__t"; t.textContent = p.title;
+        a.appendChild(c); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
+      });
+    }).catch(function () { ul.remove(); });
+  })();
+
   /* ── 지금 보고 있는 구역을 머리말에 표시 ───────────────────── */
   (function current() {
     var links = [].slice.call(document.querySelectorAll('.nav a[href^="#"]'));

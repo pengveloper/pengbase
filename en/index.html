@@ -19,7 +19,7 @@
 <link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="../assets/art/head-512.webp?v=1f0abb49">
 <link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=13f9ea63">
+<link rel="stylesheet" href="../assets/styles.css?v=ed67f002">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="home">
@@ -36,7 +36,7 @@
       <a href="#now">Now</a>
       <a href="#made">Projects</a>
       <a href="#log">Log</a>
-      <a href="#say">Say hi</a>
+      <a href="/en/board/">Board</a>
       <a class="nav__lang" href="/" hreflang="ko" lang="ko">한국어</a>
     </nav>
   </div>
@@ -92,7 +92,7 @@
         <section class="lane lane--on" aria-labelledby="l1">
           <h3 class="lane__h" id="l1"><span class="lamp" aria-hidden="true"></span>Working on</h3>
           <ul class="lane__l">
-            <li><b>PENGBASE</b> repainting this very base</li>
+            <li><b>PENGBASE</b> opening the board and the English pages</li>
             <li><b>Glim</b> look-and-ask apps for Rokid Glasses</li>
             <li><b>Pengssaem</b> adding topics and polishing the English edition</li>
           </ul>
@@ -100,9 +100,9 @@
         <section class="lane lane--next" aria-labelledby="l2">
           <h3 class="lane__h" id="l2"><span class="lamp" aria-hidden="true"></span>Up next</h3>
           <ul class="lane__l">
-            <li>A board where you can post right here</li>
+            <li>Upvotes on roadmap posts</li>
             <li>A page that collects what changed</li>
-            <li>Upvotes that reorder the roadmap</li>
+            <li>Reorder the roadmap by votes</li>
           </ul>
         </section>
         <section class="lane lane--idea" aria-labelledby="l3">
@@ -215,6 +215,13 @@
       <ol class="steps">
         <li class="step">
           <time class="step__d" datetime="2026-12-08">Dec 8</time>
+          <h3 class="step__h">The board is open</h3>
+          <p>You can now leave a note without a GitHub account. No sign-up: just pick a delete key or a
+          password for later. It shares every post with the Korean board. Right after launch I noticed that
+          closing the write dialog nudged the top banner sideways, and fixed it.</p>
+        </li>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">Dec 8</time>
           <h3 class="step__h">Repainted the base</h3>
           <p>An aurora now drifts across the night sky and snow falls. Everything I've built became a little
           building on the snowfield, and it lights up when you can step inside. On devices set to reduce
@@ -262,12 +269,17 @@
         <h2 class="head__h f-display" id="t-say">Say hi</h2>
         <p class="head__p">
           Where you got stuck, what you wish existed, or anything at all. <b>No sign-up.</b>
-          English is welcome everywhere here.
+          The board is shared with the Korean one, so everyone sees every post.
         </p>
+        <ul class="peek" data-peek data-base="/en/board/" aria-label="Latest posts"></ul>
         <div class="ways">
+          <a class="way" href="/en/board/">
+            <span class="way__h f-display">Post on the board</span>
+            <span class="way__p">No sign-up. Wishes, ideas, bug reports. You can comment on other posts too, in any language.</span>
+          </a>
           <a class="way" href="mailto:jason.jang.ko@gmail.com?subject=Hello%20PENGBASE">
             <span class="way__h f-display">Send an email</span>
-            <span class="way__p">Short is fine. One line is enough.</span>
+            <span class="way__p">Prefer to keep it private? Short is fine. One line is enough.</span>
           </a>
         </div>
       </div>
@@ -291,6 +303,6 @@
   </div>
 </footer>
 
-<script src="../assets/app.js?v=46584359" defer></script>
+<script src="../assets/app.js?v=d3c2f6c0" defer></script>
 </body>
 </html>

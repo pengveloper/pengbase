@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="assets/art/head-512.webp?v=1f0abb49">
 <link rel="preload" href="assets/fonts/bagel-sub.woff2?v=98fbbfd6" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=13f9ea63">
+<link rel="stylesheet" href="assets/styles.css?v=ed67f002">
 <script>document.documentElement.className += " js";</script>
 </head>
 <body class="home">
@@ -36,7 +36,7 @@
       <a href="#now">지금</a>
       <a href="#made">만든 것</a>
       <a href="#log">작업 일지</a>
-      <a href="#say">한마디</a>
+      <a href="/board/">게시판</a>
       <a class="nav__lang" href="/en/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
@@ -92,7 +92,7 @@
         <section class="lane lane--on" aria-labelledby="l1">
           <h3 class="lane__h" id="l1"><span class="lamp" aria-hidden="true"></span>손대는 중</h3>
           <ul class="lane__l">
-            <li><b>PENGBASE</b> 지금 이 기지를 다시 칠하는 중입니다</li>
+            <li><b>PENGBASE</b> 게시판과 영문 페이지를 여는 중입니다</li>
             <li><b>Glim</b> 로키드 글래스에서 보고 묻는 앱</li>
             <li><b>펭쌤</b> 주제를 더 넣고 영어판을 다듬는 중</li>
           </ul>
@@ -100,9 +100,9 @@
         <section class="lane lane--next" aria-labelledby="l2">
           <h3 class="lane__h" id="l2"><span class="lamp" aria-hidden="true"></span>다음 차례</h3>
           <ul class="lane__l">
-            <li>여기서 바로 한마디 쓰는 자리</li>
+            <li>로드맵 글에 추천 누르기</li>
             <li>바뀐 것을 모아 보는 자리</li>
-            <li>로드맵에 추천을 눌러 순서 바꾸기</li>
+            <li>추천 순으로 로드맵 순서 바꾸기</li>
           </ul>
         </section>
         <section class="lane lane--idea" aria-labelledby="l3">
@@ -215,6 +215,13 @@
       <ol class="steps">
         <li class="step">
           <time class="step__d" datetime="2026-12-08">12월 8일</time>
+          <h3 class="step__h">게시판을 열었습니다</h3>
+          <p>GitHub 계정 없이도 한마디를 남길 수 있게 게시판을 만들었습니다. 가입은 없고, 지울 때 쓸
+          삭제 키나 비밀번호만 고르면 됩니다. 영문 게시판과 글이 이어져 있어서 어느 쪽에서든 모든 글이
+          보입니다. 처음 열자마자 글쓰기 창을 닫으면 위쪽 띠가 옆으로 밀리는 걸 발견해서 바로 고쳤습니다.</p>
+        </li>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">12월 8일</time>
           <h3 class="step__h">기지를 새로 칠했습니다</h3>
           <p>밤하늘에 오로라가 흐르고 눈이 내리게 했고, 만든 것들은 눈밭 위 작은 건물로
           다시 그렸습니다. 건물마다 불이 켜지면 들어갈 수 있습니다. 움직임을 줄여 둔
@@ -264,16 +271,17 @@
         <h2 class="head__h f-display" id="t-say">한마디 남기기</h2>
         <p class="head__p">
           써 보다가 막힌 데, 있었으면 하는 것, 그냥 하고 싶은 말 전부 환영입니다.
-          <b>가입은 없습니다.</b> 지금은 아래 두 길로 받고 있고, 여기서 바로 쓰는 자리는 만드는 중입니다.
+          <b>가입은 없습니다.</b> 게시판에 남기면 다른 분들도 보고 댓글을 달 수 있어요.
         </p>
+        <ul class="peek" data-peek data-base="/board/" aria-label="최근 글"></ul>
         <div class="ways">
-          <a class="way" href="https://github.com/pengveloper/pengbase/issues/new" rel="noopener">
-            <span class="way__h f-display">GitHub에 남기기</span>
-            <span class="way__p">계정이 있으시면 여기가 제일 빠릅니다. 공개로 남고, 고치면 그 자리에 닫힌 표시가 붙습니다.</span>
+          <a class="way" href="/board/">
+            <span class="way__h f-display">게시판에 남기기</span>
+            <span class="way__p">가입 없이 바로 씁니다. 아쉬운 점, 아이디어, 버그 제보. 다른 사람 글에 댓글도 달 수 있어요.</span>
           </a>
           <a class="way" href="mailto:jason.jang.ko@gmail.com?subject=PENGBASE%EC%97%90%20%ED%95%9C%EB%A7%88%EB%94%94">
             <span class="way__h f-display">메일로 보내기</span>
-            <span class="way__p">계정 만들기 싫으시면 이쪽으로. 짧아도 됩니다. 한 줄이면 충분합니다.</span>
+            <span class="way__p">공개로 남기기 싫으시면 이쪽으로. 짧아도 됩니다. 한 줄이면 충분합니다.</span>
           </a>
         </div>
       </div>
@@ -297,6 +305,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=46584359" defer></script>
+<script src="assets/app.js?v=d3c2f6c0" defer></script>
 </body>
 </html>
