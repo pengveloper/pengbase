@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wavrel — PENGBASE</title>
+<meta name="description" content="Wavrel은 와이파이·블루투스로 사람의 움직임을 감지하는 ESP32 펌웨어들을 한 콘솔에 모아 시험하는 도구입니다. 브라우저 데모와 Windows 앱이 있습니다.">
+<meta name="theme-color" content="#14264a">
+<link rel="canonical" href="https://pengbase.com/p/wavrel/">
+<link rel="alternate" hreflang="ko" href="https://pengbase.com/p/wavrel/">
+<link rel="alternate" hreflang="en" href="https://pengbase.com/en/p/wavrel/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pengbase.com/p/wavrel/">
+<meta property="og:title" content="Wavrel — PENGBASE">
+<meta property="og:description" content="ESP32 감지 펌웨어를 한 화면에서 시험합니다. 보드가 보낸 값을 곧바로 보고, 사람이 실제로 지나간 기록과 맞춰 봅니다.">
+<meta property="og:image" content="https://pengbase.com/assets/shots/wavrel-1.webp?v=a7e83cc3">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/art/head-180.webp?v=78cb05e3" type="image/webp">
+<link rel="apple-touch-icon" href="/assets/art/head-512.webp?v=1f0abb49">
+<link rel="preload" href="/assets/fonts/bagel-sub.woff2?v=0984075f" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=fdf9ce60">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body class="proj" style="--c:95,227,180">
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top top--night" data-top>
+  <div class="wrap top__in">
+    <a class="mark" href="/" aria-label="PENGBASE 홈">
+      <img class="mark__ico" src="/assets/art/head-180.webp?v=78cb05e3" width="34" height="34" alt="" aria-hidden="true">
+      <span class="mark__w f-display">PENGBASE</span>
+    </a>
+    <nav class="nav" aria-label="바로 가기">
+      <a href="/#made">기지 지도</a>
+      <a href="/board/">게시판</a>
+      <a class="nav__lang" href="/en/p/wavrel/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ph" aria-labelledby="t-name">
+    <div class="ph__sky" aria-hidden="true"><span class="ph__glow"></span><span class="ph__ribbon"></span></div>
+    <div class="wrap ph__in">
+      <div class="ph__text">
+        <p class="ph__crumb"><a href="/#made">만들어 둔 것들</a><span aria-hidden="true">/</span><span>Wavrel</span></p>
+        <h1 class="ph__h f-display" id="t-name">Wavrel</h1>
+        <p class="ph__lead">ESP32 감지 펌웨어를 한 화면에서 시험합니다. 보드가 보낸 값을 곧바로 보고, 사람이 실제로 지나간 기록과 맞춰 봅니다.</p>
+        <p class="ph__desc">Wavrel은 와이파이·블루투스로 사람의 움직임을 감지하는 ESP32 펌웨어들을 한 콘솔에 모아 시험하는 도구입니다. 브라우저 데모와 Windows 앱이 있습니다.</p>
+        <ul class="ph__facts" role="list">
+          <li>브라우저 데모</li>
+          <li>Windows 앱</li>
+          <li>오픈소스</li>
+          <li>한국어·영어</li>
+        </ul>
+        <div class="ph__go">
+          <a class="btn btn--glow" href="https://wavrel.com/" rel="noopener" target="_blank">Wavrel 열기<span class="sr-only"> (새 창에서 열립니다)</span></a>
+          <a class="btn btn--ghost" href="/board/?service=wavrel">한마디 남기기</a>
+        </div>
+      </div>
+      <div class="ph__art">
+        <img class="ph__img" src="/assets/art/spot-wavrel.webp?v=4d4b0a17" width="380" height="577" alt="" style="view-transition-name:spot-wavrel" fetchpriority="high">
+        <span class="ph__floe" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="shots" aria-labelledby="t-shots">
+    <div class="wrap">
+      <div class="head head--row">
+        <div>
+          <h2 class="head__h f-display" id="t-shots">화면</h2>
+          <p class="head__p">실제 화면을 찍은 것입니다. 누르면 크게 봅니다.</p>
+        </div>
+        <div class="shots__ctl" data-rail-ctl hidden>
+          <button class="rbtn" type="button" data-rail-prev aria-label="앞 화면"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="rbtn" type="button" data-rail-next aria-label="다음 화면"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="shots__rail" data-rail tabindex="0" role="region" aria-label="화면 모음">
+        <figure class="shot shot--wide" style="--i:0">
+          <a class="shot__open" href="/assets/shots/wavrel-1.webp?v=a7e83cc3" data-zoom>
+            <span class="dev dev--wide"><img src="/assets/shots/wavrel-1.webp?v=a7e83cc3" width="1200" height="750" alt="Wavrel — 첫 화면." loading="eager" decoding="async"></span>
+          </a>
+          <figcaption>첫 화면.</figcaption>
+        </figure>
+        <figure class="shot shot--wide" style="--i:1">
+          <a class="shot__open" href="/assets/shots/wavrel-2.webp?v=8352f765" data-zoom>
+            <span class="dev dev--wide"><img src="/assets/shots/wavrel-2.webp?v=8352f765" width="1200" height="750" alt="Wavrel — 링크 위에 움직임 점수가 서는 3D 방." loading="lazy" decoding="async"></span>
+          </a>
+          <figcaption>링크 위에 움직임 점수가 서는 3D 방.</figcaption>
+        </figure>
+        <figure class="shot shot--phone" style="--i:2">
+          <a class="shot__open" href="/assets/shots/wavrel-3.webp?v=f0bcd8ed" data-zoom>
+            <span class="dev dev--phone"><img src="/assets/shots/wavrel-3.webp?v=f0bcd8ed" width="540" height="1169" alt="Wavrel — 휴대폰에서 본 첫 화면." loading="lazy" decoding="async"></span>
+          </a>
+          <figcaption>휴대폰에서 본 첫 화면.</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <section class="sec what" aria-labelledby="t-what">
+    <div class="wrap">
+      <h2 class="head__h f-display" id="t-what">이런 걸 해요</h2>
+      <div class="feats">
+        <div class="feat" style="--i:0">
+          <h3 class="feat__h">보드가 보는 것을 방 안에 그립니다</h3>
+          <p class="feat__p">3D 화면이 와이파이 링크마다 감지 영역을 바닥에 그리고, 최근 14초의 움직임 점수를 링크 위에 띠로 세웁니다.</p>
+        </div>
+        <div class="feat" style="--i:1">
+          <h3 class="feat__h">펌웨어는 고치지 않고 그대로</h3>
+          <p class="feat__p">ESPectre, ESPresense, Tasmota 같은 펌웨어를 각자의 설치기로 올리고 MQTT로 받습니다. Wavrel은 메시지 단계에서만 묶습니다.</p>
+        </div>
+        <div class="feat" style="--i:2">
+          <h3 class="feat__h">느낌이 아니라 검증으로</h3>
+          <p class="feat__p">사람이 링크를 지난 순간을 기록하고 감지한 구간과 맞춰, 놓친 것과 잘못 감지한 것을 숫자로 보여 줍니다. 세션마다 HTML 리포트 한 장으로 내보냅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec how" aria-labelledby="t-how">
+    <div class="wrap how__in">
+      <div>
+        <h2 class="head__h f-display" id="t-how">이렇게 써요</h2>
+        <ol class="steps2">
+          <li>브라우저에서 데모를 열면 내장 시뮬레이터로 바로 돌아갑니다.</li>
+          <li>보드를 붙이려면 Windows 앱을 받습니다. 앱을 켜면 MQTT 허브도 같이 켜집니다.</li>
+          <li>첫 화면이 알려 주는 값을 보드마다 넣으면 보고가 들어오기 시작합니다.</li>
+        </ol>
+      </div>
+      <aside class="notes" aria-labelledby="t-notes">
+        <h2 class="notes__h" id="t-notes">알아 둘 점</h2>
+        <p class="notes__p">숨기지 않고 적습니다.</p>
+        <ul class="notes__l">
+          <li>데모 화면의 값은 모두 시뮬레이터에서 나옵니다. 실측 값과 섞이지 않습니다.</li>
+          <li>로키드 안경에 카드를 띄우는 렌즈 앱은 에뮬레이터에서만 시험했고, 실제 휴대폰과 안경에서는 아직입니다.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <nav class="pn" aria-label="만들어 둔 것들">
+    <div class="wrap pn__in">
+      <a class="pn__a pn__a--prev" href="/p/pengzip/" style="--c:247,191,208">
+        <img src="/assets/art/spot-pengzip.webp?v=6ee3ea1d" width="380" height="413" alt="" loading="lazy" decoding="async">
+        <span class="pn__l">앞 기지</span>
+        <span class="pn__n f-display">펭집</span>
+      </a>
+      <a class="pn__a pn__a--next" href="/p/cuenote/" style="--c:113,214,247">
+        <img src="/assets/art/spot-cuenote.webp?v=a2769da8" width="380" height="381" alt="" loading="lazy" decoding="async">
+        <span class="pn__l">다음 기지</span>
+        <span class="pn__n f-display">큐노트</span>
+      </a>
+    </div>
+    <p class="wrap pn__all"><a href="/#made">지도에서 전부 보기</a></p>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <img class="foot__ico" src="/assets/art/head-180.webp?v=78cb05e3" width="44" height="44" loading="lazy" alt="" aria-hidden="true">
+    <div>
+      <p class="foot__p"><b class="f-display">PENGBASE</b> 펭베이스. 혼자 만드는 것들을 열어 두는 기지입니다.</p>
+      <p class="foot__meta">
+        <a href="mailto:jason.jang.ko@gmail.com">메일</a>
+        <a href="/privacy/">개인정보처리방침</a>
+        <a href="/en/p/wavrel/" hreflang="en" lang="en">English</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="zoom" data-zoom-dlg aria-label="화면">
+  <button class="zoom__x" type="button" data-zoom-x>닫기</button>
+  <img alt="" data-zoom-img>
+</dialog>
+
+<script src="/assets/app.js?v=33333ce8" defer></script>
+</body>
+</html>

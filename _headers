@@ -91,6 +91,31 @@
 /en/privacy/
   Cache-Control: public, max-age=3600
 
+# ── 만든 것 소개 · 작업 일지 · RSS ───────────────
+/p/*
+  Permissions-Policy: camera=(), microphone=()
+  Cache-Control: public, max-age=300
+
+/en/p/*
+  Cache-Control: public, max-age=300
+
+/changes/*
+  Permissions-Policy: camera=(), microphone=()
+
+/changes/
+  Cache-Control: public, max-age=300
+
+/en/changes/
+  Cache-Control: public, max-age=300
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=900
+
+/en/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=900
+
 # 관리 화면은 검색에 걸리지 않게, 캐시도 하지 않는다
 /admin/*
   Permissions-Policy: camera=(), microphone=()

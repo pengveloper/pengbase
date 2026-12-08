@@ -12,6 +12,8 @@ Cloudflare Pages 가 `main` 을 그대로 내보냅니다.
 ```
 index.html                    한 장짜리 본문 — 첫 화면 / 지금 어디까지 / 기지 지도 / 작업 일지 / 한마디
 en/                           영문판 (첫 화면·게시판·개인정보처리방침)
+p/<slug>/                     만든 것마다 소개 페이지 (영문은 en/p/<slug>/)
+changes/                      작업 일지 전체, feed.xml · en/feed.xml 은 RSS
 board/                        게시판. 한국어·영문 게시판이 같은 글을 함께 본다
 admin/                        관리 화면 (Cloudflare Access 로 운영자만)
 privacy/                      개인정보처리방침
@@ -23,6 +25,10 @@ assets/app.js                 첫 화면(글자·눈·시차), 로드맵 물고�
 assets/board.js, admin.js     게시판과 관리 화면
 assets/art/                   펭귄과 건물 그림
 assets/fonts/bagel-sub.woff2  제목 글꼴(쓰는 글자만 남긴 것)
+tools/content/                소개 페이지(projects.json)와 작업 일지(changes.json)의 내용
+tools/build_projects.py       소개 페이지를 굽는다
+tools/build_changes.py        일지 페이지·RSS·첫 화면의 최근 일지를 굽는다
+assets/shots/                 소개 페이지의 실제 화면 사진
 tools/stamp_assets.py         자산 주소에 내용 해시를 붙인다
 tools/subset_display_font.py  제목 글꼴을 쓰는 글자만 남겨 굽는다
 tools/fonts/                  제목 글꼴 원본과 라이선스(OFL)
@@ -32,6 +38,7 @@ _headers                      Cloudflare Pages 응답 헤더
 
 ## 손볼 때
 
+- 소개 페이지나 일지를 고칠 땐 `tools/content/` 의 JSON 을 고치고 `python3 tools/build_projects.py`, `python3 tools/build_changes.py` 를 돌린다. 굽고 나면 해시가 빠지므로 아래 두 가지를 꼭 이어서 돌린다.
 - 제목 글을 고쳤으면 `python3 tools/subset_display_font.py`, 그다음 `python3 tools/stamp_assets.py`.
 
 - 자바스크립트가 꺼져 있어도 본문이 전부 읽혀야 한다.
@@ -44,5 +51,4 @@ _headers                      Cloudflare Pages 응답 헤더
 
 ## 앞으로
 
-- 바뀐 것 모아 보기와 RSS
 - 게시판 글에도 추천 누르기

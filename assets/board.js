@@ -370,6 +370,14 @@
 
   /* ── 주소 ──────────────────────────────────────────────────── */
   var baseTitle = document.title;
+  // 소개 페이지에서 ?service=펭쌤 처럼 들어오면 그 서비스 글만 보이고, 새 글도 그 서비스로 시작한다
+  (function () {
+    var svc = new URLSearchParams(location.search).get("service");
+    if (!svc || !T.services[svc]) return;
+    filters.service = svc;
+    var fs = $("[data-f-service]"); if (fs) fs.value = svc;
+    var cs = document.querySelector('[data-composer] [name="service"]'); if (cs) cs.value = svc;
+  })();
   function route() {
     var m = location.hash.match(/^#p(\d+)$/);
     if (m) renderPost(+m[1]);

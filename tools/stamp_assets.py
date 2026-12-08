@@ -32,7 +32,7 @@ CSS_REFS = {
     "assets/styles.css": ["assets/fonts/bagel-sub.woff2"],
 }
 # 이 폴더 안의 파일은 전부 찍는다. 새 이미지를 넣어도 목록을 고칠 일이 없다.
-MEDIA_DIRS = ["assets/art", "light/media"]
+MEDIA_DIRS = ["assets/art", "assets/shots", "light/media"]
 
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()[:8]

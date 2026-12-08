@@ -123,6 +123,8 @@
     var pName = map.querySelector("[data-panel-name]");
     var pDesc = map.querySelector("[data-panel-desc]");
     var pGo = map.querySelector("[data-panel-go]");
+    var pOpen = map.querySelector("[data-panel-open]");
+    var pShot = map.querySelector("[data-panel-shot]");
     var wide = window.matchMedia("(min-width: 900px)");
 
     spots.forEach(function (s, i) { s.style.setProperty("--n", i); });
@@ -138,8 +140,17 @@
       pName.textContent = s.querySelector(".spot__name").textContent;
       pDesc.textContent = s.querySelector(".spot__desc").textContent;
       pGo.href = a.getAttribute("href");
-      if (a.getAttribute("rel")) pGo.setAttribute("rel", a.getAttribute("rel")); else pGo.removeAttribute("rel");
-      pGo.textContent = pName.textContent + " 들어가 보기";
+      var open = s.getAttribute("data-open");
+      if (pOpen && open) {
+        pOpen.href = open;
+        if (/^https?:/.test(open)) { pOpen.target = "_blank"; pOpen.rel = "noopener"; } else { pOpen.removeAttribute("target"); pOpen.removeAttribute("rel"); }
+      }
+      if (pShot) {
+        var slug = s.getAttribute("data-slug");
+        pShot.parentNode.classList.remove("is-in");
+        pShot.onload = function () { pShot.parentNode.classList.add("is-in"); };
+        pShot.src = "/assets/shots/" + slug + "-thumb.webp";
+      }
       var c = getComputedStyle(s).getPropertyValue("--c").trim();
       if (c) panel.style.setProperty("--pc", c);
       panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap");
@@ -249,6 +260,54 @@
         if (hint) hint.hidden = false;
       })
       .catch(function () {});
+  })();
+
+  /* 소개 페이지: 화면 띠 넘기기와 크게 보기. 스크립트가 없으면 띠는 손으로 넘기고, 사진은 새 주소로 열린다. */
+  (function rail() {
+    var r = document.querySelector("[data-rail]");
+    if (!r) return;
+    var ctl = document.querySelector("[data-rail-ctl]");
+    var prev = document.querySelector("[data-rail-prev]"), next = document.querySelector("[data-rail-next]");
+    var step = function (dir) {
+      var items = Array.prototype.slice.call(r.children);
+      // 첫 화면이 놓인 자리를 0 으로 보고, 각 화면이 그 자리에 오도록 넘긴다
+      var x = r.scrollLeft, base = items[0].offsetLeft;
+      var target = null;
+      if (dir > 0) { for (var i = 0; i < items.length; i++) { if (items[i].offsetLeft - base > x + 4) { target = items[i]; break; } } }
+      else { for (var j = items.length - 1; j >= 0; j--) { if (items[j].offsetLeft - base < x - 4) { target = items[j]; break; } } }
+      if (target) r.scrollTo({ left: target.offsetLeft - base, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    var sync = function () {
+      var max = r.scrollWidth - r.clientWidth;
+      if (ctl) ctl.hidden = max < 8;
+      if (prev) prev.disabled = r.scrollLeft < 4;
+      if (next) next.disabled = r.scrollLeft > max - 4;
+    };
+    if (prev) prev.addEventListener("click", function () { step(-1); });
+    if (next) next.addEventListener("click", function () { step(1); });
+    r.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    var t; r.addEventListener("scroll", function () { cancelAnimationFrame(t); t = requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+
+    var dlg = document.querySelector("[data-zoom-dlg]");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+    var img = dlg.querySelector("[data-zoom-img]"), opener = null;
+    r.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-zoom]");
+      if (!a) return;
+      e.preventDefault();
+      var src = a.querySelector("img");
+      img.src = a.getAttribute("href"); img.alt = src ? src.alt : "";
+      opener = a; dlg.showModal();
+    });
+    var close = function () { dlg.close(); };
+    dlg.querySelector("[data-zoom-x]").addEventListener("click", close);
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+    dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus({ preventScroll: true }); });
   })();
 
   (function peek() {
