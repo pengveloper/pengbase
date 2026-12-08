@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>천장 무드등 — 폰으로 켜는 조명과 일출 알람</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="무드등">
+<meta name="description" content="휴대폰을 화면이 천장을 보게 눕혀두고 쓰는 무드등. 패턴 11종, 일출 알람, 빗소리·모닥불 사운드, 수면 타이머. 설치 없이 브라우저에서 바로.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="천장 무드등">
+<meta property="og:description" content="폰을 천장 보게 눕혀두면 조명이 됩니다. 패턴 11종, 일출 알람, 빗소리·모닥불.">
+<meta property="og:image" content="https://pengbase.com/light/app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="천장 무드등">
+<meta name="twitter:description" content="폰을 천장 보게 눕혀두면 조명이 됩니다. 패턴 11종, 일출 알람, 빗소리·모닥불.">
+<meta name="twitter:image" content="https://pengbase.com/light/app/og.png">
+<link rel="canonical" href="https://pengbase.com/light/app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:url" content="https://pengbase.com/light/app/">
+<meta property="og:site_name" content="PENGBASE">
+<meta name="author" content="PENGBASE">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon.svg">
+<style>
+:root{color-scheme:dark;--ui:rgba(16,16,20,.86);--line:rgba(255,255,255,.14);--accent:#ffd9a0;--dim:rgba(255,255,255,.55)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+body{font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0;overflow:hidden;background:#000;touch-action:none}
+#shift{position:absolute;inset:0;animation:drift 200s linear infinite}
+@keyframes drift{0%{transform:translate(0,0)}25%{transform:translate(1.5%,-1.2%)}
+50%{transform:translate(-1.3%,1.4%)}75%{transform:translate(1.2%,1.1%)}100%{transform:translate(0,0)}}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scale(1.18);will-change:filter}
+
+#hud{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;
+padding:18px 26px;border-radius:16px;background:rgba(0,0,0,.52);backdrop-filter:blur(14px);
+font-size:15px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .22s;white-space:nowrap}
+#hud.on{opacity:1}
+#hint{position:fixed;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;
+font-size:13px;color:rgba(255,255,255,.45);transition:opacity .8s;pointer-events:none;z-index:5;padding:0 20px}
+#hint.gone{opacity:0}
+#lockbadge{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+z-index:7;font-size:12px;color:rgba(255,255,255,.4);opacity:0;transition:opacity .3s;pointer-events:none}
+#lockbadge.on{opacity:1}
+
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ui);
+backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border-top:1px solid var(--line);
+border-radius:18px 18px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+transform:translateY(calc(100% + 6px));transition:transform .34s cubic-bezier(.22,.9,.26,1);
+max-height:82vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#sheet.show{transform:translateY(0)}
+#grab{width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;background:rgba(255,255,255,.05);padding:4px;border-radius:12px}
+.tabs button{flex:1;padding:8px 0;border:0;border-radius:9px;background:transparent;color:var(--dim);
+font-size:13px;font-family:inherit}
+.tabs button[aria-selected="true"]{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.pane{display:none}.pane.on{display:block}
+.modes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+font-size:13.5px;color:#fff;white-space:nowrap;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);color:#1a1205;border-color:transparent;font-weight:600}
+.row{display:flex;align-items:center;gap:12px;margin:9px 0}
+.row label{flex:0 0 54px;font-size:13px;color:var(--dim)}
+.row output{flex:0 0 48px;text-align:right;font-size:12px;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+background:#fff;margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+#hue::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+#hue::-moz-range-track{background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.strip{display:flex;gap:6px;margin:10px 0}
+.strip .chip{flex:1;text-align:center;padding:9px 0;font-size:12.5px}
+.sect{margin:16px 0 7px;font-size:11.5px;letter-spacing:.05em;color:var(--accent);font-weight:700}
+.btn{padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+color:#fff;font-size:13px;font-family:inherit}
+.btn.on{background:rgba(255,217,160,.18);border-color:rgba(255,217,160,.42);color:var(--accent)}
+.foot{display:flex;gap:7px;margin-top:10px}.foot .btn{flex:1}
+.note{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.4);margin:8px 0 0}
+#status{margin-top:11px;font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.42);white-space:pre-line}
+.alarmrow{display:flex;gap:9px;align-items:center;margin:10px 0}
+input[type=time]{flex:1;padding:11px 12px;border-radius:12px;border:1px solid var(--line);
+background:rgba(255,255,255,.06);color:#fff;font-size:17px;font-family:inherit;font-variant-numeric:tabular-nums}
+#presets{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.preset{display:inline-flex;align-items:center;gap:7px;padding:8px 10px 8px 13px;border-radius:999px;
+border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:13px}
+.preset b{font-weight:500}
+.preset i{font-style:normal;color:rgba(255,255,255,.4);padding:0 2px}
+.saverow{display:flex;gap:7px;margin-top:8px}
+.saverow input[type=text]{flex:1;padding:10px 12px;border-radius:11px;border:1px solid var(--line);
+background:rgba(255,255,255,.06);color:#fff;font-size:14px;font-family:inherit;min-width:0}
+
+#intro{position:fixed;inset:0;z-index:20;background:#07070b;overflow-y:auto;touch-action:pan-y;
+padding:calc(26px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom))}
+#intro.hide{display:none}
+#intro h1{margin:0 0 6px;font-size:23px;letter-spacing:-.4px}
+#intro .sub{margin:0 0 4px;color:var(--dim);font-size:14px}
+#intro h2{margin:24px 0 9px;font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:700}
+#intro ol,#intro ul{margin:0;padding-left:19px;font-size:14.5px;color:rgba(255,255,255,.84)}
+#intro li{margin:7px 0}
+.warn{margin-top:22px;padding:13px 15px;border-radius:12px;background:rgba(255,150,110,.09);
+border:1px solid rgba(255,150,110,.22);font-size:13.5px;line-height:1.6;color:rgba(255,214,194,.92)}
+.diag{margin-top:20px;padding:13px 15px;border-radius:12px;background:rgba(255,255,255,.04);
+border:1px solid var(--line);font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.5)}
+.diag b{color:rgba(255,255,255,.78);font-weight:600}
+.ok{color:#9fe0a8}.no{color:#ffa98f}
+#go{display:block;width:100%;margin-top:24px;padding:16px;border:0;border-radius:14px;
+background:var(--accent);color:#1a1205;font-size:16px;font-weight:700;font-family:inherit}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
+z-index:30;padding:11px 18px;border-radius:12px;background:rgba(32,32,38,.95);font-size:13.5px;
+opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;max-width:90vw}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#shift{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="stage"><div id="shift"><canvas id="c"></canvas></div></div>
+<div id="hud"></div>
+<div id="lockbadge">조작 잠김 · 길게 눌러 해제</div>
+<div id="hint">탭하면 조절판 · 위아래로 쓸면 밝기 · 좌우로 쓸면 패턴</div>
+<div id="toast"></div>
+
+<section id="sheet" role="dialog" aria-label="조절판">
+  <div id="grab"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-light" aria-selected="true" aria-controls="pane-light">조명</button>
+    <button role="tab" id="tab-sound" aria-selected="false" aria-controls="pane-sound">소리</button>
+    <button role="tab" id="tab-sleep" aria-selected="false" aria-controls="pane-sleep">수면·알람</button>
+  </div>
+
+  <div class="pane on" id="pane-light" role="tabpanel">
+    <div class="modes" id="modes"></div>
+    <div id="colorbox" hidden>
+      <div class="row"><label for="hue">색상</label><input id="hue" type="range" min="0" max="360" value="30"><output id="hueo">30°</output></div>
+      <div class="row"><label for="sat">채도</label><input id="sat" type="range" min="0" max="100" value="70"><output id="sato">70%</output></div>
+    </div>
+    <div class="row"><label for="lv">밝기</label><input id="lv" type="range" min="2" max="100" value="100"><output id="lvo">100%</output></div>
+    <div class="row"><label for="sp">속도</label><input id="sp" type="range" min="20" max="200" value="100"><output id="spo">1.0×</output></div>
+    <div class="row"><label for="wm">색온도</label><input id="wm" type="range" min="-100" max="100" value="0"><output id="wmo">중립</output></div>
+    <div class="sect">프리셋</div>
+    <div id="presets"></div>
+    <div class="saverow">
+      <input type="text" id="pname" placeholder="이름 (예: 잘 때)" maxlength="12" autocomplete="off">
+      <button class="btn" id="bSave">저장</button>
+    </div>
+    <div class="foot">
+      <button class="btn on" id="bSmooth">부드럽게</button>
+      <button class="btn" id="bFs">전체화면</button>
+      <button class="btn" id="bShare">링크 복사</button>
+    </div>
+  </div>
+
+  <div class="pane" id="pane-sound" role="tabpanel">
+    <div class="modes" id="sounds"></div>
+    <div class="row"><label for="vol">음량</label><input id="vol" type="range" min="0" max="100" value="45"><output id="volo">45%</output></div>
+    <p class="note">소리는 파일을 내려받지 않고 기기에서 직접 만들어 냅니다. 데이터를 쓰지 않고 비행기 모드에서도 납니다. 음악 반응 패턴을 함께 쓰면 이 소리에 반응합니다.</p>
+  </div>
+
+  <div class="pane" id="pane-sleep" role="tabpanel">
+    <div class="sect">수면 타이머</div>
+    <div class="strip" id="timer"></div>
+    <p class="note">종료 60초 전부터 서서히 어두워집니다. 알람이 걸려 있으면 화면은 꺼지지 않고 검게만 둡니다.</p>
+    <div class="sect">일출 알람</div>
+    <div class="alarmrow">
+      <input type="time" id="atime" value="07:00">
+      <button class="btn" id="bAlarm">켜기</button>
+    </div>
+    <div class="strip" id="ramp"></div>
+    <p class="note" id="alarmnote">설정한 시각 전부터 화면이 서서히 밝아집니다. 브라우저가 열려 있고 화면이 켜져 있어야 동작하므로, 폰을 충전기에 꽂고 이 화면을 켜 둔 채로 두세요.</p>
+  </div>
+
+  <div id="status"></div>
+</section>
+
+<section id="intro">
+  <h1>천장 무드등</h1>
+  <p class="sub">폰을 화면이 천장을 보게 눕혀두고 쓰는 조명입니다.</p>
+  <h2>가장 밝게 쓰려면</h2>
+  <ol id="steps"></ol>
+  <h2>조작</h2>
+  <ul>
+    <li>화면을 <b>탭</b>하면 조절판이 열립니다.</li>
+    <li><b>위아래로 쓸면</b> 밝기, <b>좌우로 쓸면</b> 패턴이 바뀝니다.</li>
+    <li><b>길게 누르면</b> 조작이 잠깁니다. 뒤척이다 설정이 바뀌는 걸 막아줍니다.</li>
+  </ul>
+  <h2>더 예쁘게 쓰는 팁</h2>
+  <ul>
+    <li>폰 위에 반투명 컵이나 물이 든 유리컵을 올리면 빛이 퍼지면서 물결 무늬가 생깁니다.</li>
+    <li>천장이 흰색일 때 가장 밝습니다. 어두운 천장이면 흰 종이나 수건을 띄워보세요.</li>
+    <li>일출 알람을 쓸 거면 충전기에 꽂고 머리맡에 화면이 위를 보게 두세요.</li>
+  </ul>
+  <div class="warn">
+    <b>알아두실 점</b><br>
+    폰 화면의 광량은 대략 10~30루멘, 양초 한두 개 수준입니다. 어두운 방의 간접 조명으로는 충분하지만 방을 밝히는 조명은 아닙니다.<br><br>
+    OLED는 고휘도 화면을 장시간 띄우면 번인 위험이 있습니다. 모든 패턴이 계속 움직이고 화면 전체가 천천히 흔들리도록 만들었지만, 매일 몇 시간씩 쓸 거라면 타이머를 꼭 켜두세요. 최대 밝기 + 화면 꺼짐 방지는 발열과 배터리 소모가 큽니다. 충전 중 사용을 권합니다.
+  </div>
+  <div class="diag" id="diag"></div>
+  <button id="go">시작</button>
+</section>
+<script>
+'use strict';
+var $ = function(s){ return document.querySelector(s); };
+var clamp = function(v,a,b){ return v<a?a:v>b?b:v; };
+
+/* ---------- 값 노이즈 ---------- */
+var P = new Uint8Array(512);
+(function(){
+  var p=[],i,j,t,s=1337, rnd=function(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; };
+  for(i=0;i<256;i++)p[i]=i;
+  for(i=255;i>0;i--){ j=(rnd()*(i+1))|0; t=p[i]; p[i]=p[j]; p[j]=t; }
+  for(i=0;i<512;i++)P[i]=p[i&255];
+})();
+function h3(x,y,z){ return P[(P[(P[x&255]+(y&255))&255]+(z&255))&255]*0.00392156862745098; }
+function vn(x,y,z){
+  var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+  var xf=x-xi,yf=y-yi,zf=z-zi;
+  var u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+  var c000=h3(xi,yi,zi),c100=h3(xi+1,yi,zi),c010=h3(xi,yi+1,zi),c110=h3(xi+1,yi+1,zi);
+  var c001=h3(xi,yi,zi+1),c101=h3(xi+1,yi,zi+1),c011=h3(xi,yi+1,zi+1),c111=h3(xi+1,yi+1,zi+1);
+  var x00=c000+(c100-c000)*u,x10=c010+(c110-c010)*u,x01=c001+(c101-c001)*u,x11=c011+(c111-c011)*u;
+  var y0=x00+(x10-x00)*v,y1=x01+(x11-x01)*v;
+  return y0+(y1-y0)*w;
+}
+function fbm(x,y,z,oct){
+  var a=0.5,f=1,sum=0,nrm=0,i;
+  for(i=0;i<oct;i++){ sum+=a*vn(x*f,y*f,z*f); nrm+=a; a*=0.5; f*=2.03; }
+  return sum/nrm;
+}
+
+/* ---------- 팔레트 ---------- */
+var PAL = {
+  breathe:[[0,.03,.02,.08],[.40,.30,.13,.44],[.76,.92,.42,.42],[1,1,.86,.72]],
+  candle: [[0,.05,.01,0],[.34,.54,.13,.01],[.68,1,.47,.07],[.89,1,.76,.33],[1,1,.95,.76]],
+  fire:   [[0,.04,.01,0],[.26,.40,.06,.01],[.52,.88,.22,.02],[.74,1,.52,.08],[.90,1,.78,.30],[1,1,.94,.70]],
+  aurora: [[0,.01,.02,.07],[.30,.03,.34,.28],[.56,.19,.94,.58],[.79,.46,.84,.95],[1,.95,.72,1]],
+  sunset: [[0,.06,.02,.15],[.28,.30,.07,.29],[.55,.72,.17,.25],[.80,1,.52,.22],[1,1,.85,.56]],
+  ocean:  [[0,0,.03,.11],[.35,.02,.22,.43],[.63,.10,.55,.70],[.86,.42,.86,.93],[1,.86,.98,1]],
+  rain:   [[0,.01,.03,.08],[.34,.04,.12,.26],[.62,.10,.32,.52],[.85,.44,.72,.88],[1,.88,.97,1]],
+  stars:  [[0,.01,.01,.05],[.38,.04,.06,.20],[.66,.14,.20,.46],[.88,.62,.72,.95],[1,1,1,1]],
+  neon:   [[0,.03,0,.10],[.28,.52,.03,.55],[.52,.88,.10,.72],[.74,.24,.52,1],[.90,.10,.88,.92],[1,.80,1,1]],
+  music:  [[0,.02,.01,.07],[.30,.24,.05,.40],[.56,.80,.12,.44],[.79,1,.45,.24],[1,1,.89,.62]],
+  sunrise:[[0,.01,.00,.02],[.22,.18,.02,.04],[.44,.55,.09,.05],[.64,.92,.32,.08],[.82,1,.63,.26],[1,1,.92,.72]]
+};
+function pal(st,p,o){
+  if(p<0)p=0; else if(p>1)p=1;
+  var i=0,n=st.length;
+  while(i<n-2 && p>st[i+1][0]) i++;
+  var a=st[i],b=st[i+1],d=b[0]-a[0],f=d>0?(p-a[0])/d:0;
+  o[0]=a[1]+(b[1]-a[1])*f; o[1]=a[2]+(b[2]-a[2])*f; o[2]=a[3]+(b[3]-a[3])*f;
+}
+
+/* ---------- 모드 ---------- */
+var MODES = [
+  {id:'breathe',name:'브리딩'},{id:'candle',name:'캔들'},{id:'fire',name:'모닥불'},
+  {id:'aurora',name:'오로라'},{id:'sunset',name:'선셋'},{id:'ocean',name:'오션'},
+  {id:'rain',name:'빗방울'},{id:'stars',name:'별하늘'},{id:'neon',name:'네온'},
+  {id:'music',name:'음악 반응'},{id:'solid',name:'단색'}
+];
+var out = new Float32Array(3), PREP = {}, DRAW = {};
+
+var bEnv = 0;
+PREP.breathe = function(t){
+  var C=12.4,p=t%C;
+  if(p<4) bEnv=0.5-0.5*Math.cos(Math.PI*p/4);
+  else if(p<5.2) bEnv=1;
+  else if(p<11.2) bEnv=0.5+0.5*Math.cos(Math.PI*(p-5.2)/6);
+  else bEnv=0;
+};
+DRAW.breathe = function(fx,fy,t,o){
+  var dx=fx-0.5,dy=(fy-0.5)*0.76, r=Math.sqrt(dx*dx+dy*dy)*2.0;
+  var vg=1-r*r; if(vg<0)vg=0;
+  var n=(fbm(fx*1.5,fy*1.5,t*0.05,2)-0.5)*0.22;
+  pal(PAL.breathe,(0.10+0.90*bEnv)*vg+n*bEnv,o);
+};
+
+var cF=1,cX=.5,cY=.56;
+PREP.candle = function(t){
+  cF=0.72+0.20*fbm(t*2.4,11.3,t*0.9,3)+0.10*fbm(t*6.4,3.1,0.7,2);
+  cX=0.5+0.07*(fbm(t*0.8,2.2,5.5,2)-0.5);
+  cY=0.56+0.06*(fbm(t*0.9,7.7,1.1,2)-0.5);
+};
+DRAW.candle = function(fx,fy,t,o){
+  var dx=fx-cX,dy=(fy-cY)*0.80, r=Math.sqrt(dx*dx+dy*dy)*1.72;
+  var v=1-r; if(v<0)v=0;
+  pal(PAL.candle,v*v*(3-2*v)*cF,o);
+};
+
+var fK=1;
+PREP.fire = function(t){ fK=0.70+0.20*fbm(t*2.0,3.3,t*0.8,3)+0.12*fbm(t*3.4,9.1,0.4,2); };
+DRAW.fire = function(fx,fy,t,o){
+  var base=fy;                       // 불씨는 아래, 불꽃이 위로 올라간다
+  var bed=base*base*base*1.9;
+  var lick=fbm(fx*2.8,fy*1.5+t*0.85,t*0.45,2);
+  var flame=(lick-0.42)*base*base*2.2;
+  if(flame<0)flame=0;
+  var edge=1-Math.abs(fx-0.5)*1.25; if(edge<0)edge=0;
+  pal(PAL.fire,(bed*0.85+flame)*fK*edge,o);
+};
+
+DRAW.aurora = function(fx,fy,t,o){
+  var warp=fbm(fx*1.25,fy*0.55-t*0.06,t*0.04,2);
+  var band=vn(fx*3.0+warp*2.0,fy*0.85-t*0.11,t*0.03);
+  var cur=Math.sin((band*4.2+fx*2.4)*Math.PI);
+  if(cur<0)cur=0; else cur=cur*cur;
+  var fall=1-fy*0.70; if(fall<0)fall=0;
+  pal(PAL.aurora,cur*fall*1.18+0.17,o);
+};
+
+DRAW.sunset = function(fx,fy,t,o){
+  var w=fbm(fx*1.05,fy*0.8,t*0.035,2);
+  pal(PAL.sunset,fy*0.92+(w-0.5)*0.46,o);   // 따뜻한 지평선이 아래쪽
+};
+
+DRAW.ocean = function(fx,fy,t,o){
+  var u=fx*5.6+fbm(fx*1.9,fy*1.9,t*0.09,2)*3.4;
+  var v=fy*5.6+fbm(fx*1.9+5,fy*1.9+5,t*0.08,2)*3.4;
+  var c=Math.abs(Math.sin(u))*Math.abs(Math.sin(v));
+  c=c*c*c*1.9;
+  pal(PAL.ocean,0.20+0.20*(1-fy)+c,o);
+};
+
+DRAW.rain = function(fx,fy,t,o){
+  var N=26, cx=fx*N, col=Math.floor(cx);
+  var ph=h3(col*7+1,3,11), sp=0.55+ph*1.0;
+  var y=(fy+t*sp+ph*3.1)%1;
+  var streak=1-Math.abs(y-0.5)*8.5; if(streak<0)streak=0;
+  var prof=1-Math.abs(cx-col-0.5)*2.1; if(prof<0)prof=0;
+  var drop=streak*prof*(0.45+0.55*h3(col*3+5,5,2));
+  var mist=fbm(fx*1.6,fy*1.2-t*0.12,t*0.05,2)*0.16;
+  pal(PAL.rain,0.12+0.10*(1-fy)+mist+drop*0.82,o);
+};
+
+DRAW.stars = function(fx,fy,t,o){
+  var neb=fbm(fx*1.1,fy*1.0,t*0.02,2);
+  var base=0.06+neb*neb*0.26;
+  var sx=Math.floor(fx*64),sy=Math.floor(fy*130);
+  var r=h3(sx*13+1,sy*7+3,5), s=0;
+  if(r>0.978){ var tw=0.45+0.55*Math.sin(t*1.6+r*120); s=((r-0.978)/0.022)*tw; }
+  pal(PAL.stars,base+s,o);
+};
+
+DRAW.neon = function(fx,fy,t,o){
+  var w=fbm(fx*0.9,fy*0.9,t*0.06,2);
+  var p=(fx*0.3+fy*0.7+w*0.55+t*0.05)%1;
+  var band=0.5+0.5*Math.sin(p*Math.PI*4);
+  pal(PAL.neon,0.16+band*0.82,o);
+};
+
+var mB=.3,mM=.25,mH=.15;
+function bandAvg(d,a,b){ var s=0,i,n=0; for(i=a;i<=b&&i<d.length;i++){ s+=d[i]; n++; } return n?s/(n*255):0; }
+PREP.music = function(t){
+  var d = Snd.data();
+  if(d){ mB+=(bandAvg(d,1,8)-mB)*0.34; mM+=(bandAvg(d,9,48)-mM)*0.24; mH+=(bandAvg(d,49,140)-mH)*0.18; }
+  else { mB=0.34+0.28*Math.sin(t*1.7)*Math.sin(t*0.41); mM=0.28+0.18*Math.sin(t*0.93+1); mH=0.16+0.10*Math.sin(t*2.3); }
+};
+DRAW.music = function(fx,fy,t,o){
+  var dx=fx-0.5,dy=(fy-0.5)*0.78,r=Math.sqrt(dx*dx+dy*dy);
+  var ring=1-Math.abs(r-mB*0.46)*5.2; if(ring<0)ring=0;
+  var core=1-r*(2.3-mB*0.95); if(core<0)core=0;
+  var sw=fbm(fx*2.1,fy*2.1,t*0.22+mM*2,2)-0.5;
+  pal(PAL.music,core*core*(0.45+mB*0.9)+ring*0.5*mM+sw*mH*0.9+0.05,o);
+};
+
+var sR=1,sG=.78,sB=.45,sPulse=1;
+function hsl2rgb(h,s,l){
+  h=((h%360)+360)%360/360;
+  var q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q;
+  var f=function(x){ if(x<0)x+=1; if(x>1)x-=1;
+    if(x<1/6)return p+(q-p)*6*x; if(x<0.5)return q; if(x<2/3)return p+(q-p)*(2/3-x)*6; return p; };
+  return [f(h+1/3),f(h),f(h-1/3)];
+}
+PREP.solid = function(t){
+  var c=hsl2rgb(hueV,satV/100,0.52); sR=c[0]; sG=c[1]; sB=c[2];
+  sPulse=0.97+0.03*Math.sin(t*0.45);
+};
+DRAW.solid = function(fx,fy,t,o){
+  var dx=fx-0.5,dy=(fy-0.5)*0.8;
+  var vg=1-(dx*dx+dy*dy)*0.5, k=sPulse*vg;
+  o[0]=sR*k; o[1]=sG*k; o[2]=sB*k;
+};
+
+var sunP = 0;
+DRAW.sunrise = function(fx,fy,t,o){
+  var horizon=1.10-sunP*0.52, d=fy-horizon;
+  var glow=Math.exp(-Math.abs(d)*(6.0-sunP*3.0));
+  var sky=(1-fy*0.78)*(0.06+sunP*0.42); if(sky<0)sky=0;
+  var n=(fbm(fx*1.2,fy*1.0,t*0.03,2)-0.5)*0.10*sunP;
+  pal(PAL.sunrise,glow*(0.30+sunP*0.90)+sky*0.5+n,o);
+};
+
+/* ---------- 사운드 (파일 없이 합성) ---------- */
+var Snd = (function(){
+  var ctx=null, master=null, analyser=null, fdata=null, live=[], kind='none', crackTO=0, vol=0.45;
+  var bufs={};
+  function makeBuf(type){
+    if(bufs[type]) return bufs[type];
+    var n=Math.floor(ctx.sampleRate*4), b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0);
+    var last=0, b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0, i, w;
+    for(i=0;i<n;i++){
+      w=Math.random()*2-1;
+      if(type==='brown'){ last=(last+0.02*w)/1.02; d[i]=last*3.5; }
+      else if(type==='pink'){
+        b0=0.99886*b0+w*0.0555179; b1=0.99332*b1+w*0.0750759; b2=0.96900*b2+w*0.1538520;
+        b3=0.86650*b3+w*0.3104856; b4=0.55000*b4+w*0.5329522; b5=-0.7616*b5-w*0.0168980;
+        d[i]=(b0+b1+b2+b3+b4+b5+b6+w*0.5362)*0.11; b6=w*0.115926;
+      } else d[i]=w;
+    }
+    bufs[type]=b; return b;
+  }
+  function src(type,loop){
+    var s=ctx.createBufferSource(); s.buffer=makeBuf(type); s.loop=loop!==false; return s;
+  }
+  function ensure(){
+    if(ctx) return ctx.state==='suspended' ? ctx.resume() : Promise.resolve();
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return Promise.reject(new Error('no audio'));
+    ctx=new AC();
+    master=ctx.createGain(); master.gain.value=vol;
+    analyser=ctx.createAnalyser(); analyser.fftSize=1024; analyser.smoothingTimeConstant=0.6;
+    fdata=new Uint8Array(analyser.frequencyBinCount);
+    master.connect(analyser); master.connect(ctx.destination);
+    return ctx.state==='suspended' ? ctx.resume() : Promise.resolve();
+  }
+  function stopAll(){
+    clearTimeout(crackTO); crackTO=0;
+    live.forEach(function(n){ try{ n.stop ? n.stop() : n.disconnect(); }catch(e){} });
+    live=[]; kind='none';
+  }
+  function keep(n){ live.push(n); return n; }
+  function crackle(){
+    if(kind!=='fire'||!ctx) return;
+    var now=ctx.currentTime;
+    var s=src('white',false), g=ctx.createGain(), f=ctx.createBiquadFilter();
+    f.type='bandpass'; f.frequency.value=900+Math.random()*2600; f.Q.value=2.2;
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.22+Math.random()*0.5,now+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+0.05+Math.random()*0.09);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(now); s.stop(now+0.2);
+    crackTO=setTimeout(crackle,90+Math.random()*700);
+  }
+  function build(k){
+    var g,f,lfo,lg,s;
+    if(k==='rain'){
+      s=keep(src('white')); f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1500; f.Q.value=0.55;
+      g=ctx.createGain(); g.gain.value=0.55;
+      s.connect(f); f.connect(g); g.connect(master); s.start();
+      var s2=keep(src('brown')); var f2=ctx.createBiquadFilter(); f2.type='lowpass'; f2.frequency.value=320;
+      var g2=ctx.createGain(); g2.gain.value=0.45;
+      s2.connect(f2); f2.connect(g2); g2.connect(master); s2.start();
+    } else if(k==='fire'){
+      s=keep(src('brown')); f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=700;
+      g=ctx.createGain(); g.gain.value=0.62;
+      s.connect(f); f.connect(g); g.connect(master); s.start();
+      kind=k; crackle(); return;
+    } else if(k==='waves'){
+      s=keep(src('white')); f=ctx.createBiquadFilter(); f.type='lowpass'; f.frequency.value=600; f.Q.value=0.8;
+      g=ctx.createGain(); g.gain.value=0.18;
+      lfo=keep(ctx.createOscillator()); lfo.frequency.value=0.085; lg=ctx.createGain(); lg.gain.value=520;
+      lfo.connect(lg); lg.connect(f.frequency); lfo.start();
+      var lfo2=keep(ctx.createOscillator()); lfo2.frequency.value=0.085;
+      var lg2=ctx.createGain(); lg2.gain.value=0.30;
+      lfo2.connect(lg2); lg2.connect(g.gain); lfo2.start();
+      s.connect(f); f.connect(g); g.connect(master); s.start();
+    } else if(k==='pink'||k==='brown'){
+      s=keep(src(k)); g=ctx.createGain(); g.gain.value=k==='pink'?0.45:0.6;
+      s.connect(g); g.connect(master); s.start();
+    }
+    kind=k;
+  }
+  return {
+    get kind(){ return kind; },
+    data: function(){
+      var md=Mic.data();            // 마이크가 살아 있으면 우선
+      if(md) return md;
+      if(ctx && kind!=='none'){ analyser.getByteFrequencyData(fdata); return fdata; }
+      return null;
+    },
+    setVol: function(v){ vol=v; if(master) master.gain.value=v; },
+    play: function(k){
+      return ensure().then(function(){
+        stopAll();
+        if(k && k!=='none') build(k);
+      });
+    },
+    stop: function(){ stopAll(); },
+    chime: function(){
+      if(!ctx) return;
+      var now=ctx.currentTime, i, parts=[523.25,659.25,783.99];
+      for(i=0;i<parts.length;i++){
+        (function(f,d){
+          var o=ctx.createOscillator(), g=ctx.createGain();
+          o.type='sine'; o.frequency.value=f;
+          g.gain.setValueAtTime(0.0001,now+d);
+          g.gain.exponentialRampToValueAtTime(0.26,now+d+0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001,now+d+2.4);
+          o.connect(g); g.connect(master); o.start(now+d); o.stop(now+d+2.6);
+        })(parts[i], i*0.42);
+      }
+    }
+  };
+})();
+
+var SOUNDS = [{id:'none',name:'끄기'},{id:'rain',name:'비'},{id:'fire',name:'모닥불'},
+              {id:'waves',name:'파도'},{id:'pink',name:'핑크 노이즈'},{id:'brown',name:'브라운 노이즈'}];
+
+/* ---------- 마이크 (선택) ---------- */
+var Mic = (function(){
+  var an=null, fd=null, stream=null;
+  return {
+    data: function(){ if(!an) return null; an.getByteFrequencyData(fd); return fd; },
+    start: async function(){
+      if(an || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+      try{
+        var st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+        var AC=window.AudioContext||window.webkitAudioContext, ac=new AC();
+        if(ac.state==='suspended') await ac.resume();
+        an=ac.createAnalyser(); an.fftSize=1024; an.smoothingTimeConstant=0.6;
+        ac.createMediaStreamSource(st).connect(an);
+        fd=new Uint8Array(an.frequencyBinCount); stream=st; return true;
+      }catch(e){ an=null; return false; }
+    },
+    stop: function(){ if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; } an=null; fd=null; }
+  };
+})();
+
+/* ---------- 캔버스 ---------- */
+var cv=$('#c'), g=cv.getContext('2d',{alpha:false});
+var W=0,H=0,img=null, TIERS=[64,90,120], tier=1, smooth=true;
+function resize(){
+  var vw=window.innerWidth||390, vh=window.innerHeight||700, s=TIERS[tier];
+  if(vw<vh){ W=s; H=Math.min(460,Math.max(1,Math.round(s*vh/vw))); }
+  else { H=s; W=Math.min(460,Math.max(1,Math.round(s*vw/vh))); }
+  cv.width=W; cv.height=H; img=g.createImageData(W,H);
+  var d=img.data,i; for(i=3;i<d.length;i+=4) d[i]=255;
+  applySmooth();
+}
+function applySmooth(){
+  var vw=window.innerWidth||390;
+  cv.style.filter = smooth ? 'blur('+Math.max(4,(vw/W)*1.35).toFixed(1)+'px)' : 'none';
+  cv.style.transform = smooth ? 'scale(1.18)' : 'scale(1.02)';
+}
+
+/* ---------- 상태 ---------- */
+var mode='breathe', level=1, speed=1, warm=0, hueV=30, satV=70;
+var T=0,lastTs=0,fpsCap=30, timerEnd=0, fadeK=1, finished=false, locked=false;
+var alarmOn=false, alarmHM='07:00', rampMin=30, alarmFired=0;
+var TR=1,TG=1,TB=1;
+var BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function tint(w){
+  if(w>=0){ TR=1; TG=1-0.10*w; TB=1-0.30*w; }
+  else { var a=-w; TR=1-0.24*a; TG=1-0.07*a; TB=1; }
+}
+
+var drawMs=8;
+function paint(active, lvl){
+  var t0=performance.now(), d=img.data, fn=DRAW[active], prep=PREP[active];
+  if(prep) prep(T);
+  var L=lvl*255, i=0,x,y,fy,by,dz,r,gg,b;
+  var iw=1/(W-1||1), ih=1/(H-1||1);
+  for(y=0;y<H;y++){
+    fy=y*ih; by=(y&3)*4;
+    for(x=0;x<W;x++){
+      fn(x*iw,fy,T,out);
+      dz=BAYER[by+(x&3)]*0.0625-0.5;
+      r=out[0]*TR*L+dz; gg=out[1]*TG*L+dz; b=out[2]*TB*L+dz;
+      d[i]=r<0?0:r>255?255:r; d[i+1]=gg<0?0:gg>255?255:gg; d[i+2]=b<0?0:b>255?255:b;
+      i+=4;
+    }
+  }
+  g.putImageData(img,0,0);
+  drawMs+=(performance.now()-t0-drawMs)*0.1;
+}
+var slowN=0,fastN=0;
+function adapt(){
+  if(drawMs>15){ slowN++; fastN=0; } else if(drawMs<6){ fastN++; slowN=0; } else { slowN=fastN=0; }
+  if(slowN>45){ slowN=0; if(tier>0){ tier--; resize(); } else if(fpsCap>15) fpsCap=15; }
+  else if(fastN>180 && tier<TIERS.length-1){ fastN=0; tier++; resize(); }
+}
+
+/* ---------- 알람 ---------- */
+function alarmTarget(){
+  var p=alarmHM.split(':'), now=new Date(), d=new Date();
+  d.setHours(+p[0]||0, +p[1]||0, 0, 0);
+  if(d.getTime()<=now.getTime()-60000) d.setDate(d.getDate()+1);
+  return d.getTime();
+}
+function alarmState(){
+  if(!alarmOn) return null;
+  var tgt=alarmTarget(), now=Date.now(), ramp=rampMin*60000;
+  if(now>=tgt-ramp && now<tgt) return {p:1-(tgt-now)/ramp, tgt:tgt};
+  if(now>=tgt && now<tgt+120000) return {p:1, tgt:tgt, done:true};
+  return null;
+}
+
+/* ---------- 루프 ---------- */
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!lastTs) lastTs=ts;
+  if(ts-lastTs < 1000/fpsCap-1.5) return;
+  var dt=Math.min(0.2,(ts-lastTs)/1000); lastTs=ts;
+  T+=dt*speed;
+
+  var al=alarmState(), active=mode, lvl;
+  if(timerEnd && !finished){
+    var rem=(timerEnd-Date.now())/1000;
+    if(rem<=0){ finished=true; fadeK=0; endTimer(); } else fadeK=rem<60?rem/60:1;
+  }
+  if(al){
+    active='sunrise'; sunP=al.p;
+    lvl=0.03+0.97*(al.p*al.p);
+    if(al.done && alarmFired!==al.tgt){ alarmFired=al.tgt; Snd.chime(); toast('좋은 아침입니다'); }
+  } else {
+    lvl=level*fadeK;
+  }
+  paint(active,lvl); adapt();
+  if(sheetOpen) tickStatus();
+}
+
+/* ---------- 타이머 ---------- */
+var TOPTS=[[0,'끄기'],[15,'15분'],[30,'30분'],[60,'1시간'],[120,'2시간']];
+var RAMPS=[[10,'10분 전'],[20,'20분 전'],[30,'30분 전'],[60,'1시간 전']];
+function setTimer(min){
+  finished=false; fadeK=1;
+  timerEnd=min?Date.now()+min*60000:0;
+  mark('#timer',String(min)); save();
+}
+function endTimer(){ if(!alarmOn) releaseWake(); }
+
+/* ---------- 화면 꺼짐 방지 ---------- */
+var wl=null, wakeState='unknown', introDone=false;
+function hasWakeLock(){ return 'wakeLock' in navigator; }
+async function reqWake(){
+  if(!hasWakeLock()){ wakeState='unsupported'; return; }
+  if(wl) return;
+  try{
+    wl=await navigator.wakeLock.request('screen'); wakeState='on';
+    wl.addEventListener('release',function(){ wl=null; if(wakeState==='on') wakeState='released'; });
+  }catch(e){ wakeState='blocked'; }
+}
+function releaseWake(){ if(wl){ try{ wl.release(); }catch(e){} wl=null; } wakeState='off'; }
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible' && introDone && (!finished||alarmOn)) reqWake();
+});
+
+/* ---------- 전체화면 ---------- */
+function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement; }
+function toggleFs(){
+  var el=document.documentElement;
+  if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); return; }
+  var f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!f) return;
+  try{
+    var p=f.call(el);
+    if(p&&p.then) p.then(function(){ try{ screen.orientation.lock('portrait').catch(function(){}); }catch(e){} }).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- UI 공통 ---------- */
+var sheet=$('#sheet'), hint=$('#hint'), hud=$('#hud'), sheetOpen=false, hideTO=0, hudTO=0, toastTO=0;
+function openSheet(){ if(locked) return; sheetOpen=true; sheet.classList.add('show'); hint.classList.add('gone'); tickStatus(); kick(); }
+function closeSheet(){ sheetOpen=false; sheet.classList.remove('show'); clearTimeout(hideTO); }
+function kick(){ clearTimeout(hideTO); hideTO=setTimeout(closeSheet,6000); }
+function showHud(text){ hud.textContent=text; hud.classList.add('on'); clearTimeout(hudTO); hudTO=setTimeout(function(){ hud.classList.remove('on'); },800); }
+function toast(text){ var el=$('#toast'); el.textContent=text; el.classList.add('on'); clearTimeout(toastTO); toastTO=setTimeout(function(){ el.classList.remove('on'); },2200); }
+function mark(sel,val){ [].forEach.call(document.querySelectorAll(sel+' .chip'),function(b){ b.setAttribute('aria-pressed',String(b.dataset.v===val)); }); }
+
+/* ---------- 제스처 ---------- */
+(function(){
+  var st=$('#stage'), id=null, x0=0,y0=0,lv0=1, moved=false, axis='', pressTO=0;
+  st.addEventListener('pointerdown',function(e){
+    if(id!==null) return;
+    id=e.pointerId; x0=e.clientX; y0=e.clientY; lv0=level; moved=false; axis='';
+    try{ st.setPointerCapture(id); }catch(err){}
+    clearTimeout(pressTO);
+    pressTO=setTimeout(function(){
+      locked=!locked; moved=true;
+      $('#lockbadge').classList.toggle('on',locked);
+      if(locked){ closeSheet(); toast('조작을 잠갔습니다'); } else toast('잠금을 풀었습니다');
+    },620);
+  });
+  st.addEventListener('pointermove',function(e){
+    if(e.pointerId!==id) return;
+    var dx=e.clientX-x0, dy=e.clientY-y0;
+    if(!moved && Math.abs(dx)+Math.abs(dy)>12){ moved=true; clearTimeout(pressTO); axis=Math.abs(dy)>Math.abs(dx)?'y':'x'; }
+    if(locked||axis!=='y') return;
+    var h=window.innerHeight||700;
+    level=clamp(lv0-dy/(h*0.62),0.02,1);
+    $('#lv').value=Math.round(level*100); $('#lvo').textContent=Math.round(level*100)+'%';
+    showHud('밝기 '+Math.round(level*100)+'%');
+  });
+  function finish(e){
+    if(e.pointerId!==id) return;
+    clearTimeout(pressTO);
+    var dx=e.clientX-x0;
+    if(!locked && axis==='x' && Math.abs(dx)>55){
+      var i=MODES.findIndex(function(m){ return m.id===mode; });
+      i=(i+(dx<0?1:MODES.length-1))%MODES.length;
+      setMode(MODES[i].id); showHud(MODES[i].name);
+    } else if(!moved){ sheetOpen?closeSheet():openSheet(); }
+    else if(axis==='y') save();
+    id=null; axis='';
+  }
+  st.addEventListener('pointerup',finish);
+  st.addEventListener('pointercancel',function(e){ clearTimeout(pressTO); if(e.pointerId===id){ id=null; axis=''; } });
+})();
+
+sheet.addEventListener('pointerdown',function(e){ e.stopPropagation(); kick(); });
+sheet.addEventListener('pointerup',function(e){ e.stopPropagation(); kick(); });
+$('#grab').addEventListener('click',closeSheet);
+
+/* ---------- 탭 ---------- */
+['light','sound','sleep'].forEach(function(k){
+  $('#tab-'+k).addEventListener('click',function(){
+    ['light','sound','sleep'].forEach(function(j){
+      $('#tab-'+j).setAttribute('aria-selected',String(j===k));
+      $('#pane-'+j).classList.toggle('on',j===k);
+    });
+    kick();
+  });
+});
+
+/* ---------- 모드 / 사운드 칩 ---------- */
+(function(){
+  var box=$('#modes');
+  MODES.forEach(function(m){
+    var b=document.createElement('button');
+    b.className='chip'; b.textContent=m.name; b.dataset.v=m.id;
+    b.setAttribute('aria-pressed',String(m.id===mode));
+    b.addEventListener('click',function(){ setMode(m.id); });
+    box.appendChild(b);
+  });
+  var sb=$('#sounds');
+  SOUNDS.forEach(function(s){
+    var b=document.createElement('button');
+    b.className='chip'; b.textContent=s.name; b.dataset.v=s.id;
+    b.setAttribute('aria-pressed',String(s.id==='none'));
+    b.addEventListener('click',function(){ setSound(s.id); });
+    sb.appendChild(b);
+  });
+  [['#timer',TOPTS,setTimer],['#ramp',RAMPS,setRamp]].forEach(function(cfg){
+    var box2=document.querySelector(cfg[0]);
+    cfg[1].forEach(function(o){
+      var b=document.createElement('button');
+      b.className='chip'; b.textContent=o[1]; b.dataset.v=String(o[0]);
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){ cfg[2](o[0]); });
+      box2.appendChild(b);
+    });
+  });
+  mark('#timer','0'); mark('#ramp','30');
+})();
+
+function setMode(id){
+  if(id!=='music') Mic.stop();
+  mode=id;
+  mark('#modes',id);
+  $('#colorbox').hidden = id!=='solid';
+  if(id==='music') Mic.start().then(function(ok){ if(!ok) tickStatus(); });
+  tickStatus(); save();
+}
+var sndKind='none';
+function setSound(id){
+  sndKind=id; mark('#sounds',id);
+  Snd.play(id==='none'?null:id).then(function(){ tickStatus(); })
+     .catch(function(){ toast('이 환경에서는 소리를 낼 수 없습니다'); });
+  save();
+}
+function setRamp(m){ rampMin=m; mark('#ramp',String(m)); save(); }
+
+/* ---------- 슬라이더 ---------- */
+function bindRange(id,outId,fmt,set){
+  var el=$(id), o=$(outId);
+  var upd=function(){ var v=Number(el.value); set(v); o.textContent=fmt(v); };
+  el.addEventListener('input',function(){ upd(); kick(); });
+  el.addEventListener('change',save);
+  upd(); return el;
+}
+var rLv=bindRange('#lv','#lvo',function(v){return v+'%';},function(v){ level=v/100; });
+var rSp=bindRange('#sp','#spo',function(v){return (v/100).toFixed(1)+'×';},function(v){ speed=v/100; });
+var rWm=bindRange('#wm','#wmo',function(v){return v===0?'중립':(v>0?'따뜻 ':'차가움 ')+Math.abs(v);},function(v){ warm=v/100; tint(warm); });
+var rHue=bindRange('#hue','#hueo',function(v){return v+'°';},function(v){ hueV=v; });
+var rSat=bindRange('#sat','#sato',function(v){return v+'%';},function(v){ satV=v; });
+var rVol=bindRange('#vol','#volo',function(v){return v+'%';},function(v){ Snd.setVol(v/100); });
+
+/* ---------- 버튼 ---------- */
+$('#bSmooth').addEventListener('click',function(){ smooth=!smooth; this.classList.toggle('on',smooth); applySmooth(); save(); });
+$('#bFs').addEventListener('click',function(){ toggleFs(); setTimeout(tickStatus,300); });
+$('#bShare').addEventListener('click',shareLink);
+$('#bAlarm').addEventListener('click',function(){
+  alarmHM=$('#atime').value||'07:00';
+  alarmOn=!alarmOn;
+  this.textContent=alarmOn?'끄기':'켜기';
+  this.classList.toggle('on',alarmOn);
+  if(alarmOn){ reqWake(); Snd.play(sndKind==='none'?null:sndKind); toast(alarmHM+'에 맞춰 ' + rampMin + '분 전부터 밝아집니다'); }
+  else toast('알람을 껐습니다');
+  alarmFired=0; save(); tickStatus();
+});
+$('#atime').addEventListener('change',function(){ alarmHM=this.value||'07:00'; alarmFired=0; save(); tickStatus(); });
+
+/* ---------- 프리셋 ---------- */
+var presets=[];
+function cfg(){ return {m:mode,l:rLv.value,s:rSp.value,w:rWm.value,h:hueV,t:satV,n:sndKind,v:rVol.value}; }
+function applyCfg(c){
+  if(c.l){ rLv.value=c.l; rLv.dispatchEvent(new Event('input')); }
+  if(c.s){ rSp.value=c.s; rSp.dispatchEvent(new Event('input')); }
+  if(c.w!==undefined){ rWm.value=c.w; rWm.dispatchEvent(new Event('input')); }
+  if(c.h!==undefined){ rHue.value=c.h; rHue.dispatchEvent(new Event('input')); }
+  if(c.t!==undefined){ rSat.value=c.t; rSat.dispatchEvent(new Event('input')); }
+  if(c.v!==undefined){ rVol.value=c.v; rVol.dispatchEvent(new Event('input')); }
+  if(c.m && DRAW[c.m]) setMode(c.m);
+  if(c.n) setSound(c.n);
+}
+function renderPresets(){
+  var box=$('#presets'); box.textContent='';
+  if(!presets.length){ var p=document.createElement('p'); p.className='note'; p.textContent='설정을 맞춘 뒤 이름을 붙여 저장해 두면 한 번에 불러옵니다.'; box.appendChild(p); return; }
+  presets.forEach(function(pr,idx){
+    var w=document.createElement('span'); w.className='preset';
+    var b=document.createElement('b'); b.textContent=pr.n;
+    b.addEventListener('click',function(){ applyCfg(pr.c); toast('"'+pr.n+'" 적용'); });
+    var x=document.createElement('i'); x.textContent='×'; x.setAttribute('role','button'); x.setAttribute('aria-label',pr.n+' 삭제');
+    x.addEventListener('click',function(e){ e.stopPropagation(); presets.splice(idx,1); renderPresets(); save(); });
+    w.appendChild(b); w.appendChild(x); box.appendChild(w);
+  });
+}
+$('#bSave').addEventListener('click',function(){
+  var el=$('#pname'), n=(el.value||'').trim();
+  if(!n){ el.focus(); return; }
+  var ex=presets.findIndex(function(p){ return p.n===n; });
+  if(ex>=0) presets[ex]={n:n,c:cfg()}; else presets.push({n:n,c:cfg()});
+  if(presets.length>12) presets.shift();
+  el.value=''; el.blur(); renderPresets(); save(); toast('"'+n+'" 저장했습니다');
+});
+
+/* ---------- 공유 링크 ---------- */
+function shareLink(){
+  var c=cfg();
+  var q=Object.keys(c).map(function(k){ return k+'='+encodeURIComponent(c[k]); }).join('&');
+  var url=location.origin+location.pathname+'#'+q;
+  var done=function(){ toast('링크를 복사했습니다'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ legacy(url,done); });
+  } else legacy(url,done);
+}
+function legacy(url,done){
+  try{
+    var ta=document.createElement('textarea'); ta.value=url;
+    ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+  }catch(e){ toast('복사가 막혀 있습니다. 주소창의 링크를 공유해 주세요'); }
+}
+function readHash(){
+  var h=location.hash.replace(/^#/,''); if(!h||h.indexOf('=')<0) return null;
+  var c={};
+  h.split('&').forEach(function(kv){
+    var i=kv.indexOf('='); if(i<0) return;
+    var k=kv.slice(0,i), v=decodeURIComponent(kv.slice(i+1));
+    if('lswhtv'.indexOf(k)>=0 && k.length===1) c[k]=Number(v); else c[k]=v;
+  });
+  return c;
+}
+
+/* ---------- 저장 ---------- */
+function save(){
+  try{
+    localStorage.setItem('moodlight2',JSON.stringify({
+      c:cfg(), smooth:smooth, presets:presets,
+      alarmOn:alarmOn, alarmHM:alarmHM, rampMin:rampMin
+    }));
+  }catch(e){}
+}
+function load(){
+  var st={};
+  try{ st=JSON.parse(localStorage.getItem('moodlight2')||'{}'); }catch(e){}
+  if(st.smooth===false){ smooth=false; $('#bSmooth').classList.remove('on'); applySmooth(); }
+  if(Array.isArray(st.presets)) presets=st.presets;
+  if(st.rampMin){ rampMin=st.rampMin; mark('#ramp',String(rampMin)); }
+  if(st.alarmHM){ alarmHM=st.alarmHM; $('#atime').value=alarmHM; }
+  var c=readHash() || st.c;
+  if(c){ var k=c.n; c.n=null; applyCfg(c); if(k && k!=='none') pendingSound=k; }
+  renderPresets();
+}
+var pendingSound=null;
+
+/* ---------- 상태줄 ---------- */
+function fmtRem(){
+  if(!timerEnd) return '';
+  var s=Math.max(0,Math.round((timerEnd-Date.now())/1000));
+  if(s===0) return '타이머 종료';
+  var m=Math.floor(s/60);
+  return '타이머 '+(m>=1?m+'분 남음':s+'초 남음');
+}
+function fmtAlarm(){
+  if(!alarmOn) return '';
+  var tgt=alarmTarget(), mins=Math.round((tgt-Date.now())/60000);
+  var hh=Math.floor(mins/60), mm=mins%60;
+  return '알람 '+alarmHM+' · '+(hh?hh+'시간 ':'')+mm+'분 뒤 (점등 '+rampMin+'분 전)';
+}
+var lastStatus=0;
+function tickStatus(){
+  var now=Date.now(); if(now-lastStatus<900) return; lastStatus=now;
+  var parts=[];
+  if(wakeState==='on'&&wl) parts.push('화면 꺼짐 방지 작동 중');
+  else if(wakeState==='unsupported') parts.push('화면 꺼짐 방지 미지원 브라우저');
+  else if(wakeState==='blocked') parts.push('화면 꺼짐 방지 차단됨');
+  else parts.push('화면 꺼짐 방지 꺼짐');
+  var r=fmtRem(); if(r) parts.push(r);
+  var a=fmtAlarm(); if(a) parts.push(a);
+  if(isStandalone()) parts.push('홈 화면 앱으로 실행 중');
+  parts.push('내부 해상도 '+W+'×'+H+' · '+fpsCap+'fps');
+  var s=parts.join(' · ');
+  if(mode==='music'){
+    s += '\n' + (Mic.data() ? '마이크로 소리를 듣는 중'
+        : (Snd.kind!=='none' ? '이 앱의 소리에 반응하는 중' : '마이크를 쓸 수 없어 자동 펄스로 재생합니다'));
+  }
+  $('#status').textContent=s;
+}
+function isStandalone(){
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.matchMedia('(display-mode: fullscreen)').matches || navigator.standalone===true;
+}
+
+/* ---------- 안내 ---------- */
+var isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+(function(){
+  var steps = isIOS ? [
+    '제어 센터를 열고 밝기 슬라이더를 끝까지 올립니다.',
+    '설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기에서 <b>자동 밝기</b>를 끕니다.',
+    '<b>저전력 모드</b>를 끕니다. 켜져 있으면 최대 밝기가 제한됩니다.',
+    'Night Shift와 True Tone을 끄면 색이 노랗게 틀어지지 않습니다.',
+    '공유 → <b>홈 화면에 추가</b>로 설치하면 사파리 UI 없이 화면 전체가 빛납니다.'
+  ] : [
+    '빠른 설정에서 밝기를 끝까지 올립니다.',
+    '<b>적응형 밝기(자동 밝기)</b>를 끕니다.',
+    '<b>절전 모드</b>를 끕니다. 켜져 있으면 최대 밝기가 제한됩니다.',
+    '야간 모드(야간 조명)를 끄면 색이 정확해집니다.',
+    '메뉴 → <b>앱 설치</b>로 설치하면 상태 바 없이 화면 전체가 빛납니다.'
+  ];
+  $('#steps').innerHTML=steps.map(function(s){ return '<li>'+s+'</li>'; }).join('');
+  var mic=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+  var fs=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+  var aud=!!(window.AudioContext||window.webkitAudioContext);
+  var m=function(v){ return v?'<span class="ok">사용 가능</span>':'<span class="no">사용 불가</span>'; };
+  $('#diag').innerHTML='<b>이 환경에서 쓸 수 있는 기능</b><br>'+
+    '화면 꺼짐 방지 · '+m(hasWakeLock())+'<br>'+
+    '전체화면 · '+m(fs)+(isIOS?' <span class="no">(아이폰 사파리는 영상만 지원)</span>':'')+'<br>'+
+    '소리 합성 · '+m(aud)+'<br>'+
+    '음악 반응(마이크) · '+m(mic)+'<br>'+
+    '홈 화면 설치 · '+(isStandalone()?'<span class="ok">설치된 상태로 실행 중</span>':'브라우저로 실행 중');
+})();
+
+$('#go').addEventListener('click',function(){
+  $('#intro').classList.add('hide');
+  introDone=true;
+  reqWake();
+  if(!isIOS) toggleFs();
+  if(pendingSound){ setSound(pendingSound); pendingSound=null; }
+  setTimeout(function(){ hint.classList.add('gone'); },5200);
+});
+
+/* ---------- 시작 ---------- */
+tint(0); resize(); load(); mark('#modes',mode);
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',function(){ setTimeout(resize,300); });
+requestAnimationFrame(loop);
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+}
+</script>
+</body>
+</html>

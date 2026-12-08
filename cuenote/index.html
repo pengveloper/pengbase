@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=" js";</script>
+<title>큐노트(CueNote) — 기억나는 한 문장을 원문에서. 유튜브·PDF 요약과 원문 검색 | PENGBASE</title>
+<meta name="description" content="강의 열 개를 다 볼 시간은 없습니다. 큐노트는 유튜브와 PDF를 시간이 붙은 한국어 요약으로 바꿉니다. 훑어보고, 걸리는 대목은 원문으로 내려가 확인하고, 단어 하나만 기억나도 자막과 PDF 본문에서 그 줄을 찾습니다. 남긴 메모는 Markdown으로 받아 AI에 그대로 넘깁니다. 가입 없이 쓰고 자료는 브라우저에 저장됩니다.">
+<link rel="canonical" href="https://pengbase.com/cuenote/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="PENGBASE">
+<meta name="theme-color" content="#05060a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PENGBASE">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://pengbase.com/cuenote/">
+<meta property="og:title" content="큐노트(CueNote) — 기억나는 한 문장, 원문에서 찾습니다">
+<meta property="og:description" content="유튜브와 PDF를 시간이 붙은 요약으로. 훑어보고, 원문으로 확인하고, 자막 본문까지 검색해 그 줄을 찾습니다.">
+<meta property="og:image" content="https://pengbase.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PENGBASE — 눈밭 위의 작은 기지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="큐노트(CueNote) — 기억나는 한 문장, 원문에서 찾습니다">
+<meta name="twitter:description" content="유튜브와 PDF를 시간이 붙은 요약으로. 훑어보고, 원문으로 확인하고, 자막 본문까지 검색해 그 줄을 찾습니다.">
+<meta name="twitter:image" content="https://pengbase.com/assets/og.png">
+<link rel="apple-touch-icon" href="../assets/shared/apple-touch-icon.png">
+<link rel="icon" href="../assets/shared/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/shared/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/shared/legacy.css?v=8af2933d">
+<link rel="stylesheet" href="cuenote.css?v=eab6b536">
+<link rel="stylesheet" href="stage.css?v=cdbb8e65">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","@id":"https://pengbase.com/cuenote/#app",
+ "name":"큐노트","alternateName":["CueNote","큐노트(CueNote)"],
+ "url":"https://pengbase.com/cuenote/",
+ "applicationCategory":"UtilitiesApplication",
+ "applicationSubCategory":"크롬 확장 프로그램 · 웹 작업실",
+ "operatingSystem":"웹 브라우저 (데스크톱 크롬, 웹 작업실은 모바일 포함)",
+ "browserRequirements":"크롬 계열 브라우저","inLanguage":"ko-KR",
+ "image":"https://pengbase.com/assets/og.png",
+ "description":"유튜브 강의와 PDF를 시간이 붙은 한국어 요약으로 바꿔 읽게 해 주는 도구. 영상을 끝까지 보지 않고 요점만 훑어 볼 것을 고르고, 걸리는 문장은 요점의 시간을 눌러 원문으로 돌아가 확인하며, 기억나는 단어 하나로 보관함에 쌓인 자막과 PDF 본문까지 검색해 그 줄을 찾을 수 있습니다. 인용한 메모는 출처와 시간이 붙은 Markdown으로 내보내 다른 도구나 AI에 그대로 넘깁니다.",
+ "featureList":["유튜브 영상 옆 요약 카드","한국어 AI 요약","타임스탬프 이동","요점마다 근거 원문 보기","핵심·풀어 읽기·타임라인·스크립트 네 가지 읽기","원문 속 문장 검색","PDF 페이지별 원문 확인","SRT·VTT 자막 가져오기","자막 시간 보정","폴더·즐겨찾기","출처와 시간이 붙은 Markdown 내보내기·복사","JSON 백업·복원","가입 없이 사용","자료를 브라우저에 저장"],
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+ "publisher":{"@id":"https://pengbase.com/#org"}},
+{"@type":"WebPage","@id":"https://pengbase.com/cuenote/#page","url":"https://pengbase.com/cuenote/",
+ "name":"큐노트(CueNote) — 기억나는 한 문장을 원문에서. 유튜브·PDF 요약과 원문 검색","inLanguage":"ko-KR",
+ "about":{"@id":"https://pengbase.com/cuenote/#app"},
+ "isPartOf":{"@type":"WebSite","@id":"https://pengbase.com/#site"}},
+{"@type":"FAQPage","@id":"https://pengbase.com/cuenote/#faq","mainEntity":[
+ {"@type":"Question","name":"지금 어떻게 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"웹 작업실을 열면 바로 쓰실 수 있습니다. 가입은 없습니다. 크롬 확장은 작업실에서 ZIP을 받아 직접 설치하는 방식이고, 단계는 설치 안내에 적어 두었습니다."}},
+ {"@type":"Question","name":"요금이 있나요?","acceptedAnswer":{"@type":"Answer","text":"무료입니다. 회원가입도 결제도 없습니다."}},
+ {"@type":"Question","name":"제 메모와 자료는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"쓰시는 브라우저에 저장됩니다. 메모와 폴더는 기기에 남고 서버로 올라가지 않습니다. 다만 AI 요약을 누르시면 그때 선택한 자료의 원문이 요약을 만들기 위해 Cloudflare AI로 전송됩니다. 개인 메모는 전송되지 않습니다."}},
+ {"@type":"Question","name":"노트북과 휴대폰에서 같이 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"기기 간 자동 동기화는 아직 없습니다. 각 기기의 브라우저에 따로 저장됩니다. 옮기실 때는 백업·복원을 쓰세요. 노트·원문·메모·폴더·즐겨찾기가 JSON 한 파일로 나오고, 다른 기기에서 그 파일을 복원하면 그대로 올라옵니다."}},
+ {"@type":"Question","name":"휴대폰에서도 되나요?","acceptedAnswer":{"@type":"Answer","text":"웹 작업실은 휴대폰 브라우저에서도 열립니다. 확장 프로그램은 데스크톱 크롬용이라, 휴대폰에서는 웹 작업실로 쓰시면 됩니다."}},
+ {"@type":"Question","name":"자막이 영상과 어긋나면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"자막 시간 보정이 있습니다. 가져온 자막 전체를 초 단위로 앞뒤로 밀 수 있어서, 광고나 인트로 때문에 밀린 자막을 영상에 맞출 수 있습니다."}},
+ {"@type":"Question","name":"AI나 에이전트에 넘겨서 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"메모를 Markdown으로 내보내 쓰시는 AI에 붙이시면 됩니다. 인용한 문장에 출처와 시간이 함께 들어가므로, 모델이 무엇을 근거로 한 말인지까지 같이 받습니다. API나 MCP 같은 자동 연동은 아직 없습니다 — 지금은 내보내서 붙이는 방식입니다."}},
+ {"@type":"Question","name":"예전에 본 자료인데 제목이 기억 안 나요.","acceptedAnswer":{"@type":"Answer","text":"기억나는 단어 하나로 찾으시면 됩니다. 검색 범위를 원문 속 문장으로 두면 제목과 메모만이 아니라 자막·PDF 본문까지 뒤져서, 그 말이 나온 줄과 시간을 짚어 줍니다."}},
+ {"@type":"Question","name":"직접 설치한 쪽과 스토어판은 자료를 같이 쓰나요?","acceptedAnswer":{"@type":"Answer","text":"따로 씁니다. 크롬이 둘을 다른 확장으로 보기 때문입니다. 옮기실 때는 쓰던 쪽에서 백업·복원으로 JSON을 내보낸 뒤, 새로 설치한 쪽에서 그 파일을 복원하세요."}},
+ {"@type":"Question","name":"요약이 틀리면요?","acceptedAnswer":{"@type":"Answer","text":"기계가 만든 요약이라 틀릴 수 있습니다. 그래서 요점마다 원문으로 돌아가는 길을 함께 둡니다. 중요한 내용은 원문에서 확인하시고, 메모에는 원문 문장을 인용해 두세요."}},
+ {"@type":"Question","name":"왜 만들었나요?","acceptedAnswer":{"@type":"Answer","text":"쓰고 있던 크롬 확장 프로그램이 서비스를 종료했습니다. 대신할 것을 찾다가 원문으로 되돌아가는 기능이 있는 것이 없어서 직접 만들었고, PENGBASE의 제품으로 계속 고쳐 갑니다."}}
+]}]}
+</script>
+</head>
+<body class="cn2">
+<a class="skip" href="#cn-main">본문으로 건너뛰기</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="../">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1"  y="1"  width="9" height="9" rx="1.5"/>
+        <rect x="14" y="1"  width="9" height="9" rx="1.5"/>
+        <rect x="1"  y="14" width="9" height="9" rx="1.5"/>
+        <rect class="odd" x="15" y="15" width="8" height="8" rx="1.5"/>
+      </svg>
+      PENGBASE <small>펭베이스</small>
+    </a>
+    <a class="btn btn--primary btn--magnet"
+       href="https://cuenote-workspace.pages.dev/" target="_blank" rel="noopener">웹 작업실 열기</a>
+  </div>
+  <div class="hdr__prog" aria-hidden="true"><i id="prog"></i></div>
+</header>
+
+<div class="rail" aria-hidden="true">
+  <p class="rail__t mono" data-rail="clock">00:00</p>
+  <div class="rail__line"><i data-rail="fill"></i></div>
+  <ol class="rail__marks" data-rail="marks"></ol>
+  <p class="rail__end mono">14:10</p>
+</div>
+
+<main id="cn-main">
+
+<!-- 01 히어로 ─────────────────────────────── -->
+<section class="stage" data-dark id="top">
+  <canvas class="stage__wall" data-stage="wall" aria-hidden="true"></canvas>
+  <canvas class="stage__beam" data-stage="beam" aria-hidden="true"></canvas>
+  <div class="stage__vig" aria-hidden="true"></div>
+
+  <div class="wrap stage__in">
+    <p class="cn-kicker reveal">PENGBASE이 만들고 운영하는 웹 제품</p>
+    <h1 class="stage__h1" data-kinetic>기억나는 한 문장,<br><em>원문에서</em> 찾습니다</h1>
+    <p class="cn-lead reveal" style="--d:110ms">
+      강의 열 개를 다 볼 시간은 없습니다. 큐노트는 유튜브와 PDF를 시간이 붙은 요약으로 바꿉니다.
+      <b>훑고, 걸리는 대목은 원문으로 내려가 확인하고, 남긴 메모는 AI에 그대로 넘깁니다.</b>
+      기억나는 단어 하나면 자막과 PDF 본문에서 그 줄을 꺼냅니다.
+    </p>
+    <div class="cn-cta reveal" style="--d:170ms">
+      <a class="btn btn--onDark btn--magnet"
+         href="https://cuenote-workspace.pages.dev/" target="_blank" rel="noopener">웹 작업실 열기</a>
+      <a class="btn btn--ghostDark btn--magnet" href="#install">크롬 확장 설치 안내</a>
+      <a class="btn btn--ghostDark btn--magnet cn-store" data-cn="store" hidden href="#">Chrome에 추가</a>
+    </div>
+    <p class="cn-storenote" data-cn="storenote">
+      웹 작업실은 지금 바로 열립니다. 크롬 확장은 작업실에서 ZIP을 받아 설치하는 방식이고,
+      <a href="#find">아래에서 바로 눌러 보실</a> 수 있습니다.
+    </p>
+    <ul class="cn-tags reveal" style="--d:230ms">
+      <li>원문 검색</li><li>훑어보기</li><li>근거 확인</li><li>AI에 넘기기</li><li>가입 없음</li>
+    </ul>
+  </div>
+
+  <p class="stage__hint" data-stage="hint">커서를 움직이면 그 자리만 읽힙니다</p>
+</section>
+
+<!-- 02 되감기 ─────────────────────────────── -->
+<section class="sec sec--lab" data-dark id="rewind" aria-labelledby="t-rew">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">02</p>
+      <div>
+        <p class="eyebrow reveal">Before</p>
+        <h2 id="t-rew" class="h-sec reveal" data-split="words">영상은 훑어볼 수가<br>없습니다</h2>
+      </div>
+    </div>
+    <div class="rew">
+      <div class="rew__text">
+        <p class="reveal">
+          글은 눈으로 훑어 필요한 데만 읽습니다. 영상은 그게 안 됩니다. 40분을 재생해 봐야
+          볼 가치가 있었는지 알 수 있고, 아까 그 대목을 다시 찾으려면 10초씩 되감아야 합니다.
+        </p>
+        <p class="reveal" style="--d:80ms">
+          그렇다고 요약만 남기면 반대 문제가 생깁니다. 보고서에 한 줄 인용하려다
+          출처를 못 찾아 결국 그 문장을 지웁니다. <b>맞는 말인데 근거를 댈 수가 없어서입니다.</b>
+        </p>
+        <p class="reveal" style="--d:140ms">
+          큐노트는 둘을 같이 둡니다. 훑을 수 있는 요약과 그 요약이 가리키는 원문을
+          한 번의 클릭 거리에 묶어 놓았습니다. 어느 영상이었는지조차 흐릿할 때를 위해,
+          쌓아 둔 자료의 원문을 통째로 검색하는 길도 따로 두었습니다.
+        </p>
+      </div>
+      <div class="rew__side" aria-hidden="true">
+        <p class="rew__label mono">REWIND</p>
+        <div class="rew__strip">
+          <div class="rew__track" data-rew="track"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 세 가지 쓰임 ──────────────────────────── -->
+<section class="deck" data-dark id="uses" aria-labelledby="t-deck">
+  <div class="deck__track">
+    <div class="deck__stick">
+      <div class="wrap deck__in">
+        <div class="deck__text">
+          <p class="sec-head__no mono">03</p>
+          <p class="eyebrow">Uses</p>
+          <h2 id="t-deck" class="deck__h">같은 자료를<br><em>세 가지</em>로 씁니다</h2>
+          <p class="deck__lead">한 번 가져다 두면 훑을 때도, 근거를 댈 때도, 다른 도구에 넘길 때도 씁니다.</p>
+          <p class="deck__p" data-deck="caption">훑어보기 — 보지 않고 고릅니다</p>
+          <ol class="deck__dots" data-deck="dots" aria-hidden="true"><li></li><li></li><li></li></ol>
+        </div>
+        <div class="deck__stack" aria-hidden="true">
+          <figure class="deck__card" data-card="0">
+            <span class="deck__k mono">01</span>
+            <b>훑어보기</b><em>보지 않고 고릅니다</em>
+            <p class="deck__d">영상을 다 보기 전에 무슨 내용인지 먼저 압니다. 요점마다 몇 분 몇 초인지 적혀 있어,
+              열어 볼 것만 엽니다. 같은 주제의 강의 다섯 편을 폴더에 모아 두면, 요점만 나란히
+              읽고 어느 편을 끝까지 볼지 정할 수 있습니다.</p>
+            <div class="deck__mini">
+              <p class="is-on"><span class="mono">01:05</span><i style="width:84%"></i></p>
+              <p><span class="mono">04:02</span><i style="width:70%"></i></p>
+              <p><span class="mono">07:48</span><i style="width:76%"></i></p>
+            </div>
+          </figure>
+          <figure class="deck__card" data-card="1">
+            <span class="deck__k mono">02</span>
+            <b>근거 확인</b><em>걸리는 문장은 원문으로</em>
+            <p class="deck__d">“이 말, 어디서 나왔지?” 보고 있는 자료 안에서는 요점을 누르면 그 장면입니다.
+              어느 자료였는지까지 흐릿하면 보관함 전체의 원문을 검색합니다.
+              확인한 문장은 시간과 출처가 붙은 채로 메모에 들어갑니다.</p>
+            <div class="deck__mini deck__mini--q">
+              <blockquote>
+                굵게 갈면 물이 가루 사이를 빨리 지나갑니다.
+                <cite>예시 강의 · 커피 추출을 바꾸는 세 가지 — <span class="mono">01:05</span></cite>
+              </blockquote>
+            </div>
+          </figure>
+          <figure class="deck__card" data-card="2">
+            <span class="deck__k mono">03</span>
+            <b>AI에 넘기기</b><em>근거까지 함께 넘깁니다</em>
+            <p class="deck__d">메모를 Markdown으로 꺼내 쓰시는 AI에 붙여 넣습니다.
+              출처와 시간이 함께 가니, 영상을 보여 주지 않고도 어디서 나온 말인지 전해집니다.</p>
+            <div class="deck__mini deck__mini--md">
+              <code># 커피 추출을 바꾸는 세 가지<br>&gt; 굵게 갈면 물이 가루 사이를…<br>&gt; — 01:05</code>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 보관함에서 찾기 ───────────────────────── -->
+<section class="sec sec--lab cn-demo--lab" data-dark id="find" aria-labelledby="t-find">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">04</p>
+      <div>
+        <p class="eyebrow reveal">Search</p>
+        <h2 id="t-find" class="h-sec reveal" data-split="words">단어 하나로<br>그 줄까지</h2>
+        <p class="sec-head__p reveal" style="--d:80ms">
+          제목에도 메모에도 없는, 자막과 PDF 본문에 묻힌 문장을 찾습니다.
+          아래는 설명을 위해 지어낸 예시 보관함입니다. 직접 눌러 보세요.
+        </p>
+      </div>
+    </div>
+
+    <div class="fnd reveal" style="--d:140ms">
+      <div class="fnd__panel fnd__search">
+        <p class="cn-pane__t">내 보관함 <span class="mono">예시 자료 3개</span></p>
+
+        <div class="fnd__box">
+          <label class="fnd__lab" for="fnd-q">보관함 검색</label>
+          <input class="fnd__input" id="fnd-q" data-fd="q" type="search" autocomplete="off"
+                 spellcheck="false" placeholder="자막이나 PDF에서 기억나는 단어">
+          <button class="fnd__clear" type="button" data-fd="clear" hidden aria-label="검색어 지우기">✕</button>
+        </div>
+
+        <ul class="fnd__chips">
+          <li><button type="button" class="fnd__chip" data-fd="chip" data-q="서랍">서랍</button></li>
+          <li><button type="button" class="fnd__chip" data-fd="chip" data-q="콘센트">콘센트</button></li>
+          <li><button type="button" class="fnd__chip" data-fd="chip" data-q="눈높이">눈높이</button></li>
+        </ul>
+
+        <div class="fnd__scope" role="group" aria-label="검색 범위">
+          <button type="button" class="fnd__sc" data-fd="scope" data-s="meta" aria-pressed="true">제목·메모·요점</button>
+          <button type="button" class="fnd__sc" data-fd="scope" data-s="src" aria-pressed="false">원문 속 문장</button>
+        </div>
+
+        <p class="fnd__stat mono" data-fd="stat" role="status">검색어를 넣어 보세요</p>
+        <ul class="fnd__results" data-fd="results"></ul>
+      </div>
+
+      <div class="fnd__panel fnd__source">
+        <p class="cn-pane__t">원문 <span data-fd="srctitle">왼쪽에서 결과를 고르면 열립니다</span></p>
+        <ol class="fnd__lines" data-fd="lines">
+          <li class="fnd__idle">
+            <p>아직 고른 줄이 없습니다.</p>
+            <p>‘서랍’을 눌러 보시면, 제목·메모·요점에서는 안 나오고 <b>원문 속 문장</b>에서만 나옵니다.</p>
+          </li>
+        </ol>
+        <p class="fnd__foot" data-fd="foot">
+          실제 작업실에서는 결과를 누르면 그 자료가 열리고, 해당 줄이 표시된 채로 멈춥니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 체험 ───────────────────────────────── -->
+<section class="sec sec--lab cn-demo cn-demo--lab" data-dark id="demo" aria-labelledby="t-try">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">05</p>
+      <div>
+        <p class="eyebrow reveal">Try</p>
+        <h2 id="t-try" class="h-sec reveal" data-split="words">요점에서 메모까지,<br>세 번</h2>
+      </div>
+    </div>
+    <p class="cn-demo__lead">
+      요점을 누르면 영상이 그 시간으로 갑니다. 원문이 그 대목으로 바뀝니다.
+      <b>메모에 인용</b>을 누르면 시간과 출처가 붙어 들어갑니다.
+      그리고 <b>AI에 붙여넣기</b>를 누르면 Markdown 그대로 복사됩니다. 실제 작업실에서는 같은 일을 <b>Markdown 복사</b>와 <b>Markdown 내보내기</b>가 합니다.
+    </p>
+  <div class="cn-demo__grid">
+        <!-- 넓은 화면에서는 두 칸이 따로 흐른다: 왼쪽 플레이어·원문 / 오른쪽 요약·메모.
+           좁은 화면에서는 display:contents 로 칸을 풀고 설명 순서(영상 → 요약 → 원문 → 메모)로 쌓는다. -->
+      <div class="cn-demo__col">
+          <div class="cn-pane cn-player">
+            <div class="cn-player__frame">
+              <p class="cn-player__badge">예시 영상</p>
+
+              <div class="cn-scene is-on" data-scene="0">
+                <p class="cn-scene__ch">1. 분쇄도</p>
+                <svg class="cn-scene__art" viewBox="0 0 240 96" aria-hidden="true">
+                  <rect x="4" y="12" width="68" height="72" rx="6"/>
+                  <rect x="86" y="12" width="68" height="72" rx="6"/>
+                  <rect x="168" y="12" width="68" height="72" rx="6"/>
+                  <g class="cn-dots">
+                    <circle cx="26" cy="38" r="7"/><circle cx="50" cy="38" r="7"/>
+                    <circle cx="26" cy="60" r="7"/><circle cx="50" cy="60" r="7"/>
+                    <circle cx="102" cy="30" r="4"/><circle cx="120" cy="30" r="4"/><circle cx="138" cy="30" r="4"/>
+                    <circle cx="102" cy="48" r="4"/><circle cx="120" cy="48" r="4"/><circle cx="138" cy="48" r="4"/>
+                    <circle cx="102" cy="66" r="4"/><circle cx="120" cy="66" r="4"/><circle cx="138" cy="66" r="4"/>
+                    <circle cx="180" cy="26" r="2"/><circle cx="194" cy="26" r="2"/><circle cx="208" cy="26" r="2"/><circle cx="222" cy="26" r="2"/>
+                    <circle cx="180" cy="42" r="2"/><circle cx="194" cy="42" r="2"/><circle cx="208" cy="42" r="2"/><circle cx="222" cy="42" r="2"/>
+                    <circle cx="180" cy="58" r="2"/><circle cx="194" cy="58" r="2"/><circle cx="208" cy="58" r="2"/><circle cx="222" cy="58" r="2"/>
+                    <circle cx="180" cy="74" r="2"/><circle cx="194" cy="74" r="2"/><circle cx="208" cy="74" r="2"/><circle cx="222" cy="74" r="2"/>
+                  </g>
+                </svg>
+                <p class="cn-scene__cap">굵게 · 중간 · 곱게 — 물이 지나가는 속도가 달라집니다</p>
+              </div>
+
+              <div class="cn-scene" data-scene="1" hidden>
+                <p class="cn-scene__ch">2. 물 온도</p>
+                <svg class="cn-scene__art" viewBox="0 0 240 96" aria-hidden="true">
+                  <line x1="12" y1="62" x2="228" y2="62"/>
+                  <rect class="cn-fill" x="98" y="54" width="68" height="16" rx="4"/>
+                  <line x1="12" y1="54" x2="12" y2="70"/>
+                  <line x1="98" y1="46" x2="98" y2="78"/>
+                  <line x1="166" y1="46" x2="166" y2="78"/>
+                  <line x1="228" y1="54" x2="228" y2="70"/>
+                  <circle class="cn-knob" cx="140" cy="62" r="7"/>
+                  <path d="M12 34c24 0 24-14 48-14s24 14 48 14 24-14 48-14 24 14 48 14" />
+                </svg>
+                <p class="cn-scene__cap">88도에서 94도 사이 — 높을수록 같은 시간에 더 많이 뽑힙니다</p>
+              </div>
+
+              <div class="cn-scene" data-scene="2" hidden>
+                <p class="cn-scene__ch">3. 붙어 있는 시간</p>
+                <svg class="cn-scene__art" viewBox="0 0 240 96" aria-hidden="true">
+                  <circle cx="40" cy="48" r="26"/>
+                  <path d="M40 30v18l13 8"/>
+                  <line x1="88" y1="48" x2="228" y2="48"/>
+                  <rect class="cn-fill" x="88" y="44" width="84" height="8" rx="4"/>
+                  <circle class="cn-knob" cx="172" cy="48" r="7"/>
+                  <line x1="88" y1="68" x2="88" y2="78"/>
+                  <line x1="228" y1="68" x2="228" y2="78"/>
+                </svg>
+                <p class="cn-scene__cap">짧게 → 길게 — 길어지면 결과는 더 쓴 쪽으로 갑니다</p>
+              </div>
+
+              <div class="cn-scene" data-scene="3" hidden>
+                <p class="cn-scene__ch">4. 한 번에 하나만</p>
+                <svg class="cn-scene__art" viewBox="0 0 240 96" aria-hidden="true">
+                  <line x1="20" y1="24" x2="220" y2="24"/>
+                  <line x1="20" y1="52" x2="220" y2="52"/>
+                  <line x1="20" y1="80" x2="220" y2="80"/>
+                  <circle class="cn-knob" cx="150" cy="24" r="8"/>
+                  <circle cx="78" cy="52" r="8"/>
+                  <circle cx="78" cy="80" r="8"/>
+                  <rect class="cn-fill" x="20" y="21" width="130" height="6" rx="3"/>
+                </svg>
+                <p class="cn-scene__cap">하나만 움직이고 나머지는 그대로 — 그래야 이유를 압니다</p>
+              </div>
+            </div>
+
+            <div class="cn-player__bar">
+              <p class="cn-player__title">
+                예시 강의 · 커피 추출을 바꾸는 세 가지
+                <span class="cn-player__time mono" data-cn="clock">01:05 / 14:10</span>
+              </p>
+              <div class="cn-player__track" aria-hidden="true">
+                <i class="cn-player__head" data-cn="head" style="--p:7.6%"></i>
+                <b class="cn-player__tick" style="--p:4.9%"></b>
+                <b class="cn-player__tick" style="--p:25.9%"></b>
+                <b class="cn-player__tick" style="--p:51.2%"></b>
+                <b class="cn-player__tick" style="--p:80.9%"></b>
+              </div>
+            </div>
+          </div>
+
+          <div class="cn-pane cn-src">
+            <p class="cn-pane__t">원문 (자막) <span data-cn="srcch">1. 분쇄도</span></p>
+
+            <ul class="cn-group is-on" data-group="0">
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="42" aria-label="0분 42초로 이동">00:42</button><p>자, 같은 원두에 같은 물을 썼는데 어제와 맛이 다르다면, 먼저 볼 것은 분쇄도입니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line is-key"><button type="button" class="cn-line__t mono" data-at="65" aria-label="1분 5초로 이동">01:05</button><p>굵게 갈면 물이 가루 사이를 빨리 지나갑니다. 덜 뽑혀서 신맛이 앞에 남습니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="91" aria-label="1분 31초로 이동">01:31</button><p>반대로 곱게 갈면 물이 오래 붙잡혀 있습니다. 많이 뽑혀서 쓴맛과 떫은맛이 올라옵니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="130" aria-label="2분 10초로 이동">02:10</button><p>그래서 분쇄도는 맛의 방향을 정하는 손잡이라고 생각하시면 됩니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+            </ul>
+
+            <ul class="cn-group" data-group="1" hidden>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="220" aria-label="3분 40초로 이동">03:40</button><p>두 번째는 물 온도입니다. 보통 88도에서 94도 사이를 씁니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line is-key"><button type="button" class="cn-line__t mono" data-at="242" aria-label="4분 2초로 이동">04:02</button><p>온도가 높으면 같은 시간에 더 많이 뽑힙니다. 쓴맛이 먼저 올라옵니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="275" aria-label="4분 35초로 이동">04:35</button><p>낮으면 덜 뽑혀서 밍밍해집니다. 단맛이 덜 느껴진다는 말도 여기서 나옵니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="320" aria-label="5분 20초로 이동">05:20</button><p>끓인 물을 바로 붓지 말고 30초쯤 두시면 대개 그 범위로 떨어집니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+            </ul>
+
+            <ul class="cn-group" data-group="2" hidden>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="435" aria-label="7분 15초로 이동">07:15</button><p>세 번째는 시간, 정확히는 물과 가루가 붙어 있는 시간입니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line is-key"><button type="button" class="cn-line__t mono" data-at="468" aria-label="7분 48초로 이동">07:48</button><p>분쇄도와 온도가 같아도 시간이 길어지면 결과는 더 쓴 쪽으로 갑니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="510" aria-label="8분 30초로 이동">08:30</button><p>핸드드립이라면 붓는 속도가, 프렌치프레스라면 기다리는 시간이 이 변수입니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="552" aria-label="9분 12초로 이동">09:12</button><p>시간은 가장 재기 쉬운 변수입니다. 그래서 가장 먼저 적어 두시는 편이 좋습니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+            </ul>
+
+            <ul class="cn-group" data-group="3" hidden>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="688" aria-label="11분 28초로 이동">11:28</button><p>마지막으로, 세 가지를 한 번에 바꾸지 마세요.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line is-key"><button type="button" class="cn-line__t mono" data-at="712" aria-label="11분 52초로 이동">11:52</button><p>한 번에 하나만 바꾸고 나머지는 그대로 두어야, 맛이 변한 이유를 알 수 있습니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="750" aria-label="12분 30초로 이동">12:30</button><p>저는 분쇄도를 먼저 맞추고, 그다음 온도, 마지막에 시간을 봅니다.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+              <li class="cn-line"><button type="button" class="cn-line__t mono" data-at="785" aria-label="13분 5초로 이동">13:05</button><p>적어 두지 않으면 지난주에 무엇을 바꿨는지 기억나지 않습니다. 꼭 적어 두세요.</p><button type="button" class="cn-line__q" data-quote>메모에 인용</button></li>
+            </ul>
+          </div>
+
+  
+      </div>
+
+      <div class="cn-demo__col">
+        <div class="cn-pane cn-sum">
+            <p class="cn-pane__t">한국어 요약 <span>요점 4개</span></p>
+            <ul>
+              <li><button type="button" class="cn-sum__item is-on" data-sum="0" data-at="65" aria-pressed="true">
+                <span class="cn-sum__t mono">01:05</span>
+                <span class="cn-sum__b">
+                  <b>분쇄도가 맛의 방향을 정한다</b>
+                  <em>굵게 갈면 물이 빨리 지나가 신맛이 남고, 곱게 갈면 오래 머물러 쓴맛이 올라옵니다.</em>
+                </span>
+              </button></li>
+              <li><button type="button" class="cn-sum__item" data-sum="1" data-at="242" aria-pressed="false">
+                <span class="cn-sum__t mono">04:02</span>
+                <span class="cn-sum__b">
+                  <b>물 온도는 뽑히는 양을 바꾼다</b>
+                  <em>88~94도 사이를 쓰고, 높으면 같은 시간에 더 많이 뽑혀 쓴맛이 먼저 옵니다.</em>
+                </span>
+              </button></li>
+              <li><button type="button" class="cn-sum__item" data-sum="2" data-at="468" aria-pressed="false">
+                <span class="cn-sum__t mono">07:48</span>
+                <span class="cn-sum__b">
+                  <b>붙어 있는 시간이 세 번째 변수</b>
+                  <em>분쇄도와 온도가 같아도 시간이 길어지면 더 쓴 쪽으로 갑니다. 가장 재기 쉬운 변수입니다.</em>
+                </span>
+              </button></li>
+              <li><button type="button" class="cn-sum__item" data-sum="3" data-at="712" aria-pressed="false">
+                <span class="cn-sum__t mono">11:52</span>
+                <span class="cn-sum__b">
+                  <b>한 번에 하나만 바꾼다</b>
+                  <em>나머지를 그대로 두어야 맛이 변한 이유를 알 수 있습니다. 바꾼 것은 적어 둡니다.</em>
+                </span>
+              </button></li>
+            </ul>
+            <p class="cn-sum__foot">요약은 자막을 바탕으로 만듭니다. 시간을 누르면 원문의 그 대목으로 갑니다.</p>
+          </div>
+
+          <div class="cn-pane cn-note">
+            <p class="cn-pane__t">내 메모 <span class="mono" data-cn="count">0</span></p>
+            <div data-cn="notebody" aria-live="polite">
+              <p class="cn-note__empty">요점을 누른 뒤, 원문에서 <b>메모에 인용</b>을 눌러 보세요.<br>시간과 출처가 함께 들어옵니다.</p>
+            </div>
+            <div class="cn-note__foot">
+              <button type="button" class="cn-note__btn cn-note__btn--go" data-cn="copy">AI에 붙여넣기</button>
+              <button type="button" class="cn-note__btn" data-cn="md" aria-pressed="false">Markdown으로 보기</button>
+              <button type="button" class="cn-note__btn" data-cn="clear">메모 비우기</button>
+            </div>
+            <p class="cn-note__hint" data-cn="hint" role="status"></p>
+            <pre class="cn-md mono" data-cn="mdout" hidden></pre>
+          </div>
+      </div>
+      </div>
+    <p class="cn-demo__note">
+      이 체험은 설명을 위해 만든 예시입니다. 실제 큐노트 화면이 아니고, 강의와 자막도 지어낸 것입니다.
+    </p>
+    <noscript>
+      <p class="cn-demo__note">자바스크립트가 꺼져 있어 체험이 동작하지 않습니다. 요약 카드와 첫 장(분쇄도)의 원문은 그대로 읽으실 수 있습니다.</p>
+    </noscript>
+  </div>
+</section>
+
+<!-- 06 기능 ───────────────────────────────── -->
+<section class="sec sec--lab sec--alt" data-dark id="features" aria-labelledby="t-feat">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">06</p>
+      <div>
+        <p class="eyebrow reveal">Features</p>
+        <h2 id="t-feat" class="h-sec reveal" data-split="words">지금 되는 것<br>열한 가지</h2>
+        <p class="sec-head__p reveal" style="--d:80ms">훑고, 확인하고, 넘기는 데 필요한 것들입니다. 준비 중인 것은 준비 중이라고 따로 적었습니다.</p>
+      </div>
+    </div>
+
+    <div class="bento">
+      <article class="bento__item bento__item--w reveal" data-tilt>
+        <p class="bento__k mono">01</p>
+        <h3>영상 옆에 서는 요약</h3>
+        <p>창을 옮기지 않습니다. 보던 화면 옆에 요점이 서고, 요점마다 시간이 적혀 있습니다.</p>
+        <div class="bento__art bento__art--side" aria-hidden="true">
+          <span class="ba-video"><i></i></span>
+          <span class="ba-cards"><u></u><u></u><u></u></span>
+        </div>
+      </article>
+
+      <article class="bento__item bento__item--w reveal" style="--d:60ms" data-tilt>
+        <p class="bento__k mono">02</p>
+        <h3>시간을 누르면 그 장면</h3>
+        <p>찾아 헤매지 않습니다. 요약에서든 원문에서든, 누르면 바로 그 자리입니다.</p>
+        <div class="bento__art bento__art--jump" aria-hidden="true">
+          <span class="ba-chip mono">00:42</span>
+          <span class="ba-chip mono is-on">01:05</span>
+          <span class="ba-chip mono">01:31</span>
+          <span class="ba-arrow"></span>
+          <span class="ba-frame"></span>
+        </div>
+      </article>
+
+      <article class="bento__item reveal" data-tilt>
+        <p class="bento__k mono">03</p>
+        <h3>요점 아래에 근거 원문</h3>
+        <p>요점마다 <b>근거 원문 보기</b>가 달려 있습니다. 펼치면 그 말이 나온 줄이 표시된 채로 열립니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:60ms" data-tilt>
+        <p class="bento__k mono">04</p>
+        <h3>한 자료를 네 가지로</h3>
+        <p>핵심·풀어 읽기·타임라인·스크립트. 훑을 때와 정독할 때 보는 화면이 다릅니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:120ms" data-tilt>
+        <p class="bento__k mono">05</p>
+        <h3>원문 속 문장까지 검색</h3>
+        <p>제목도 메모도 기억 안 날 때가 있습니다. 자막과 PDF 본문을 통째로 뒤져 그 줄을 꺼냅니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:180ms" data-tilt>
+        <p class="bento__k mono">06</p>
+        <h3>영어 강의도 한국어 요점으로</h3>
+        <p>40분짜리 영어 강의에서 봐야 할 5분을 먼저 찾습니다. 전체를 번역해 다시 읽지 않아도 됩니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:240ms" data-tilt>
+        <p class="bento__k mono">07</p>
+        <h3>PDF는 페이지째로</h3>
+        <p>요점에서 누르면 그 내용이 나온 페이지가 열립니다. ‘몇 페이지였더라’가 없어집니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:300ms" data-tilt>
+        <p class="bento__k mono">08</p>
+        <h3>어긋난 자막은 초 단위로</h3>
+        <p>SRT·VTT를 올리거나 붙여넣습니다. 인트로나 광고로 밀린 자막은 초 단위로 맞춥니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:360ms" data-tilt>
+        <p class="bento__k mono">09</p>
+        <h3>쌓여도 찾을 수 있게</h3>
+        <p>폴더로 묶고, 다시 볼 것은 즐겨찾기에 둡니다. 유튜브·PDF·자막·노트로 걸러 보는 것도 됩니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:420ms" data-tilt>
+        <p class="bento__k mono">10</p>
+        <h3>AI가 바로 읽는 형태로</h3>
+        <p>Markdown으로 내보내거나 복사해 쓰시는 AI에 그대로 붙입니다. 인용한 줄에 출처와 시간이
+           붙어 있어, 영상을 보여 주지 않아도 됩니다. 옵시디언·노션에도 그대로 들어갑니다.</p>
+      </article>
+      <article class="bento__item reveal" style="--d:480ms" data-tilt>
+        <p class="bento__k mono">11</p>
+        <h3>계정 없이, 기기에만</h3>
+        <p>가입 화면이 없습니다. 메모와 폴더는 쓰시는 브라우저에 남고, 옮길 때는 JSON 한 파일로
+           내보냈다가 복원합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 쓰는 법 ─────────────────────────────── -->
+<section class="sec sec--lab" data-dark id="how" aria-labelledby="t-how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">07</p>
+      <div>
+        <p class="eyebrow reveal">Guide</p>
+        <h2 id="t-how" class="h-sec reveal" data-split="words">유튜브든, PDF든,<br>자막 파일이든</h2>
+      </div>
+    </div>
+    <div class="cn-read">
+      <div class="cn-read__head">
+        <p class="reveal">들어오는 길은 다르지만 나오는 것은 같습니다 — 시간이 박힌 원문과, 그 원문을 가리키는 메모.</p>
+      </div>
+      <div class="cn-read__body">
+        <h3>유튜브 강의를 볼 때</h3>
+        <p>
+          확장 프로그램을 설치했다면 영상 페이지에서 큐노트를 열면 됩니다. 설치하지 않았거나
+          휴대폰이라면 웹 웹 작업실의 <b>유튜브 링크 붙여넣기</b>에 주소를 넣고 <b>노트 열기</b>를 누르세요.
+          요약 카드가 만들어지고, 요점마다 시간이 붙습니다.
+        </p>
+        <h3>PDF를 읽을 때</h3>
+        <p>
+          작업실에서 <b>PDF 열기</b>로 파일을 올립니다. 페이지 단위로 원문을 들고 있어서,
+          요점에서 누르면 그 내용이 나온 페이지가 열립니다. 논문이나 교재처럼 몇 페이지였는지가
+          중요한 자료에 맞습니다.
+        </p>
+        <h3>자막 파일이 따로 있을 때</h3>
+        <p>
+          SRT나 VTT를 <b>자막 파일</b>로 올리거나, 시간표시가 있는 자막을
+          <b>자막 붙여넣기</b>에 그대로 붙입니다. 영상과 어긋나면
+          <b>영상에 맞춰 자막 시간 이동(초)</b>에 숫자를 넣어 전체를 앞뒤로 밉니다.
+        </p>
+        <h3>어느 길이든, 끝에는 메모가 남습니다</h3>
+        <p>
+          어느 길로 들어왔든, 원문의 한 줄에서 인용을 누르면 시간과 출처가 붙은 채로 메모에
+          들어갑니다. 그 메모는 Markdown으로 꺼내 글의 재료로 쓰거나, 쓰시는 AI에 붙여
+          맥락으로 넘길 수 있습니다. 영상 열 편을 보여 주는 대신 메모 한 장을 건네면 됩니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 설치 ───────────────────────────────── -->
+<section class="sec sec--lab sec--alt" data-dark id="install" aria-labelledby="t-ins">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">08</p>
+      <div>
+        <p class="eyebrow reveal">Install</p>
+        <h2 id="t-ins" class="h-sec reveal" data-split="words">크롬 확장<br>설치 안내</h2>
+        <p class="sec-head__p reveal" style="--d:80ms">
+          확장은 유튜브 화면 옆에 큐노트를 띄웁니다. 데스크톱 크롬용이고, 웹 작업실만 써도
+          유튜브 링크와 PDF로 노트를 만들 수 있습니다. 설치는 영상 옆에서 바로 읽고 싶을 때만
+          하시면 됩니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="ins">
+      <ol class="ins__steps">
+        <li class="reveal">
+          <p class="ins__no mono">01</p>
+          <h3>ZIP을 받아 압축을 풉니다</h3>
+          <p>
+            아래 버튼으로 확장 파일을 내려받고, 파일 탐색기에서 <b>모두 압축 풀기</b>를 선택합니다.
+          </p>
+          <p class="ins__act">
+            <a class="btn btn--onDark btn--magnet" data-cn="zip"
+               href="https://cuenote-workspace.pages.dev/releases/1.7.0-8f85ce9908d0/CueNote-extension.zip">확장 ZIP 내려받기</a>
+            <span class="ins__meta mono">CueNote-extension.zip · 1.7.0</span>
+          </p>
+        </li>
+        <li class="reveal" style="--d:70ms">
+          <p class="ins__no mono">02</p>
+          <h3>크롬에서 개발자 모드를 켭니다</h3>
+          <p>
+            주소창에 <code class="ins__code">chrome://extensions</code> 를 입력해 확장 프로그램 관리
+            화면을 엽니다. 오른쪽 위 <b>개발자 모드</b>를 켜고, <b>압축해제된 항목 로드</b>를 누릅니다.
+          </p>
+        </li>
+        <li class="reveal" style="--d:140ms">
+          <p class="ins__no mono">03</p>
+          <h3>manifest.json 이 보이는 폴더를 고릅니다</h3>
+          <p>
+            압축을 푼 위치에서 <code class="ins__code">manifest.json</code> 이 들어 있는 폴더를
+            선택합니다. 그다음 보던 유튜브 탭을 새로고침하면 영상 옆에 큐노트가 뜹니다.
+          </p>
+        </li>
+      </ol>
+
+      <aside class="ins__side">
+        <div class="ins__card reveal">
+          <h3>업데이트할 때</h3>
+          <p>
+            새 ZIP을 받아 <b>기존 폴더에 덮어쓰고</b>, 확장 관리 화면에서 새로고침을 누르면 됩니다.
+            폴더를 지우고 다시 불러올 필요는 없습니다.
+          </p>
+        </div>
+        <div class="ins__card ins__card--warn reveal" style="--d:70ms">
+          <h3>보관함은 설치 방식마다 따로입니다</h3>
+          <p>
+            스토어판과 직접 설치한 버전은 보관함을 각각 씁니다. 한쪽에서 다른 쪽으로 옮기실 때는
+            먼저 <b>백업·복원</b>으로 JSON 파일을 내보낸 뒤, 새 쪽에서 그 파일을 복원하세요.
+          </p>
+        </div>
+        <p class="ins__note" data-cn="storenote">
+          크롬 웹 스토어 등록은 심사 단계이고, 공개가 확인되면 이 자리에 설치 버튼이 생깁니다.
+          그때까지는 위 방식으로 설치하시면 됩니다.
+        </p>
+        <p class="ins__note" data-cn="storelive" hidden>
+          크롬 웹 스토어에서도 설치하실 수 있습니다.
+        </p>
+        <p class="ins__act">
+          <a class="btn btn--ghostDark btn--magnet cn-store" data-cn="store" hidden href="#">Chrome에 추가</a>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 09 자료 ───────────────────────────────── -->
+<section class="sec sec--lab sec--alt" data-dark id="data" aria-labelledby="t-data">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">09</p>
+      <div>
+        <p class="eyebrow reveal">Data</p>
+        <h2 id="t-data" class="h-sec reveal" data-split="words">나가는 것과<br>남는 것</h2>
+      </div>
+    </div>
+    <div class="cn-read">
+      <div class="cn-read__head">
+        <p class="reveal">‘로컬 저장’이라고만 적으면 요약이 어떻게 만들어지는지가 가려집니다. 그래서 나눠 적습니다.</p>
+      </div>
+      <div class="cn-read__body">
+        <h3>기기에 남는 것</h3>
+        <p>
+          메모, 폴더, 즐겨찾기, 가져온 자막과 자료 목록은 쓰시는 <b>브라우저에 저장</b>됩니다.
+          계정이 없으니 서버에 쌓아 두는 곳도 없습니다. 브라우저 데이터를 지우면 함께 지워지니,
+          오래 둘 메모는 파일로 받아 두세요.
+        </p>
+        <h3>밖으로 나가는 것 — AI 요약을 누를 때</h3>
+        <p>
+          <b>AI 요약을 누르시면</b> 그때 선택한 자료의 원문(자막이나 PDF에서 뽑은 글)이 요약을
+          만들기 위해 <b>Cloudflare AI</b>로 전송됩니다. 개인 메모는 전송되지 않습니다.
+          누르지 않으면 원문도 나가지 않습니다. 사내 문서나 계약서처럼 밖으로 내보내면 안 되는 자료라면
+          AI 요약을 쓰지 않고 원문 확인과 메모 기능만 쓰시는 편이 안전합니다.
+          자세한 것은 <a href="privacy/">개인정보처리방침</a>에 적어 두었습니다.
+        </p>
+        <h3>아직 없는 것 — 기기 간 동기화</h3>
+        <p>
+          노트북에서 만든 메모가 휴대폰에 자동으로 나타나지 않습니다. 각 기기의 브라우저에 따로
+          저장됩니다. 옮기실 때는 Markdown으로 받아 옮기는 방법이 지금은 가장 확실합니다.
+          만들 생각은 있지만, 되기 전까지는 된다고 적지 않겠습니다.
+        </p>
+        <p class="cn-disclaimer">
+          큐노트는 공부와 기록을 돕는 도구입니다. 요약은 기계가 만든 것이라 틀릴 수 있습니다.
+          그래서 결론을 요약에 맡기지 않도록 만들었습니다 — 중요한 대목은 원문에서 직접 확인하세요.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 왜 ─────────────────────────────────── -->
+<section class="sec sec--lab" data-dark id="why" aria-labelledby="t-why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">10</p>
+      <div>
+        <p class="eyebrow reveal">Why</p>
+        <h2 id="t-why" class="h-sec reveal" data-split="words">쓰던 것이 사라져서<br>만들었습니다</h2>
+      </div>
+    </div>
+
+    <blockquote class="pull reveal">
+      <p data-split="words">도구는 사라집니다. 메모는 남아야 합니다.</p>
+    </blockquote>
+
+    <div class="cn-read">
+      <div class="cn-read__head"></div>
+      <div class="cn-read__body">
+        <h3>어느 날 열었더니 동작하지 않았습니다</h3>
+        <p>
+          쓰고 있던 크롬 확장 프로그램이 서비스를 종료했습니다. 대신할 것을 찾아봤지만, 요약은
+          잘해도 <b>그 요약이 어디서 나왔는지로 돌아가는 기능</b>이 있는 것은 드물었습니다.
+          그래서 직접 만들었습니다.
+        </p>
+        <h3>요약은 목적이 아니라 길잡이입니다</h3>
+        <p>
+          기계가 만든 요약은 틀릴 수 있습니다. 그래서 큐노트의 요약 카드는 결론을 대신 내려 주는
+          자리가 아니라, 원문의 어디를 볼지 가리키는 자리입니다. 요점마다 시간이 붙어 있고 한 번
+          누르면 그 장면으로 가는 이유가 그것입니다.
+        </p>
+        <h3>그래서 꺼낼 수 있게 만들었습니다</h3>
+        <p>
+          한 달 뒤에 남아 있어야 하는 것은 자동 요약이 아니라 내가 직접 고른 몇 줄입니다.
+          인용에 시간과 출처를 붙이고 Markdown으로 꺼낼 수 있게 해 둔 것은, 이 도구가 없어져도
+          그 메모는 남게 하려는 것입니다. 같은 일을 한 번 겪었기 때문입니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FAQ ────────────────────────────────── -->
+<section class="sec sec--lab sec--alt" data-dark id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-head__no mono">11</p>
+      <div>
+        <p class="eyebrow reveal">FAQ</p>
+        <h2 id="t-faq" class="h-sec reveal" data-split="words">자주 묻는 질문</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <article class="reveal">
+        <h3>지금 어떻게 쓸 수 있나요?</h3>
+        <p>웹 작업실을 열면 바로 쓰실 수 있습니다. 가입은 없습니다.
+           <span data-cn="storenote">크롬 확장은 작업실에서 ZIP을 받아 직접 설치하는 방식이고,
+           단계는 <a href="#install">설치 안내</a>에 적어 두었습니다.</span><span data-cn="storelive" hidden>크롬
+           웹 스토어에서 ‘Chrome에 추가’를 누르면 설치됩니다.</span></p>
+      </article>
+      <article class="reveal" style="--d:60ms">
+        <h3>요금이 있나요?</h3>
+        <p>무료입니다. 회원가입도 결제도 없습니다.</p>
+      </article>
+      <article class="reveal" style="--d:120ms">
+        <h3>제 메모와 자료는 어디에 저장되나요?</h3>
+        <p>쓰시는 브라우저에 저장됩니다. 메모와 폴더는 기기에 남고 서버로 올라가지 않습니다.
+           다만 AI 요약을 누르시면 그때 선택한 자료의 원문이 요약을 만들기 위해 Cloudflare AI로
+           전송됩니다. 개인 메모는 전송되지 않습니다.</p>
+      </article>
+      <article class="reveal" style="--d:180ms">
+        <h3>노트북과 휴대폰에서 같이 쓸 수 있나요?</h3>
+        <p>기기 간 자동 동기화는 아직 없습니다. 각 기기의 브라우저에 따로 저장됩니다.
+           옮기실 때는 <b>백업·복원</b>을 쓰세요. 노트·원문·메모·폴더·즐겨찾기가 JSON 한 파일로
+           나오고, 다른 기기에서 그 파일을 복원하면 그대로 올라옵니다.</p>
+      </article>
+      <article class="reveal" style="--d:240ms">
+        <h3>휴대폰에서도 되나요?</h3>
+        <p>웹 작업실은 휴대폰 브라우저에서도 열립니다. 확장 프로그램은 데스크톱 크롬용이라,
+           휴대폰에서는 웹 작업실로 쓰시면 됩니다.</p>
+      </article>
+      <article class="reveal" style="--d:300ms">
+        <h3>자막이 영상과 어긋나면 어떻게 하나요?</h3>
+        <p>자막 시간 보정이 있습니다. 가져온 자막 전체를 초 단위로 앞뒤로 밀 수 있어서,
+           광고나 인트로 때문에 밀린 자막을 영상에 맞출 수 있습니다.</p>
+      </article>
+      <article class="reveal" style="--d:330ms">
+        <h3>AI나 에이전트에 넘겨서 쓸 수 있나요?</h3>
+        <p>메모를 Markdown으로 내보내 쓰시는 AI에 붙이시면 됩니다. 인용한 문장에 출처와 시간이
+           함께 들어가므로, 모델이 무엇을 근거로 한 말인지까지 같이 받습니다. API나 MCP 같은
+           자동 연동은 아직 없습니다 — 지금은 내보내서 붙이는 방식입니다.</p>
+      </article>
+      <article class="reveal" style="--d:340ms">
+        <h3>예전에 본 자료인데 제목이 기억 안 나요.</h3>
+        <p>기억나는 단어 하나로 찾으시면 됩니다. 검색 범위를 <b>원문 속 문장</b>으로 두면 제목과
+           메모만이 아니라 자막·PDF 본문까지 뒤져서, 그 말이 나온 줄과 시간을 짚어 줍니다.</p>
+      </article>
+      <article class="reveal" style="--d:350ms">
+        <h3>직접 설치한 쪽과 스토어판은 자료를 같이 쓰나요?</h3>
+        <p>따로 씁니다. 크롬이 둘을 다른 확장으로 보기 때문입니다. 옮기실 때는 쓰던 쪽에서
+           <b>백업·복원</b>으로 JSON을 내보낸 뒤, 새로 설치한 쪽에서 그 파일을 복원하세요.</p>
+      </article>
+      <article class="reveal" style="--d:360ms">
+        <h3>요약이 틀리면요?</h3>
+        <p>기계가 만든 요약이라 틀릴 수 있습니다. 그래서 요점마다 원문으로 돌아가는 길을 함께 둡니다.
+           중요한 내용은 원문에서 확인하시고, 메모에는 원문 문장을 인용해 두세요.</p>
+      </article>
+      <article class="reveal" style="--d:420ms">
+        <h3>왜 만들었나요?</h3>
+        <p>쓰고 있던 크롬 확장 프로그램이 서비스를 종료했습니다. 대신할 것을 찾다가 원문으로
+           되돌아가는 기능이 있는 것이 없어서 직접 만들었고, PENGBASE의 제품으로 계속 고쳐 갑니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 12 마무리 ─────────────────────────────── -->
+<section class="sec cn-end" data-dark aria-labelledby="t-end">
+  <div class="wrap">
+    <h2 id="t-end" class="h-sec reveal" data-split="words">안 본 강의 하나로<br>시작해 보세요.</h2>
+    <p class="cn-end__p reveal" style="--d:80ms">
+      링크 하나를 넣고 요점을 훑는 데 1분이면 됩니다. 끝까지 볼지는 그다음에 정하세요.
+    </p>
+    <div class="cn-cta reveal" style="--d:160ms">
+      <a class="btn btn--onDark btn--magnet"
+         href="https://cuenote-workspace.pages.dev/" target="_blank" rel="noopener">웹 작업실 열기</a>
+      <a class="btn btn--ghostDark btn--magnet cn-store" data-cn="store" hidden href="#">Chrome에 추가</a>
+      <a class="btn btn--ghostDark btn--magnet" href="../">PENGBASE이 하는 다른 일</a>
+    </div>
+    <p class="cn-mobilenote">휴대폰에서는 웹 작업실로 쓰시면 됩니다. 확장 프로그램은 데스크톱 크롬용입니다.</p>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div>
+        <p class="ftr__tag">큐노트는 PENGBASE이 만들고 운영하는 웹 제품입니다.<br>무료로 공개하고 있고, 이 페이지에서 파는 것은 없습니다.</p>
+      </div>
+      <nav class="ftr__nav" aria-label="푸터 메뉴">
+        <a href="https://cuenote-workspace.pages.dev/" target="_blank" rel="noopener">웹 작업실</a>
+        <a href="#demo">체험</a>
+        <a href="#features">기능</a>
+        <a href="#how">쓰는 법</a>
+        <a href="#data">자료는 어디에</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="../">PENGBASE 홈</a>
+        <a href="privacy/">개인정보처리방침</a>
+        <a href="../#say">문의</a>
+      </nav>
+    </div>
+
+    <p class="wordmark" aria-hidden="true"><span>CUENOTE</span></p>
+
+    <div class="ftr__btm">
+      <span>© 2026 PENGBASE. All rights reserved.</span>
+      <span>만든 사람에게 한마디는 <a href="../#say">PENGBASE 홈</a>에서.</span>
+      <span><a href="privacy/">개인정보처리방침</a></span>
+      <span>이 페이지의 체험 화면은 설명을 위해 만든 예시이고, 실제 큐노트 화면이 아닙니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js?v=6a3e5e38"></script>
+<script src="cuenote.js?v=7a6e0764" defer></script>
+<script src="stage.js?v=c6aa85fb" defer></script>
+<script src="../assets/shared/legacy.js?v=e0aed3a0" defer></script>
+</body>
+</html>

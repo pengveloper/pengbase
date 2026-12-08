@@ -2,9 +2,91 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  Permissions-Policy: geolocation=()
   X-Robots-Tag: index, follow
 
 # 주소에 내용 해시를 붙이기 전까지는 짧게 둔다.
 /assets/*
+  Cache-Control: public, max-age=3600
+
+# ── 아래는 oddunit.co.kr 에서 옮겨 온 세 가지 ───────────────────
+# Pages 는 일치하는 규칙을 덮어쓰지 않고 이어붙이고, Permissions-Policy 는
+# 같은 기능이 여러 번 나오면 '처음 것'이 이긴다. 그래서 camera·microphone 은
+# 전역에서 빼고 필요한 경로에서만 연다. 새 경로를 만들면 camera=() 를 같이 적을 것.
+
+/
+  Cache-Control: public, max-age=300
+  Permissions-Policy: camera=(), microphone=()
+
+/assets/shared/*
+  Cache-Control: public, max-age=604800
+
+# ── 렌즈 너머 ────────────────────────────────
+# '카메라로 보기'가 휴대폰 뒤 카메라 화면 위에 안경 화면을 겹친다.
+/glasses/*
+  Permissions-Policy: camera=(self), microphone=()
+
+/glasses/glasses-data.js
+  Cache-Control: public, max-age=604800
+
+/glasses/og.jpg
+  Cache-Control: public, max-age=604800
+
+/glasses/
+  Cache-Control: public, max-age=300
+
+# ── 천장 무드등 ──────────────────────────────
+# '음악 반응' 패턴이 마이크를 쓴다. 이 경로에서만 자기 출처에 허용.
+/light/app/*
+  Permissions-Policy: microphone=(self), camera=()
+
+/light/*
+  Permissions-Policy: camera=(), microphone=()
+
+# 서비스 워커가 오래 캐시되면 앱 업데이트가 막힌다.
+/light/app/sw.js
+  Cache-Control: no-cache
+
+/light/media/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/light/app/icon-512.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/light/app/icon-180.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/light/app/og.png
+  Cache-Control: public, max-age=604800
+
+/light/light.css
+  Cache-Control: public, max-age=604800
+
+/light/
+  Cache-Control: public, max-age=300
+
+# ── 큐노트 소개 ──────────────────────────────
+/cuenote/*
+  Permissions-Policy: camera=(), microphone=()
+
+/cuenote/cuenote.css
+  Cache-Control: public, max-age=604800
+
+/cuenote/stage.css
+  Cache-Control: public, max-age=604800
+
+/cuenote/stage.js
+  Cache-Control: public, max-age=604800
+
+/cuenote/cuenote.js
+  Cache-Control: public, max-age=604800
+
+# 스토어 주소가 생기면 바로 바뀌어야 해서 짧게 둔다.
+/cuenote/config.js
+  Cache-Control: public, max-age=300
+
+/cuenote/
+  Cache-Control: public, max-age=300
+
+/cuenote/privacy/
   Cache-Control: public, max-age=3600

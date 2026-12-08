@@ -1,0 +1,183 @@
+/* 천장 무드등 랜딩 — 토큰은 ../assets/shared/legacy.css 에서 그대로 가져다 씁니다.
+   이 파일에는 랜딩에만 쓰는 것만 둡니다. 제품이 빛이라 본 사이트보다 과감하게 갑니다. */
+
+.lp{ background:var(--c-dark); color:var(--c-dark-text); }
+.lp .sec__head p{ color:var(--c-dark-muted); }
+.lp .eyebrow{ color:var(--c-dark-muted); }
+.lp .eyebrow::before{ background:rgba(255,255,255,.25); }
+
+/* ── 헤더 ───────────────────────────────────── */
+.lp-hdr{ position:fixed; top:0; left:0; right:0; z-index:100; color:var(--c-dark-text);
+  background:linear-gradient(to bottom,rgba(6,7,10,.9),rgba(6,7,10,0)); }
+.lp-hdr__in{ display:flex; align-items:center; gap:var(--s4); height:var(--hdr-h); }
+.lp-hdr .brand{ margin-right:auto; }
+.lp-hdr__cta{ padding:var(--s2) var(--s4); min-height:38px; font-size:var(--t-sm); }
+
+/* ── 히어로 ─────────────────────────────────── */
+.lp-hero{ position:relative; display:flex; align-items:center; min-height:100svh;
+  padding-block:calc(var(--hdr-h) + var(--s8)) var(--s9); overflow:hidden; isolation:isolate; }
+.lp-hero__glow{ position:absolute; inset:-20% -10% auto; height:120%; z-index:-1;
+  background:
+    radial-gradient(42% 38% at 52% 34%,rgba(255,214,160,.5),transparent 70%),
+    radial-gradient(52% 44% at 48% 42%,rgba(255,122,92,.42),transparent 72%),
+    radial-gradient(70% 60% at 50% 52%,rgba(86,54,168,.5),transparent 76%);
+  will-change:transform, opacity; animation:lp-breathe 11s var(--ease-io) infinite; }
+@keyframes lp-breathe{
+  0%,100%{ transform:scale(1) translateY(0); opacity:.92; }
+  50%    { transform:scale(1.07) translateY(-1.5%); opacity:1; } }
+.lp-hero::after{ content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(to bottom,rgba(6,7,10,.34) 0%,rgba(6,7,10,.1) 36%,
+    rgba(6,7,10,.66) 80%,var(--c-dark) 100%); }
+
+.lp-kicker{ display:inline-flex; align-items:center; gap:var(--s3); margin-bottom:var(--s5);
+  padding:5px var(--s4) 5px var(--s3); border-radius:var(--r-pill);
+  border:1px solid rgba(255,255,255,.18); background:rgba(6,7,10,.4);
+  font-size:var(--t-xs); color:var(--c-dark-muted); letter-spacing:.01em;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.lp-kicker::before{ content:""; width:6px; height:6px; border-radius:50%; background:#ffd9a0;
+  box-shadow:0 0 10px rgba(255,217,160,.9); }
+.lp-h1{ font-size:var(--t-display); font-weight:800; letter-spacing:-.052em; line-height:1.02; }
+.lp-h1 em{ font-style:normal;
+  background:linear-gradient(96deg,#ffd9a0 0%,#ff9f6e 46%,#c9a6ff 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+.lp-lead{ margin-top:var(--s6); max-width:46ch; color:rgba(244,245,247,.78);
+  font-size:var(--t-lg); line-height:1.7; }
+.lp-cta{ display:flex; flex-wrap:wrap; gap:var(--s3); margin-top:var(--s7); }
+.lp-tags{ display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s7); }
+.lp-tags li{ padding:5px var(--s4); border-radius:var(--r-pill);
+  border:1px solid rgba(255,255,255,.14); font-size:var(--t-xs); color:var(--c-dark-muted); }
+
+/* ── 구간 ───────────────────────────────────── */
+.lp-sec{ position:relative; padding-block:var(--section-y); }
+.lp-sec--dark{ background:var(--c-dark-2); }
+.lp-sec--surface{ background:#0a0c11; border-block:1px solid var(--c-dark-border); }
+.lp .h-sec{ letter-spacing:-.04em; }
+
+/* ── 화면 ───────────────────────────────────── */
+.lp-shot{ margin:0; }
+.lp-shot img{ width:100%; height:auto; border-radius:var(--r-lg);
+  border:1px solid var(--c-dark-border); background:#000; }
+.lp-shot--light{ margin-top:var(--s8); }
+.lp-shot figcaption{ margin-top:var(--s3); font-size:var(--t-xs); color:var(--c-dark-muted);
+  text-align:center; }
+
+/* ── 기능 ───────────────────────────────────── */
+.lp-feat{ display:grid; gap:var(--s4); }
+@media (min-width:680px){ .lp-feat{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1000px){ .lp-feat{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.lp-feat__item{ display:flex; flex-direction:column; gap:var(--s3); padding:var(--s5);
+  background:var(--c-dark-surface); border:1px solid var(--c-dark-border);
+  border-radius:var(--r-lg); transition:border-color .35s, transform .5s var(--ease); }
+.lp-feat__item:hover{ border-color:var(--p); transform:translateY(-3px); }
+
+/* 카드 여섯 장이 똑같은 회색 상자로 늘어서면 아무것도 기억에 남지 않는다.
+   그래서 각 카드에 색(--p)과, 그 기능이 실제로 하는 일을 그대로 보여 주는
+   작은 그림을 하나씩 둔다. 글만 읽어도 내용은 다 전달되므로 그림은 장식이다.
+   움직이는 값은 transform 과 opacity 뿐이라 폰에서도 싸다. */
+.fg{ position:relative; width:44px; height:44px; flex:0 0 auto; }
+
+/* 해가 수평선 위로 천천히 올라온다 */
+.fg--dawn{ overflow:hidden; }
+.fg--dawn::after{ content:""; position:absolute; left:2px; right:2px; bottom:13px; height:1px;
+  background:rgba(255,255,255,.3); }
+.fg--dawn i{ position:absolute; left:50%; bottom:13px; width:22px; height:22px; margin-left:-11px;
+  border-radius:50%; background:var(--p);
+  animation:fg-dawn 7s var(--ease-io) infinite; }
+@keyframes fg-dawn{
+  0%,100%{ transform:translateY(62%) scale(.72); opacity:.28; }
+  52%,80%{ transform:translateY(-28%) scale(1); opacity:1; } }
+
+/* 소리를 그 자리에서 만들어 낸다 */
+.fg--wave{ display:flex; align-items:center; justify-content:center; gap:3px; }
+.fg--wave i{ width:3px; height:30px; border-radius:2px; background:var(--p);
+  transform:scaleY(.25); animation:fg-wave 1.5s var(--ease-io) infinite; }
+.fg--wave i:nth-child(2){ animation-delay:.16s; }
+.fg--wave i:nth-child(3){ animation-delay:.32s; }
+.fg--wave i:nth-child(4){ animation-delay:.48s; }
+.fg--wave i:nth-child(5){ animation-delay:.64s; }
+@keyframes fg-wave{ 0%,100%{ transform:scaleY(.25); } 50%{ transform:scaleY(1); } }
+
+/* 꺼질 때 툭 꺼지지 않고 서서히 작아진다.
+   테두리는 고정으로 남겨 둔다 — 안이 다 줄어든 순간에도 칸이 비어 보이지 않아야 한다. */
+.fg--fade::after{ content:""; position:absolute; inset:10px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.22); }
+.fg--fade i{ position:absolute; inset:10px; border-radius:50%; background:var(--p);
+  animation:fg-fade 6s var(--ease-io) infinite; }
+@keyframes fg-fade{
+  0%,20%{ transform:scale(1); opacity:.95; } 78%,88%{ transform:scale(.14); opacity:.15; }
+  100%{ transform:scale(1); opacity:.95; } }
+
+/* 화면을 위아래로 쓴다 */
+.fg--swipe::after{ content:""; position:absolute; left:50%; top:8px; bottom:8px; width:1px;
+  margin-left:-1px; background:rgba(255,255,255,.3); }
+.fg--swipe i{ position:absolute; left:50%; top:8px; width:9px; height:9px; margin-left:-5px;
+  border-radius:50%; background:var(--p); animation:fg-swipe 3s var(--ease-io) infinite; }
+@keyframes fg-swipe{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(19px); } }
+
+/* 꺼지지 않고 계속 켜져 있다 */
+.fg--awake i{ position:absolute; inset:13px; border-radius:50%; border:2px solid var(--p); }
+.fg--awake::after{ content:""; position:absolute; inset:13px; border-radius:50%;
+  border:1px solid var(--p); animation:fg-awake 3.4s var(--ease-io) infinite; }
+@keyframes fg-awake{ 0%{ transform:scale(1); opacity:.7; } 70%,100%{ transform:scale(2); opacity:0; } }
+
+/* 저장해 둔 설정을 차례로 불러온다 */
+.fg--preset{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+.fg--preset i{ width:26px; height:5px; border-radius:3px; background:rgba(255,255,255,.2);
+  animation:fg-preset 3.6s steps(1) infinite; }
+.fg--preset i:nth-child(2){ animation-delay:1.2s; }
+.fg--preset i:nth-child(3){ animation-delay:2.4s; }
+@keyframes fg-preset{ 0%,32%{ background:var(--p); } 33%,100%{ background:rgba(255,255,255,.2); } }
+.lp-feat__item h3{ font-size:var(--t-lg); font-weight:700; letter-spacing:-.03em; }
+.lp-feat__item p{ font-size:var(--t-sm); color:var(--c-dark-muted); line-height:1.75; }
+
+/* ── 읽을거리 ───────────────────────────────── */
+.lp-read{ display:grid; gap:var(--s7); }
+@media (min-width:1000px){ .lp-read{ grid-template-columns:minmax(0,340px) minmax(0,1fr);
+  gap:var(--s9); align-items:start; } }
+@media (min-width:1000px){ .lp-read__head{ position:sticky; top:calc(var(--hdr-h) + var(--s7)); } }
+.lp-read__head p{ margin-top:var(--s5); color:var(--c-dark-muted); font-size:var(--t-base);
+  line-height:1.7; }
+.lp-read__body h3{ margin-top:var(--s7); font-size:var(--t-xl); font-weight:700;
+  letter-spacing:-.03em; line-height:1.35; }
+.lp-read__body h3:first-child{ margin-top:0; }
+.lp-read__body p{ margin-top:var(--s4); color:rgba(244,245,247,.72); font-size:var(--t-base);
+  line-height:1.85; max-width:66ch; }
+.lp-read__body b{ color:var(--c-dark-text); font-weight:600; }
+.lp-disclaimer{ margin-top:var(--s8) !important; padding-left:var(--s4);
+  border-left:2px solid var(--c-dark-border); font-size:var(--t-sm) !important;
+  color:var(--c-dark-muted) !important; }
+
+/* ── 자주 묻는 질문 (다크) ──────────────────── */
+.lp .faq{ border-top-color:var(--c-dark-border); }
+.lp .faq article{ border-bottom-color:var(--c-dark-border); }
+.lp .faq p{ color:var(--c-dark-muted); }
+
+/* ── 마무리 ─────────────────────────────────── */
+.lp-end{ text-align:center; }
+.lp-end .h-sec{ max-width:18ch; margin-inline:auto; }
+.lp-end > .wrap > p{ margin-top:var(--s5); color:var(--c-dark-muted); font-size:var(--t-lg); }
+.lp-end .lp-cta{ justify-content:center; }
+
+/* ── 푸터 ───────────────────────────────────── */
+.lp .ftr{ border-top:1px solid var(--c-dark-border); }
+
+/* ── 모션 끄기 / 인쇄 ───────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .lp-hero__glow{ animation:none !important; }
+  .fg i,.fg::after{ animation:none !important; }
+  .fg--dawn i{ transform:translateY(-28%) scale(1) !important; opacity:1 !important; }
+  .fg--wave i{ transform:scaleY(.65) !important; }
+  .fg--swipe i{ transform:translateY(10px) !important; }
+  .fg--awake::after{ opacity:0 !important; }
+  .fg--fade i{ transform:scale(1) !important; opacity:.95 !important; }
+  .fg--preset i:first-child{ background:var(--p) !important; }
+}
+@media print{
+  .lp-hdr,.lp-hero__glow,.lp-cta,.lp-tags,.skip,.fg{ display:none !important; }
+  .lp,.lp-sec,.lp-sec--dark,.lp-sec--surface,.lp-hero{ background:#fff; color:#000; }
+  .lp-hero{ min-height:0; }
+  .lp-hero::after{ display:none; }
+  .lp-h1 em{ -webkit-text-fill-color:#000; color:#000; }
+  .lp-read__body p,.lp-feat__item p,.lp .faq p{ color:#222; }
+  .lp-feat__item{ border:1px solid #ccc; break-inside:avoid; }
+}
