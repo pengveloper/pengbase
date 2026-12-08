@@ -10,8 +10,19 @@
 <link rel="alternate" hreflang="ko" href="https://pengbase.com/privacy/">
 <link rel="alternate" hreflang="en" href="https://pengbase.com/en/privacy/">
 <link rel="icon" href="../../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
-<link rel="preload" href="../../assets/fonts/bagel-sub.woff2?v=808d6833" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=fb550a55">
+<link rel="preload" href="../../assets/fonts/bagel-sub.woff2?v=1d0f3620" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/styles.css?v=e23d4a78">
+<!-- analytics:start (tools/analytics.py 가 넣는다) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JE64W3EYNF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("consent", "default", {ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted"});
+gtag("consent", "default", {analytics_storage: "denied", region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]});
+gtag("js", new Date());
+gtag("config", "G-JE64W3EYNF", {allow_google_signals: false, allow_ad_personalization_signals: false});
+</script>
+<!-- analytics:end -->
 </head>
 <body>
 
@@ -34,20 +45,20 @@
 <main id="main" class="doc">
   <article class="wrap doc__in">
     <h1 class="doc__h">Privacy policy</h1>
-    <p class="doc__meta">Effective 2026-12-08 · version 1.1. The Korean version is the original.</p>
+    <p class="doc__meta">Effective 2026-12-08 · version 1.2 (visit statistics added). The Korean version is the original.</p>
 
     <div class="doc__sum">
       <p>PENGBASE is a personal dev space run by one person. <b>There's no sign-up or login, and we never ask
       for your email or contact details.</b> Board posts are public. The delete key or password you choose is
       stored only as a one-way hash. A few display settings stay in your browser, and the camera and microphone
-      are used only on your device.</p>
+      are used only on your device. We use Google Analytics for visit statistics, never for ads.</p>
     </div>
 
     <section aria-labelledby="h1">
       <h2 id="h1">1. Who runs this and what it covers</h2>
       <p>PENGBASE (pengbase.com) is run by Sangho Jang as an individual. This policy covers the PENGBASE home
       pages in Korean and English, the board (<a href="/en/board/">pengbase.com/en/board</a>, which shares its data with the
-      Korean board), Beyond the Lens, Mood Light, and the Glim site and the glasses apps downloaded from it.
+      Korean board), the project pages and work log, the CueNote intro page, Beyond the Lens, Mood Light, and the Glim site and the glasses apps downloaded from it.
       CueNote has its own policy.</p>
     </section>
 
@@ -62,6 +73,30 @@
       <p>Cloudflare (which serves these pages) and GitHub (which serves the Glim site) keep access logs such as
       time, IP address and browser type for security. Glim's site also loads files from jsDelivr. We only look
       at aggregate numbers like visit counts, never at individuals.</p>
+    </section>
+
+    <section aria-labelledby="h3b">
+      <h2 id="h3b">3-1. Visit statistics — Google Analytics</h2>
+      <p>We use Google Analytics 4 to see which pages get read and where visitors come from, so we know what to fix.
+      It isn't on the admin pages.</p>
+      <table class="doc__tbl">
+        <tbody>
+          <tr><th scope="row">What's collected</th><td>Pages viewed and time spent, actions like link clicks, downloads and scrolling,
+          how you arrived, device and browser type, screen size, language, and approximate location (city level).
+          Your IP address is used only to estimate location and isn't stored in Google Analytics.
+          Board post contents and passwords are never sent.</td></tr>
+          <tr><th scope="row">Cookies</th><td><code>_ga</code> and <code>_ga_*</code> cookies count repeat visits from the same browser.
+          In the EEA, the UK and Switzerland these cookies are off by default.</td></tr>
+          <tr><th scope="row">What we don't do</th><td>Ad storage, ad personalization and Google signals (linking devices to one person)
+          are all turned off. We only look at aggregate numbers.</td></tr>
+          <tr><th scope="row">Who handles it</th><td>Google LLC (United States), under the
+          <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.
+          The data is sent to Google's servers each time a page is viewed and deleted after 14 months.</td></tr>
+          <tr><th scope="row">Opting out</th><td>Block cookies or trackers in your browser, or use the
+          <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>.
+          Every page still works.</td></tr>
+        </tbody>
+      </table>
     </section>
 
     <section aria-labelledby="h4">

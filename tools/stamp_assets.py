@@ -16,6 +16,8 @@ immutable 이라, 같은 이름으로 덮어쓰면 가장자리 캐시와 돌아
 /light/app/ 은 건드리지 않는다. 서비스 워커가 자기 파일 목록을 들고 있다.
 """
 import hashlib, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import analytics  # noqa: E402  방문 통계 태그 (tools/analytics.py)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = [
@@ -84,13 +86,22 @@ def main():
     changed = []
     for html in htmls:
         src = html.read_text(encoding="utf-8")
-        out = src
+        # 방문 통계 태그도 여기서 함께 맞춘다 (tools/analytics.py)
+        out = analytics.ensure(src, html.relative_to(ROOT).as_posix())
         for rel, h in stamps.items():
             name = rel.rsplit("/", 1)[-1]
             # ../assets/app.js, assets/app.js, light.css 등 어떤 형태로 적혀 있든
             # 파일 이름으로 찾아 ?v= 를 새로 붙인다.
             pat = re.compile(r'((?:[\w./-]*)' + re.escape(name) + r')(\?v=[0-9a-f]{8})?(["\'])')
             out = pat.sub(lambda m: m.group(1) + "?v=" + h + m.group(3), out)
+        if out != src:
+            html.write_text(out, encoding="utf-8")
+            changed.append(html.relative_to(ROOT).as_posix())
+
+    # 무드등 앱은 자기 캐시를 쓰므로 해시는 붙이지 않고 통계 태그만 맞춘다
+    for html in ROOT.glob("light/app/*.html"):
+        src = html.read_text(encoding="utf-8")
+        out = analytics.ensure(src, html.relative_to(ROOT).as_posix())
         if out != src:
             html.write_text(out, encoding="utf-8")
             changed.append(html.relative_to(ROOT).as_posix())

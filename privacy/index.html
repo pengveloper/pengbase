@@ -15,8 +15,19 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="../assets/art/head-512.webp?v=1f0abb49">
-<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=808d6833" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/styles.css?v=fb550a55">
+<link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=1d0f3620" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/styles.css?v=e23d4a78">
+<!-- analytics:start (tools/analytics.py 가 넣는다) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JE64W3EYNF"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("consent", "default", {ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted"});
+gtag("consent", "default", {analytics_storage: "denied", region: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]});
+gtag("js", new Date());
+gtag("config", "G-JE64W3EYNF", {allow_google_signals: false, allow_ad_personalization_signals: false});
+</script>
+<!-- analytics:end -->
 </head>
 <body>
 
@@ -38,19 +49,21 @@
 <main id="main" class="doc">
   <article class="wrap doc__in">
     <h1 class="doc__h">개인정보처리방침</h1>
-    <p class="doc__meta">시행일 2026-12-08 · 버전 1.1 (게시판 추가)</p>
+    <p class="doc__meta">시행일 2026-12-08 · 버전 1.2 (방문 통계 추가)</p>
 
     <div class="doc__sum">
       <p>펭베이스는 개인이 혼자 운영하는 개발공간입니다. <b>가입도 로그인도 없고,
       이메일이나 연락처를 받지 않습니다.</b> 게시판에 쓰신 글은 공개로 남고, 지울 때 쓰는
       삭제 키·비밀번호는 알아볼 수 없게 바꿔서만 저장합니다. 화면 설정 몇 가지만 브라우저에
-      저장하고, 카메라와 마이크는 기기 안에서만 씁니다.</p>
+      저장하고, 카메라와 마이크는 기기 안에서만 씁니다. 어떤 페이지가 얼마나 읽히는지 알기 위해
+      Google 애널리틱스로 방문 통계를 냅니다. 광고에는 쓰지 않습니다.</p>
     </div>
 
     <ol class="doc__toc" aria-label="차례">
       <li><a href="#who">누가 운영하고, 어디에 적용되나</a></li>
       <li><a href="#not">받지 않는 것</a></li>
       <li><a href="#log">저절로 남는 것 — 접속 기록</a></li>
+      <li><a href="#stats">방문 통계 — Google 애널리틱스</a></li>
       <li><a href="#device">기기 안에서만 쓰는 것</a></li>
       <li><a href="#glim">Glim 앱과 이음</a></li>
       <li><a href="#board">게시판에 글을 쓸 때</a></li>
@@ -68,6 +81,7 @@
         <li>펭베이스 게시판 <a href="/board/">pengbase.com/board</a> (영문 게시판과 같은 곳에 저장)</li>
         <li>렌즈 너머 — 스마트 안경 화면 미리 보기·스펙 비교 <a href="/glasses/">pengbase.com/glasses</a></li>
         <li>천장 무드등과 설치형 앱 <a href="/light/">pengbase.com/light</a></li>
+        <li>만든 것 소개 페이지 <a href="/p/pengssaem/">pengbase.com/p</a>, 작업 일지 <a href="/changes/">pengbase.com/changes</a>, 큐노트 소개 페이지 <a href="/cuenote/">pengbase.com/cuenote</a></li>
         <li>Glim — 로키드 글래스 앱 소개 사이트와 그 사이트에서 받는 안경 앱</li>
       </ul>
       <p>큐노트처럼 따로 방침이 있는 것은 그 방침이 먼저입니다
@@ -97,6 +111,31 @@
             <td><a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">보기</a></td></tr>
           <tr><th scope="row">jsDelivr</th><td>Glim 소개 사이트가 쓰는 공용 파일 전달</td>
             <td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">보기</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="stats" aria-labelledby="h-stats">
+      <h2 id="h-stats">3-1. 방문 통계 — Google 애널리틱스</h2>
+      <p>어떤 페이지가 읽히고 어디서 들어오는지 알아서 고칠 곳을 고르려고 Google 애널리틱스 4를 씁니다.
+      관리 화면에는 붙이지 않았습니다.</p>
+      <table class="doc__tbl">
+        <tbody>
+          <tr><th scope="row">모이는 것</th><td>본 페이지와 머문 시간, 누른 링크·내려받기·스크롤 같은 행동,
+          들어온 경로, 기기·브라우저 종류, 화면 크기, 언어, 대략의 지역(도시 단위).
+          IP 주소는 지역을 짐작하는 데만 쓰이고 Google 애널리틱스에 저장되지 않습니다.
+          게시판에 쓴 글의 내용이나 비밀번호는 보내지 않습니다.</td></tr>
+          <tr><th scope="row">쿠키</th><td>같은 브라우저의 재방문을 묶어 세기 위해 <code>_ga</code>, <code>_ga_*</code> 쿠키를 둡니다.
+          유럽경제지역·영국·스위스에서는 이 쿠키를 두지 않고 시작합니다.</td></tr>
+          <tr><th scope="row">하지 않는 것</th><td>광고 목적의 저장, 광고 개인화, Google 신호(여러 기기를 한 사람으로 묶기)는 모두 꺼 두었습니다.
+          운영자는 개인을 알아보려 하지 않고 묶음 통계로만 봅니다.</td></tr>
+          <tr><th scope="row">맡는 곳</th><td>Google LLC (미국). 이 통계 자료는 Google 의 서버로 보내져
+          <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>에 따라 다뤄집니다.</td></tr>
+          <tr><th scope="row">국외 이전</th><td>이전받는 자 Google LLC (미국) · 항목: 위 '모이는 것' · 시기와 방법: 페이지를 볼 때마다 인터넷으로 ·
+          목적: 방문 통계 · 보관: 14개월이 지나면 지워집니다. 이전을 원하지 않으시면 아래 방법으로 끄실 수 있습니다.</td></tr>
+          <tr><th scope="row">끄는 법</th><td>브라우저에서 쿠키나 추적을 막거나,
+          <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noopener">Google 애널리틱스 차단 부가기능</a>을 쓰세요.
+          꺼도 모든 페이지를 그대로 쓸 수 있습니다.</td></tr>
         </tbody>
       </table>
     </section>

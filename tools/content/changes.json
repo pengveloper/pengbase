@@ -2,6 +2,18 @@
  "_": "작업 일지. 위가 최신. tools/build_changes.py 가 /changes/, /en/changes/, feed.xml, en/feed.xml 과 첫 화면의 최근 일지를 굽는다.",
  "items": [
   {
+   "id": "2026-12-08-stats",
+   "date": "2026-12-08",
+   "ko": {
+    "title": "방문 통계를 붙였습니다",
+    "body": "어떤 페이지가 읽히고 어디서 들어오는지 보려고 Google 애널리틱스를 붙였습니다. 광고용 저장과 여러 기기 묶기는 꺼 두었고, 유럽에서는 쿠키 없이 시작합니다. 개인정보처리방침에 무엇이 모이고 어떻게 끄는지 적었습니다."
+   },
+   "en": {
+    "title": "Visit statistics are on",
+    "body": "Google Analytics now shows which pages get read and where visitors come from. Ad storage and cross-device linking are off, and in Europe it starts without cookies. The privacy policy explains what's collected and how to opt out."
+   }
+  },
+  {
    "id": "2026-12-08-post-fish",
    "date": "2026-12-08",
    "ko": {

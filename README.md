@@ -31,6 +31,7 @@ tools/build_changes.py        일지 페이지·RSS·첫 화면의 최근 일지
 tools/build_notfound.py       길을 잃었을 때 페이지(404.html, en/404.html). build_projects.py 가 같이 부른다
 db/migrations/                이미 있는 D1 에 한 번만 돌리는 변경
 assets/shots/                 소개 페이지의 실제 화면 사진
+tools/analytics.py            방문 통계(GA4) 태그. stamp_assets.py 가 모든 페이지에 넣는다(관리 화면 빼고)
 tools/stamp_assets.py         자산 주소에 내용 해시를 붙인다
 tools/subset_display_font.py  제목 글꼴을 쓰는 글자만 남겨 굽는다
 tools/fonts/                  제목 글꼴 원본과 라이선스(OFL)
