@@ -2,35 +2,33 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PENGBASE — 펭귄 좋아하는 개발자의 기지</title>
 <meta name="description" content="혼자 만드는 것들을 열어 두는 기지입니다. 손대는 중인 것, 만들어 둔 것, 다음에 만들 것. 가입도 로그인도 없이 그냥 써 보시고 아쉬운 점을 알려 주세요.">
-<meta name="theme-color" content="#f4f8fb">
+<meta name="theme-color" content="#14264a">
 <link rel="canonical" href="https://pengbase.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pengbase.com/">
 <meta property="og:title" content="PENGBASE — 펭귄 좋아하는 개발자의 기지">
 <meta property="og:description" content="혼자 만드는 것들을 열어 두는 기지입니다. 가입도 로그인도 없습니다.">
-<meta property="og:image" content="https://pengbase.com/assets/art/base.webp?v=337dbb21">
+<meta property="og:image" content="https://pengbase.com/assets/art/sky-base.webp?v=28167ed6">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/art/head-180.webp?v=78cb05e3" type="image/webp">
 <link rel="apple-touch-icon" href="assets/art/head-512.webp?v=1f0abb49">
-<link rel="stylesheet" href="assets/styles.css?v=685227e6">
+<link rel="preload" href="assets/fonts/bagel-sub.woff2?v=4766293f" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css?v=6703ee4b">
 <script>document.documentElement.className += " js";</script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="top">
+<header class="top" data-top>
   <div class="wrap top__in">
     <a class="mark" href="/" aria-label="PENGBASE 홈">
       <img class="mark__ico" src="assets/art/head-180.webp?v=78cb05e3" width="34" height="34" alt="" aria-hidden="true">
-      <span class="mark__w">
-        <b class="mark__en">PENGBASE</b>
-        <span class="mark__ko">펭베이스</span>
-      </span>
+      <span class="mark__w f-display">PENGBASE</span>
     </a>
     <nav class="nav" aria-label="구역">
       <a href="#now">지금</a>
@@ -43,45 +41,61 @@
 
 <main id="main">
 
-  <section class="hero">
-    <div class="wrap hero__in">
-      <picture class="hero__art">
-        <source media="(max-width:879px)" srcset="assets/art/base-sm.webp?v=ea04d84e">
-        <img src="assets/art/base.webp?v=337dbb21" width="1344" height="752" alt="" aria-hidden="true" fetchpriority="high">
+  <!-- 첫 화면: 극야의 기지. 하늘·오로라·눈은 꾸밈이고, 글은 그림 없이도 읽힌다. -->
+  <section class="sky" aria-labelledby="t-hero" data-sky>
+    <div class="sky__layer sky__art" data-depth="-0.6" aria-hidden="true">
+      <picture>
+        <source media="(max-width:760px)" srcset="assets/art/sky-base-sm.webp?v=86fd1b78">
+        <img src="assets/art/sky-base.webp?v=28167ed6" width="2400" height="1028" alt="" fetchpriority="high">
       </picture>
+    </div>
+    <div class="sky__layer sky__aurora" data-depth="1" aria-hidden="true">
+      <span class="ribbon ribbon--a"></span>
+      <span class="ribbon ribbon--b"></span>
+      <span class="ribbon ribbon--c"></span>
+    </div>
+    <div class="sky__stars" aria-hidden="true"></div>
+    <canvas class="sky__snow" data-snow aria-hidden="true"></canvas>
+    <div class="sky__veil" aria-hidden="true"></div>
 
-      <div class="hero__txt">
-        <p class="eyebrow">혼자 만듭니다 · 가입도 로그인도 없습니다</p>
-        <h1 class="hero__h">펭귄 좋아하는<br>개발자의 기지</h1>
-        <p class="hero__p">
-          여기는 <b>만드는 과정을 열어 두는 곳</b>입니다. 손대고 있는 것, 이미 만들어 둔 것,
-          다음에 만들 것이 전부 적혀 있습니다. 그냥 들어와서 써 보시고, 아쉬운 데가 있으면
-          알려 주세요. 그게 다음 줄이 됩니다.
-        </p>
-        <div class="hero__cta">
-          <a class="btn btn--go" href="#made">만든 것 보러 가기</a>
-          <a class="btn" href="#say">아쉬운 점 알려주기</a>
-        </div>
+    <div class="wrap sky__txt">
+      <h1 class="sky__h" id="t-hero">
+        <span class="wm f-display" data-wm>PENGBASE</span>
+        <span class="sky__sub f-display">펭귄 좋아하는 개발자의 기지</span>
+      </h1>
+      <p class="sky__p">
+        만드는 과정을 열어 두는 곳입니다. 손대고 있는 것, 이미 만들어 둔 것, 다음에 만들 것이
+        전부 적혀 있습니다. 가입 없이 그냥 써 보시고, 아쉬운 데가 있으면 알려 주세요.
+        그게 다음 줄이 됩니다.
+      </p>
+      <div class="sky__cta">
+        <a class="btn btn--glow" href="#made">기지 둘러보기</a>
+        <a class="btn btn--ghost" href="#say">아쉬운 점 알려주기</a>
       </div>
     </div>
+
+    <a class="sky__down" href="#now" aria-label="아래로 내려가기"><span aria-hidden="true"></span></a>
   </section>
 
-  <section class="sec" id="now" aria-labelledby="t-now">
+  <!-- 지금 어디까지: 기지 상황판 -->
+  <section class="sec sec--board" id="now" aria-labelledby="t-now">
     <div class="wrap">
-      <h2 class="sec__h" id="t-now">지금 어디까지</h2>
-      <p class="sec__p">숨기지 않고 적습니다. 멈춘 것도 멈췄다고 적습니다.</p>
+      <div class="head">
+        <h2 class="head__h f-display" id="t-now">지금 어디까지</h2>
+        <p class="head__p">숨기지 않고 적습니다. 멈춘 것도 멈췄다고 적습니다.</p>
+      </div>
 
-      <div class="lanes">
+      <div class="board">
         <section class="lane lane--on" aria-labelledby="l1">
-          <h3 class="lane__h" id="l1"><span class="dot"></span>손대는 중</h3>
+          <h3 class="lane__h" id="l1"><span class="lamp" aria-hidden="true"></span>손대는 중</h3>
           <ul class="lane__l">
-            <li><b>PENGBASE</b> — 지금 이 기지를 짓는 중입니다</li>
-            <li><b>Glim</b> — 로키드 글래스에서 보고 묻는 앱</li>
-            <li><b>펭쌤</b> — 주제를 더 넣고 영어판을 다듬는 중</li>
+            <li><b>PENGBASE</b> 지금 이 기지를 다시 칠하는 중입니다</li>
+            <li><b>Glim</b> 로키드 글래스에서 보고 묻는 앱</li>
+            <li><b>펭쌤</b> 주제를 더 넣고 영어판을 다듬는 중</li>
           </ul>
         </section>
         <section class="lane lane--next" aria-labelledby="l2">
-          <h3 class="lane__h" id="l2"><span class="dot"></span>다음 차례</h3>
+          <h3 class="lane__h" id="l2"><span class="lamp" aria-hidden="true"></span>다음 차례</h3>
           <ul class="lane__l">
             <li>여기서 바로 한마디 쓰는 자리</li>
             <li>바뀐 것을 모아 보는 자리</li>
@@ -89,7 +103,7 @@
           </ul>
         </section>
         <section class="lane lane--idea" aria-labelledby="l3">
-          <h3 class="lane__h" id="l3"><span class="dot"></span>생각만 해둔 것</h3>
+          <h3 class="lane__h" id="l3"><span class="lamp" aria-hidden="true"></span>생각만 해둔 것</h3>
           <ul class="lane__l">
             <li>만든 것들을 한 계정으로 묶기</li>
             <li>주마다 한 통씩 보내는 작업 소식</li>
@@ -100,133 +114,165 @@
     </div>
   </section>
 
-  <section class="sec sec--tint" id="made" aria-labelledby="t-made">
+  <!-- 만든 것들: 눈밭 위 기지 지도. 자바스크립트가 없으면 카드 목록으로 읽힌다. -->
+  <section class="sec sec--map" id="made" aria-labelledby="t-made">
     <div class="wrap">
-      <h2 class="sec__h" id="t-made">만들어 둔 것들</h2>
-      <p class="sec__p">전부 지금 돌아갑니다. 가입 없이 바로 열립니다.</p>
+      <div class="head">
+        <h2 class="head__h f-display" id="t-made">만들어 둔 것들</h2>
+        <p class="head__p">전부 지금 돌아갑니다. 가입 없이 바로 열립니다. 건물을 눌러 들어가 보세요.</p>
+      </div>
+    </div>
 
-      <ul class="cards">
-        <li class="card" style="--c:120,190,255">
-          <h3 class="card__h">펭쌤</h3>
-          <p class="card__p">매일 아침 한 통씩, 30일이면 한 과목. 주제를 골라 받습니다. 무료입니다.</p>
-          <a class="card__a" href="https://pengssaem.oddunit.co.kr/" rel="noopener">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:255,150,180">
-          <h3 class="card__h">펭집</h3>
-          <p class="card__p">질문 다섯 개로 내 펭귄 유형을 찾고, 친구에게 보냅니다.</p>
-          <a class="card__a" href="https://pengzip.com/" rel="noopener">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:90,220,180">
-          <h3 class="card__h">Wavrel</h3>
-          <p class="card__p">ESP32 감지 펌웨어를 한 화면에서 시험합니다. 보드가 보낸 값을 곧바로 봅니다.</p>
-          <a class="card__a" href="https://wavrel.com/" rel="noopener">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:130,200,255">
-          <h3 class="card__h">큐노트</h3>
-          <p class="card__p">영상과 PDF에서 요점을 뽑고, 그 요점의 근거 원문으로 바로 되돌아갑니다.</p>
-          <a class="card__a" href="/cuenote/">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:140,235,160">
-          <h3 class="card__h">Glim</h3>
-          <p class="card__p">로키드 글래스에서 쓰는 앱 묶음. 고개를 들면 필요한 게 보입니다.</p>
-          <a class="card__a" href="https://glim.oddunit.co.kr/" rel="noopener">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:175,160,255">
-          <h3 class="card__h">렌즈 너머</h3>
-          <p class="card__p">스마트 안경 열일곱 모델의 화면을 같은 장면 위에 겹쳐 봅니다.</p>
-          <a class="card__a" href="/glasses/">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:255,195,120">
-          <h3 class="card__h">천장 무드등</h3>
-          <p class="card__p">폰을 천장 보게 눕혀 두고 쓰는 조명. 패턴 열한 가지와 일출 알람.</p>
-          <a class="card__a" href="/light/">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-        <li class="card" style="--c:255,170,140">
-          <h3 class="card__h">Seoul Survivor</h3>
-          <p class="card__p">한국에서 살아남기. 브라우저에서 바로 하는 게임입니다.</p>
-          <a class="card__a" href="https://seoul-survivor.pages.dev/" rel="noopener">열어 보기 <span aria-hidden="true">↗</span></a>
-        </li>
-      </ul>
+    <div class="map" data-map>
+      <div class="map__field">
+        <svg class="map__trail" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M95 175 C 200 120, 260 90, 330 110 S 480 170, 560 150 S 720 90, 820 120 S 900 260, 760 330 S 520 360, 430 380 S 230 330, 170 420 S 260 560, 420 560 S 700 560, 880 520" />
+        </svg>
+        <ul class="spots" role="list">
+          <li class="spot" style="--x:4%;--y:6%;--w:15%;--c:113,214,247" data-spot>
+            <a class="spot__pin" href="https://pengssaem.oddunit.co.kr/" rel="noopener">
+              <img class="spot__img" src="assets/art/spot-pengssaem.webp?v=c91cba6c" width="380" height="392" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">펭쌤</span>
+            </a>
+            <p class="spot__desc">매일 아침 한 통씩, 30일이면 한 과목. 주제를 골라 받습니다. 무료입니다.</p>
+          </li>
+          <li class="spot" style="--x:26%;--y:0%;--w:15%;--c:247,191,208" data-spot>
+            <a class="spot__pin" href="https://pengzip.com/" rel="noopener">
+              <img class="spot__img" src="assets/art/spot-pengzip.webp?v=6ee3ea1d" width="380" height="413" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">펭집</span>
+            </a>
+            <p class="spot__desc">질문 다섯 개로 내 펭귄 유형을 찾고, 친구에게 보냅니다.</p>
+          </li>
+          <li class="spot" style="--x:49%;--y:-6%;--w:13%;--c:95,227,180" data-spot>
+            <a class="spot__pin" href="https://wavrel.com/" rel="noopener">
+              <img class="spot__img" src="assets/art/spot-wavrel.webp?v=4d4b0a17" width="380" height="577" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">Wavrel</span>
+            </a>
+            <p class="spot__desc">ESP32 감지 펌웨어를 한 화면에서 시험합니다. 보드가 보낸 값을 곧바로 봅니다.</p>
+          </li>
+          <li class="spot" style="--x:72%;--y:2%;--w:15%;--c:113,214,247" data-spot>
+            <a class="spot__pin" href="/cuenote/">
+              <img class="spot__img" src="assets/art/spot-cuenote.webp?v=a2769da8" width="380" height="381" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">큐노트</span>
+            </a>
+            <p class="spot__desc">영상과 PDF에서 요점을 뽑고, 그 요점의 근거 원문으로 바로 되돌아갑니다.</p>
+          </li>
+          <li class="spot" style="--x:10%;--y:52%;--w:14%;--c:140,235,160" data-spot>
+            <a class="spot__pin" href="https://glim.oddunit.co.kr/" rel="noopener">
+              <img class="spot__img" src="assets/art/spot-glim.webp?v=1d6f1712" width="380" height="447" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">Glim</span>
+            </a>
+            <p class="spot__desc">로키드 글래스에서 쓰는 앱 묶음. 고개를 들면 필요한 게 보입니다.</p>
+          </li>
+          <li class="spot" style="--x:33%;--y:44%;--w:13%;--c:190,170,255" data-spot>
+            <a class="spot__pin" href="/glasses/">
+              <img class="spot__img" src="assets/art/spot-glasses.webp?v=a55b7f29" width="380" height="507" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">렌즈 너머</span>
+            </a>
+            <p class="spot__desc">스마트 안경 열일곱 모델의 화면을 같은 장면 위에 겹쳐 봅니다.</p>
+          </li>
+          <li class="spot" style="--x:55%;--y:38%;--w:12%;--c:242,165,65" data-spot>
+            <a class="spot__pin" href="/light/">
+              <img class="spot__img" src="assets/art/spot-light.webp?v=6501bb3f" width="380" height="579" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">천장 무드등</span>
+            </a>
+            <p class="spot__desc">폰을 천장 보게 눕혀 두고 쓰는 조명. 패턴 열한 가지와 일출 알람.</p>
+          </li>
+          <li class="spot" style="--x:76%;--y:48%;--w:14%;--c:255,170,140" data-spot>
+            <a class="spot__pin" href="https://seoul-survivor.pages.dev/" rel="noopener">
+              <img class="spot__img" src="assets/art/spot-seoul.webp?v=81308edc" width="380" height="464" alt="" loading="lazy" decoding="async">
+              <span class="spot__name f-display">Seoul Survivor</span>
+            </a>
+            <p class="spot__desc">한국에서 살아남기. 브라우저에서 바로 하는 게임입니다.</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 넓은 화면에서 고른 건물을 크게 보여 주는 자리. 스크립트가 채운다. -->
+      <aside class="map__panel" data-panel aria-live="polite" hidden>
+        <p class="panel__name f-display" data-panel-name></p>
+        <p class="panel__desc" data-panel-desc></p>
+        <a class="btn btn--ink" data-panel-go href="#">들어가 보기</a>
+      </aside>
     </div>
   </section>
 
-  <section class="sec" id="log" aria-labelledby="t-log">
-    <div class="wrap logz-wrap">
-      <div class="logz-head">
-        <div>
-          <h2 class="sec__h" id="t-log">작업 일지</h2>
-          <p class="sec__p">무엇을 고쳤고 무엇이 안 됐는지 적습니다. 잘된 것만 적으면 일지가 아닙니다.</p>
-        </div>
+  <!-- 작업 일지: 발자국이 따라 찍힌다 -->
+  <section class="sec sec--log" id="log" aria-labelledby="t-log">
+    <div class="wrap log">
+      <div class="head head--side">
         <img class="peng peng--log" src="assets/art/peng-log.webp?v=10b8da4a" width="440" height="660"
              loading="lazy" decoding="async" alt="" aria-hidden="true">
+        <div>
+          <h2 class="head__h f-display" id="t-log">작업 일지</h2>
+          <p class="head__p">무엇을 고쳤고 무엇이 안 됐는지 적습니다. 잘된 것만 적으면 일지가 아닙니다.</p>
+        </div>
       </div>
 
-      <ol class="logs">
-        <li class="logz">
-          <time class="logz__d" datetime="2026-12-08">12월 8일</time>
-          <div class="logz__b">
-            <h3 class="logz__h">렌즈 너머·무드등·큐노트가 이사 왔습니다</h3>
-            <p>세 서비스가 다른 주소에 흩어져 있어서 이 기지 안으로 옮겼습니다. 복사가
-            아니라 이사라, 옛 주소로 들어오셔도 그대로 따라옵니다. 옮기는 순서를 잘못
-            잡아서 한동안 옛 주소가 없는 곳을 가리켰습니다. 목적지를 먼저 세우고 길을
-            돌렸어야 했습니다.</p>
-          </div>
+      <ol class="steps">
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">12월 8일</time>
+          <h3 class="step__h">기지를 새로 칠했습니다</h3>
+          <p>밤하늘에 오로라가 흐르고 눈이 내리게 했고, 만든 것들은 눈밭 위 작은 건물로
+          다시 그렸습니다. 건물마다 불이 켜지면 들어갈 수 있습니다. 움직임을 줄여 둔
+          기기에서는 전부 멈춰 있습니다.</p>
         </li>
-        <li class="logz">
-          <time class="logz__d" datetime="2026-12-08">12월 8일</time>
-          <div class="logz__b">
-            <h3 class="logz__h">기지에 펭귄들이 들어왔습니다</h3>
-            <p>글자만 있던 화면에 그림을 넣었습니다. 쓰던 펭귄을 그대로 쓰면 다른 서비스와
-            똑같아 보여서, 같은 아이를 옷만 바꿔 다시 그렸습니다. 헤드폰에 머그, 헤드랜턴에
-            작업조끼. 이글루와 오로라는 새로 그렸습니다.</p>
-          </div>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">12월 8일</time>
+          <h3 class="step__h">렌즈 너머·무드등·큐노트가 이사 왔습니다</h3>
+          <p>세 서비스가 다른 주소에 흩어져 있어서 이 기지 안으로 옮겼습니다. 복사가
+          아니라 이사라, 옛 주소로 들어오셔도 그대로 따라옵니다. 옮기는 순서를 잘못
+          잡아서 한동안 옛 주소가 없는 곳을 가리켰습니다. 목적지를 먼저 세우고 길을
+          돌렸어야 했습니다.</p>
         </li>
-        <li class="logz">
-          <time class="logz__d" datetime="2026-12-08">12월 8일</time>
-          <div class="logz__b">
-            <h3 class="logz__h">기지를 세웠습니다</h3>
-            <p>만든 것들이 여기저기 흩어져 있어서 한곳에 모았습니다. 이름 정하는 데 제일
-            오래 걸렸습니다. 후보를 상표 검색까지 돌려 가며 네 번 갈아엎었고, 도메인을 산
-            날 바로 올렸습니다.</p>
-          </div>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">12월 8일</time>
+          <h3 class="step__h">기지에 펭귄들이 들어왔습니다</h3>
+          <p>글자만 있던 화면에 그림을 넣었습니다. 쓰던 펭귄을 그대로 쓰면 다른 서비스와
+          똑같아 보여서, 같은 아이를 옷만 바꿔 다시 그렸습니다. 헤드폰에 머그, 헤드랜턴에
+          작업조끼. 이글루와 오로라는 새로 그렸습니다.</p>
         </li>
-        <li class="logz">
-          <time class="logz__d" datetime="2026-12-07">12월 7일</time>
-          <div class="logz__b">
-            <h3 class="logz__h">캐시 때문에 옛 파일이 1년 남을 뻔했습니다</h3>
-            <p>이미지 주소를 그대로 두고 파일만 덮어썼더니, 서버는 새 파일을 들고 있는데
-            방문자는 옛 파일을 보고 있었습니다. 주소에 내용 해시를 붙여 막았습니다.</p>
-          </div>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-08">12월 8일</time>
+          <h3 class="step__h">기지를 세웠습니다</h3>
+          <p>만든 것들이 여기저기 흩어져 있어서 한곳에 모았습니다. 이름 정하는 데 제일
+          오래 걸렸습니다. 후보를 상표 검색까지 돌려 가며 네 번 갈아엎었고, 도메인을 산
+          날 바로 올렸습니다.</p>
+        </li>
+        <li class="step">
+          <time class="step__d" datetime="2026-12-07">12월 7일</time>
+          <h3 class="step__h">캐시 때문에 옛 파일이 1년 남을 뻔했습니다</h3>
+          <p>이미지 주소를 그대로 두고 파일만 덮어썼더니, 서버는 새 파일을 들고 있는데
+          방문자는 옛 파일을 보고 있었습니다. 주소에 내용 해시를 붙여 막았습니다.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="sec sec--tint" id="say" aria-labelledby="t-say">
-    <div class="wrap">
-      <div class="logz-head">
-        <div>
-          <h2 class="sec__h" id="t-say">한마디 남기기</h2>
-          <p class="sec__p">
-            써 보다가 막힌 데, 있었으면 하는 것, 그냥 하고 싶은 말 전부 환영입니다.
-            <b>가입은 없습니다.</b> 지금은 아래 두 길로 받고 있고, 여기서 바로 쓰는 자리는 만드는 중입니다.
-          </p>
-        </div>
-        <img class="peng peng--log" src="assets/art/peng-say.webp?v=70955287" width="440" height="632"
-             loading="lazy" decoding="async" alt="" aria-hidden="true">
+  <!-- 한마디 -->
+  <section class="sec sec--say" id="say" aria-labelledby="t-say">
+    <div class="wrap say">
+      <div class="say__peng" aria-hidden="true">
+        <p class="bubble f-display">한 줄이면 충분해요</p>
+        <img class="peng peng--say" src="assets/art/peng-say.webp?v=70955287" width="440" height="632"
+             loading="lazy" decoding="async" alt="">
       </div>
-
-      <div class="ways">
-        <a class="way" href="https://github.com/pengveloper/pengbase/issues/new" rel="noopener">
-          <h3 class="way__h">GitHub에 남기기</h3>
-          <p class="way__p">계정이 있으시면 여기가 제일 빠릅니다. 공개로 남고, 고치면 그 자리에 닫힌 표시가 붙습니다.</p>
-          <span class="way__go">이슈 열기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="way" href="mailto:jason.jang.ko@gmail.com?subject=PENGBASE%EC%97%90%20%ED%95%9C%EB%A7%88%EB%94%94">
-          <h3 class="way__h">메일로 보내기</h3>
-          <p class="way__p">계정 만들기 싫으시면 이쪽으로. 짧아도 됩니다. 한 줄이면 충분합니다.</p>
-          <span class="way__go">메일 쓰기 <span aria-hidden="true">↗</span></span>
-        </a>
+      <div class="say__body">
+        <h2 class="head__h f-display" id="t-say">한마디 남기기</h2>
+        <p class="head__p">
+          써 보다가 막힌 데, 있었으면 하는 것, 그냥 하고 싶은 말 전부 환영입니다.
+          <b>가입은 없습니다.</b> 지금은 아래 두 길로 받고 있고, 여기서 바로 쓰는 자리는 만드는 중입니다.
+        </p>
+        <div class="ways">
+          <a class="way" href="https://github.com/pengveloper/pengbase/issues/new" rel="noopener">
+            <span class="way__h f-display">GitHub에 남기기</span>
+            <span class="way__p">계정이 있으시면 여기가 제일 빠릅니다. 공개로 남고, 고치면 그 자리에 닫힌 표시가 붙습니다.</span>
+          </a>
+          <a class="way" href="mailto:jason.jang.ko@gmail.com?subject=PENGBASE%EC%97%90%20%ED%95%9C%EB%A7%88%EB%94%94">
+            <span class="way__h f-display">메일로 보내기</span>
+            <span class="way__p">계정 만들기 싫으시면 이쪽으로. 짧아도 됩니다. 한 줄이면 충분합니다.</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -237,18 +283,16 @@
   <div class="wrap foot__in">
     <img class="foot__ico" src="assets/art/head-180.webp?v=78cb05e3" width="44" height="44" loading="lazy" alt="" aria-hidden="true">
     <div>
-      <p class="foot__p"><b>PENGBASE</b> · 펭베이스 — 혼자 만드는 것들을 열어 두는 기지입니다.</p>
+      <p class="foot__p"><b class="f-display">PENGBASE</b> 펭베이스. 혼자 만드는 것들을 열어 두는 기지입니다.</p>
       <p class="foot__meta">
         <a href="https://github.com/pengveloper" rel="noopener">GitHub</a>
-        <span aria-hidden="true">·</span>
         <a href="mailto:jason.jang.ko@gmail.com">메일</a>
-        <span aria-hidden="true">·</span>
         <a href="/privacy/">개인정보처리방침</a>
       </p>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js?v=e515ef59" defer></script>
+<script src="assets/app.js?v=46584359" defer></script>
 </body>
 </html>

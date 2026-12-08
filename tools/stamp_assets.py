@@ -25,7 +25,12 @@ ASSETS = [
     "cuenote/cuenote.css", "cuenote/cuenote.js",
     "cuenote/stage.css", "cuenote/stage.js", "cuenote/config.js",
     "glasses/glasses-data.js",
+    "assets/fonts/bagel-sub.woff2",
 ]
+# CSS 안에서 부르는 파일. CSS 의 해시를 재기 전에 먼저 찍어야 CSS 주소도 따라 바뀐다.
+CSS_REFS = {
+    "assets/styles.css": ["assets/fonts/bagel-sub.woff2"],
+}
 # 이 폴더 안의 파일은 전부 찍는다. 새 이미지를 넣어도 목록을 고칠 일이 없다.
 MEDIA_DIRS = ["assets/art", "light/media"]
 
@@ -41,6 +46,23 @@ def main():
         if folder.is_dir():
             targets += sorted(f.relative_to(ROOT).as_posix()
                               for f in folder.iterdir() if f.is_file())
+
+    for css, refs in CSS_REFS.items():
+        cf = ROOT / css
+        if not cf.is_file():
+            continue
+        src = cf.read_text(encoding="utf-8"); out = src
+        for ref in refs:
+            rf = ROOT / ref
+            if not rf.is_file():
+                print(f"건너뜀 (없음): {ref}"); continue
+            name = ref.rsplit("/", 1)[-1]
+            h = digest(rf)
+            pat = re.compile(r'((?:[\w./-]*)' + re.escape(name) + r')(\?v=[0-9a-f]{8})?(["\')])')
+            out = pat.sub(lambda m: m.group(1) + "?v=" + h + m.group(3), out)
+        if out != src:
+            cf.write_text(out, encoding="utf-8")
+            print(f"CSS 안 주소를 고침: {css}")
 
     stamps = {}
     for rel in targets:

@@ -10,13 +10,22 @@
 Cloudflare Pages 가 `main` 을 그대로 내보냅니다.
 
 ```
-index.html          한 장짜리 본문
-assets/styles.css   모든 스타일
-assets/app.js       떠오름과 현재 구역 표시. 없어도 페이지는 읽힌다
-_headers            Cloudflare Pages 응답 헤더
+index.html                    한 장짜리 본문 — 첫 화면 / 지금 어디까지 / 기지 지도 / 작업 일지 / 한마디
+privacy/                      개인정보처리방침
+assets/styles.css             모든 스타일
+assets/app.js                 첫 화면(글자·눈·시차), 기지 지도, 머리말. 없어도 페이지는 읽힌다
+assets/art/                   펭귄과 건물 그림
+assets/fonts/bagel-sub.woff2  제목 글꼴(쓰는 글자만 남긴 것)
+tools/stamp_assets.py         자산 주소에 내용 해시를 붙인다
+tools/subset_display_font.py  제목 글꼴을 쓰는 글자만 남겨 굽는다
+tools/fonts/                  제목 글꼴 원본과 라이선스(OFL)
+tools/hooks/                  커밋 검사 훅 (CONTRIBUTING.md)
+_headers                      Cloudflare Pages 응답 헤더
 ```
 
 ## 손볼 때
+
+- 제목 글을 고쳤으면 `python3 tools/subset_display_font.py`, 그다음 `python3 tools/stamp_assets.py`.
 
 - 자바스크립트가 꺼져 있어도 본문이 전부 읽혀야 한다.
 - 움직임을 줄인 사람에게는 애니메이션이 멈춰야 한다 (`prefers-reduced-motion`).
