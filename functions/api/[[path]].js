@@ -38,7 +38,8 @@ const LIMIT = {
   title: [2, 80], body: [2, 4000], comment: [1, 1000], nickname: [0, 20], password: [4, 64]
 };
 const THROTTLE = { post: [3, 600], comment: [10, 600], delete: [20, 600] }; // [횟수, 초]
-const DEFAULT_TEAM = "";
+const DEFAULT_SITEKEY = "0x4AAAAAAGlphPvG7wZAJBpx"; // Turnstile 사이트 키 (공개 값)
+const DEFAULT_TEAM = "round-rain-6aef.cloudflareaccess.com"; // Zero Trust 팀 도메인 (공개 값)
 const DEFAULT_AUD = "";
 const DEFAULT_ADMIN = "jason.jang.ko@gmail.com";
 
@@ -270,7 +271,7 @@ export async function onRequest(context) {
   }
 
   if (path === "/api/config" && m === "GET") {
-    return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || (isLocal(request) ? "1x00000000000000000000AA" : "") });
+    return json({ ok: true, turnstile: isLocal(request) ? "1x00000000000000000000AA" : (env.TURNSTILE_SITEKEY || DEFAULT_SITEKEY) });
   }
   if (!db) return fail(503, "no_db", "게시판을 준비하는 중입니다.");
 
