@@ -1,0 +1,10 @@
+# 펭베이스 — Cloudflare Pages 는 일치하는 규칙들을 이어붙인다.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+  X-Robots-Tag: index, follow
+
+# 주소에 내용 해시를 붙이기 전까지는 짧게 둔다.
+/assets/*
+  Cache-Control: public, max-age=3600
