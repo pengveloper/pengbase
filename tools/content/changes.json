@@ -2,6 +2,18 @@
  "_": "작업 일지. 위가 최신. tools/build_changes.py 가 /changes/, /en/changes/, feed.xml, en/feed.xml 과 첫 화면의 최근 일지를 굽는다.",
  "items": [
   {
+   "id": "2026-12-09-games-spot",
+   "date": "2026-12-09",
+   "ko": {
+    "title": "지도의 오락실이 게임 전체로 바뀌었습니다",
+    "body": "오락실 건물이 이제 Seoul Survivor 하나가 아니라 펭베이스 게임 전체를 가리킵니다. 바로 할 수 있는 Seoul Survivor와 만들고 있는 PENG DIVE, 달실극장을 한 번에 봅니다. 옛 Seoul Survivor 소개 주소는 새 게임 소개로 넘어갑니다."
+   },
+   "en": {
+    "title": "The arcade on the map now means all games",
+    "body": "The arcade building no longer points to Seoul Survivor alone but to all of PENGBASE Games: Seoul Survivor, which you can play now, plus PENG DIVE and Dalsil Theatre in the works. The old Seoul Survivor page now forwards to the new one."
+   }
+  },
+  {
    "id": "2026-12-09-games",
    "date": "2026-12-09",
    "ko": {

@@ -7,7 +7,7 @@
 
   var KINDS = { wish: "아쉬운 점", idea: "아이디어", bug: "버그 제보", chat: "그냥 한마디" };
   var SERVICES = { pengbase: "펭베이스", pengssaem: "펭쌤", pengzip: "펭집", wavrel: "Wavrel", cuenote: "큐노트",
-    glim: "Glim", glasses: "렌즈 너머", light: "천장 무드등", seoul: "Seoul Survivor", etc: "기타" };
+    glim: "Glim", glasses: "렌즈 너머", light: "천장 무드등", seoul: "게임", etc: "기타" };
   var STATUS = { "": "상태 없음", seen: "확인함", doing: "만드는 중", done: "해결됨" };
 
   var $ = function (s, el) { return (el || document).querySelector(s); };

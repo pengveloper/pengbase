@@ -11,7 +11,7 @@
     ko: {
       kinds: { wish: "아쉬운 점", idea: "아이디어", bug: "버그 제보", chat: "그냥 한마디" },
       services: { pengbase: "펭베이스", pengssaem: "펭쌤", pengzip: "펭집", wavrel: "Wavrel", cuenote: "큐노트",
-        glim: "Glim", glasses: "렌즈 너머", light: "천장 무드등", seoul: "Seoul Survivor", etc: "기타" },
+        glim: "Glim", glasses: "렌즈 너머", light: "천장 무드등", seoul: "게임", etc: "기타" },
       status: { seen: "확인함", doing: "만드는 중", done: "해결됨" },
       anon: "익명 펭귄", admin: "운영자", pinned: "고정", comments: "댓글",
       empty: "아직 글이 없습니다. 첫 글을 남겨 주세요.", emptyFilter: "조건에 맞는 글이 없습니다.",
@@ -32,7 +32,7 @@
     en: {
       kinds: { wish: "Wish", idea: "Idea", bug: "Bug report", chat: "Just saying" },
       services: { pengbase: "PENGBASE", pengssaem: "Pengssaem", pengzip: "Pengzip", wavrel: "Wavrel", cuenote: "CueNote",
-        glim: "Glim", glasses: "Beyond the Lens", light: "Ceiling Light", seoul: "Seoul Survivor", etc: "Other" },
+        glim: "Glim", glasses: "Beyond the Lens", light: "Ceiling Light", seoul: "Games", etc: "Other" },
       status: { seen: "Seen", doing: "In progress", done: "Done" },
       anon: "Anonymous penguin", admin: "Maintainer", pinned: "Pinned", comments: "comments",
       empty: "No posts yet. Be the first to leave one.", emptyFilter: "No posts match these filters.",
