@@ -3,22 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PENGBASE — a penguin-loving developer's base</title>
-<meta name="description" content="A base where one developer builds things in the open. What's in progress, what's done, what's next. No sign-up, no login. Just try things and tell me what could be better.">
+<title>PENGBASE — a penguin-loving developer's base (펭베이스)</title>
+<meta name="description" content="PENGBASE (펭베이스) is one penguin-loving developer's personal dev space: web tools, games and apps like Pengssaem, Pengzip, Beyond the Lens and Seoul Survivor. No sign-up — try them and leave feedback.">
 <meta name="theme-color" content="#14264a">
 <link rel="canonical" href="https://pengbase.com/en/">
 <link rel="alternate" hreflang="ko" href="https://pengbase.com/">
 <link rel="alternate" hreflang="en" href="https://pengbase.com/en/">
 <link rel="alternate" type="application/rss+xml" title="PENGBASE work log" href="/en/feed.xml">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PENGBASE">
 <meta property="og:url" content="https://pengbase.com/en/">
 <meta property="og:title" content="PENGBASE — a penguin-loving developer's base">
 <meta property="og:description" content="A base where one developer builds things in the open. No sign-up, no login.">
 <meta property="og:image" content="https://pengbase.com/assets/art/sky-base.webp?v=28167ed6">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/art/head-180.webp?v=78cb05e3" type="image/webp">
-<link rel="apple-touch-icon" href="../assets/art/head-512.webp?v=1f0abb49">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://pengbase.com/#site",
+   "url": "https://pengbase.com/en/",
+   "name": "PENGBASE",
+   "alternateName": [
+    "펭베이스",
+    "Pengbase",
+    "pengbase.com"
+   ],
+   "inLanguage": "en",
+   "description": "PENGBASE (펭베이스) is a personal dev space where one penguin-loving developer opens up the web tools, games and apps they build, to try without signing up and leave feedback.",
+   "publisher": {
+    "@id": "https://pengbase.com/#base"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://pengbase.com/#base",
+   "name": "PENGBASE",
+   "alternateName": "펭베이스",
+   "url": "https://pengbase.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pengbase.com/assets/icons/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "jason.jang.ko@gmail.com"
+  },
+  {
+   "@type": "ItemList",
+   "name": "PENGBASE projects",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://pengbase.com/en/p/pengssaem/",
+     "name": "Pengssaem"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://pengbase.com/en/p/pengzip/",
+     "name": "Pengzip"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://pengbase.com/en/p/wavrel/",
+     "name": "Wavrel"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://pengbase.com/en/p/cuenote/",
+     "name": "CueNote"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://pengbase.com/en/p/glim/",
+     "name": "Glim"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://pengbase.com/en/p/glasses/",
+     "name": "Beyond the Lens"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "url": "https://pengbase.com/en/p/light/",
+     "name": "Ceiling Light"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "url": "https://pengbase.com/en/p/seoul/",
+     "name": "Seoul Survivor"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preload" href="../assets/fonts/bagel-sub.woff2?v=1d0f3620" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css?v=14395e42">
 <script>document.documentElement.className += " js";</script>
@@ -80,7 +175,7 @@ gtag("config", "G-JE64W3EYNF", {allow_google_signals: false, allow_ad_personaliz
         <span class="sky__sub f-display">A penguin-loving developer's base</span>
       </h1>
       <p class="sky__p">
-        Everything here is built in the open. What I'm working on, what's already done and what comes
+        PENGBASE is where one developer builds web tools, games and apps, in the open. What I'm working on, what's already done and what comes
         next are all written down. Try anything without signing up, and if something falls short,
         tell me. That becomes the next line.
       </p>

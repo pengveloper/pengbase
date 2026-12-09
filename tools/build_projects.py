@@ -151,8 +151,11 @@ def page(p, lang, prev, nxt):
 <meta property="og:image" content="{SITE}{og}">
 <meta property="og:locale" content="{t["locale"]}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/art/head-180.webp" type="image/webp">
-<link rel="apple-touch-icon" href="/assets/art/head-512.webp">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bagel-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css">
 <script>document.documentElement.className += " js";</script>

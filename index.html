@@ -3,22 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PENGBASE — 펭귄 좋아하는 개발자의 기지</title>
-<meta name="description" content="혼자 만드는 것들을 열어 두는 기지입니다. 손대는 중인 것, 만들어 둔 것, 다음에 만들 것. 가입도 로그인도 없이 그냥 써 보시고 아쉬운 점을 알려 주세요.">
+<title>PENGBASE 펭베이스 — 펭귄 좋아하는 개발자의 기지</title>
+<meta name="description" content="펭베이스(PENGBASE)는 펭귄 좋아하는 개발자 한 명이 만든 웹 도구·게임·앱을 모아 둔 개인 개발 공간입니다. 펭쌤, 펭집, 렌즈 너머, Seoul Survivor 등을 가입 없이 써 보고 의견을 남겨 주세요.">
 <meta name="theme-color" content="#14264a">
 <link rel="canonical" href="https://pengbase.com/">
 <link rel="alternate" hreflang="ko" href="https://pengbase.com/">
 <link rel="alternate" hreflang="en" href="https://pengbase.com/en/">
 <link rel="alternate" type="application/rss+xml" title="PENGBASE 작업 일지" href="/feed.xml">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PENGBASE">
 <meta property="og:url" content="https://pengbase.com/">
 <meta property="og:title" content="PENGBASE — 펭귄 좋아하는 개발자의 기지">
 <meta property="og:description" content="혼자 만드는 것들을 열어 두는 기지입니다. 가입도 로그인도 없습니다.">
 <meta property="og:image" content="https://pengbase.com/assets/art/sky-base.webp?v=28167ed6">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/art/head-180.webp?v=78cb05e3" type="image/webp">
-<link rel="apple-touch-icon" href="assets/art/head-512.webp?v=1f0abb49">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/icons/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://pengbase.com/#site",
+   "url": "https://pengbase.com/",
+   "name": "PENGBASE",
+   "alternateName": [
+    "펭베이스",
+    "Pengbase",
+    "pengbase.com"
+   ],
+   "inLanguage": "ko-KR",
+   "description": "펭베이스(PENGBASE)는 펭귄을 좋아하는 개발자 한 명이 직접 만든 웹 도구·게임·앱을 모아 두고, 가입 없이 써 보고 의견을 남길 수 있게 열어 둔 개인 개발 공간입니다.",
+   "publisher": {
+    "@id": "https://pengbase.com/#base"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://pengbase.com/#base",
+   "name": "PENGBASE",
+   "alternateName": "펭베이스",
+   "url": "https://pengbase.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://pengbase.com/assets/icons/favicon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "email": "jason.jang.ko@gmail.com"
+  },
+  {
+   "@type": "ItemList",
+   "name": "펭베이스 프로젝트",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://pengbase.com/p/pengssaem/",
+     "name": "펭쌤"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://pengbase.com/p/pengzip/",
+     "name": "펭집"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://pengbase.com/p/wavrel/",
+     "name": "Wavrel"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://pengbase.com/p/cuenote/",
+     "name": "큐노트"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://pengbase.com/p/glim/",
+     "name": "Glim"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://pengbase.com/p/glasses/",
+     "name": "렌즈 너머"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "url": "https://pengbase.com/p/light/",
+     "name": "천장 무드등"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "url": "https://pengbase.com/p/seoul/",
+     "name": "Seoul Survivor"
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preload" href="assets/fonts/bagel-sub.woff2?v=1d0f3620" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css?v=14395e42">
 <script>document.documentElement.className += " js";</script>
@@ -80,7 +175,7 @@ gtag("config", "G-JE64W3EYNF", {allow_google_signals: false, allow_ad_personaliz
         <span class="sky__sub f-display">펭귄 좋아하는 개발자의 기지</span>
       </h1>
       <p class="sky__p">
-        만드는 과정을 열어 두는 곳입니다. 손대고 있는 것, 이미 만들어 둔 것, 다음에 만들 것이
+        펭베이스는 개발자 한 명이 웹 도구와 게임, 앱을 만들고 그 과정을 열어 두는 곳입니다. 손대고 있는 것, 이미 만들어 둔 것, 다음에 만들 것이
         전부 적혀 있습니다. 가입 없이 그냥 써 보시고, 아쉬운 데가 있으면 알려 주세요.
         그게 다음 줄이 됩니다.
       </p>

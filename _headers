@@ -147,3 +147,10 @@
 
 /cuenote/privacy/
   Cache-Control: public, max-age=3600
+
+# ── 검색 결과 아이콘 ─────────────────────────
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
