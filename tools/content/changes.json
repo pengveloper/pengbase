@@ -2,6 +2,18 @@
  "_": "작업 일지. 위가 최신. tools/build_changes.py 가 /changes/, /en/changes/, feed.xml, en/feed.xml 과 첫 화면의 최근 일지를 굽는다.",
  "items": [
   {
+   "id": "2026-12-09-games",
+   "date": "2026-12-09",
+   "ko": {
+    "title": "게임 기지와 이어졌습니다",
+    "body": "게임은 펭베이스 게임(games.pengbase.com)에 따로 모아 둡니다. Seoul Survivor 소개와 모든 페이지 꼬리말에서 바로 넘어갈 수 있고, 다음 게임 PENG DIVE도 그곳에서 먼저 소식을 전합니다."
+   },
+   "en": {
+    "title": "Linked up with the games base",
+    "body": "Games now live at PENGBASE Games (games.pengbase.com). The Seoul Survivor page and every footer link there, and news about the next game, PENG DIVE, will show up there first."
+   }
+  },
+  {
    "id": "2026-12-08-stats",
    "date": "2026-12-08",
    "ko": {

@@ -116,6 +116,9 @@ def page(p, lang, prev, nxt):
         <span class="pn__n f-display">{e(q[lang]["name"])}</span>
       </a>'''
 
+    ex = p.get("extra", {}).get(lang)
+    extra_html = (f'\n        <p class="ph__more"><a href="{e(ex[1])}" rel="noopener" target="_blank">{e(ex[0])}'
+                  f'<span class="sr-only"> ({t["ext"]})</span></a></p>') if ex else ""
     title = t["title"].format(name=c["name"])
     abs_url = url if ext else SITE + url
     ld = json.dumps({
@@ -188,7 +191,7 @@ def page(p, lang, prev, nxt):
         <div class="ph__go">
           <a class="btn btn--glow" href="{e(url)}"{rel}>{e(c["go"])}{ext_sr}</a>
           <a class="btn btn--ghost" href="{board}">{t["say"]}</a>
-        </div>
+        </div>{extra_html}
       </div>
       <div class="ph__art">
         <img class="ph__img" src="/assets/art/spot-{slug}.webp" width="{p["art"]["w"]}" height="{p["art"]["h"]}" alt="" style="view-transition-name:spot-{slug}" fetchpriority="high">
@@ -264,6 +267,7 @@ def page(p, lang, prev, nxt):
       <p class="foot__meta">
         <a href="mailto:jason.jang.ko@gmail.com">{t["mail"]}</a>
         <a href="{t["privacy"]}">{t["priv"]}</a>
+        <a href="https://games.pengbase.com/">{"게임" if lang == "ko" else "Games"}</a>
         <a href="{other_path}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a>
       </p>
     </div>

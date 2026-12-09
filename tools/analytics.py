@@ -17,6 +17,10 @@ import re
 
 MEASUREMENT_ID = "G-JE64W3EYNF"
 
+# 애드센스 게시자 ID. 지금은 소유 확인 표식(meta)과 /ads.txt 에만 쓴다.
+# 광고 스크립트는 사이트 심사가 끝난 뒤에 넣는다. 펭집(pengzip.com)과 같은 계정이다.
+ADSENSE_PUB = "pub-1338373584238738"
+
 # 동의 기본값을 꺼 둘 지역 (ISO 3166-1)
 STRICT_REGIONS = [
     "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT",
@@ -27,6 +31,7 @@ START = "<!-- analytics:start (tools/analytics.py 가 넣는다) -->"
 END = "<!-- analytics:end -->"
 
 SNIPPET = f"""{START}
+<meta name="google-adsense-account" content="ca-{ADSENSE_PUB}">
 <script async src="https://www.googletagmanager.com/gtag/js?id={MEASUREMENT_ID}"></script>
 <script>
 window.dataLayer = window.dataLayer || [];

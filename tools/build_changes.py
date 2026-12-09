@@ -155,6 +155,7 @@ def page(items, lang):
         <a href="mailto:jason.jang.ko@gmail.com">{t["mail"]}</a>
         <a href="{t["privacy"]}">{t["priv"]}</a>
         <a href="{t["feed"]}">RSS</a>
+        <a href="https://games.pengbase.com/">{"게임" if lang == "ko" else "Games"}</a>
         <a href="{t["other_page"]}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a>
       </p>
     </div>

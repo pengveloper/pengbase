@@ -706,7 +706,8 @@
         ],
         "notes": [
           "무료 데모는 첫 90일까지입니다. 정식판은 스팀과 모바일로 낼 예정입니다.",
-          "외국인 눈으로 본 한국 생활 코미디라 농담 수위가 조금 있습니다. 15세 이용가 정도로 만들었습니다."
+          "외국인 눈으로 본 한국 생활 코미디라 농담 수위가 조금 있습니다. 15세 이용가 정도로 만들었습니다.",
+          "다음 게임으로 펭귄이 바다 깊이 잠수하는 PENG DIVE를 만들고 있습니다. 게임은 펭베이스 게임에 모아 둡니다."
         ],
         "shots": [
           "시작 화면.",
@@ -747,7 +748,8 @@
         ],
         "notes": [
           "The free demo covers your first 90 days. The full game is planned for Steam and mobile.",
-          "It's a comedy about Korea through a foreigner's eyes, with some cheeky jokes. Aimed at roughly ages 15 and up."
+          "It's a comedy about Korea through a foreigner's eyes, with some cheeky jokes. Aimed at roughly ages 15 and up.",
+          "Next up is PENG DIVE, where a penguin dives deeper with every run. All games live at PENGBASE Games."
         ],
         "shots": [
           "The start screen.",
@@ -756,7 +758,17 @@
           "The start screen on a wide display."
         ]
       },
-      "category": "GameApplication"
+      "category": "GameApplication",
+      "extra": {
+        "ko": [
+          "펭베이스 게임에서 다른 게임도 보기",
+          "https://games.pengbase.com/"
+        ],
+        "en": [
+          "More games at PENGBASE Games",
+          "https://games.pengbase.com/"
+        ]
+      }
     }
   ]
 }
