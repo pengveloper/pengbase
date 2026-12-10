@@ -31,7 +31,7 @@
  *   TURNSTILE_SITEKEY   Turnstile 사이트 키 (공개)
  *   ACCESS_TEAM_DOMAIN  예: pengbase.cloudflareaccess.com
  *   ACCESS_AUD          Access 앱의 AUD 태그
- *   ADMIN_EMAIL         관리자 메일 (기본 jason.jang.ko@gmail.com)
+ *   ADMIN_EMAIL         관리자 메일. 쉼표로 여러 개 (기본 pengbase.team@gmail.com)
  *   DEV_ADMIN           로컬 시험에서만 "1". localhost 가 아니면 무시한다.
  *   DEV_TURNSTILE       로컬 시험에서만 "pass". localhost 가 아니면 무시한다.
  */
@@ -49,7 +49,7 @@ const LANES = ["doing", "next", "idea", "done"];
 const DEFAULT_SITEKEY = "0x4AAAAAAGlphPvG7wZAJBpx"; // Turnstile 사이트 키 (공개 값)
 const DEFAULT_TEAM = "round-rain-6aef.cloudflareaccess.com"; // Zero Trust 팀 도메인 (공개 값)
 const DEFAULT_AUD = "";
-const DEFAULT_ADMIN = "jason.jang.ko@gmail.com";
+const DEFAULT_ADMIN = "pengbase.team@gmail.com";
 
 /* ── 응답 도우미 ───────────────────────────────────────────── */
 const json = (data, status = 200, extra = {}) =>
@@ -201,7 +201,7 @@ async function adminEmail(env, request) {
   if (env.DEV_ADMIN === "1" && isLocal(request)) return "dev@localhost";
   const team = env.ACCESS_TEAM_DOMAIN || DEFAULT_TEAM;
   const aud = env.ACCESS_AUD || DEFAULT_AUD;
-  const want = (env.ADMIN_EMAIL || DEFAULT_ADMIN).toLowerCase();
+  const want = (env.ADMIN_EMAIL || DEFAULT_ADMIN).toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
   if (!team || !aud) return null;
   const token = request.headers.get("cf-access-jwt-assertion");
   if (!token) return null;
@@ -230,7 +230,7 @@ async function adminEmail(env, request) {
   if (typeof payload.exp !== "number" || payload.exp < t) return null;
   if (payload.iss !== `https://${team}`) return null;
   const email = String(payload.email || "").toLowerCase();
-  return email && email === want ? email : null;
+  return email && want.includes(email) ? email : null;
 }
 
 /* ── 모양 갖추기 ───────────────────────────────────────────── */

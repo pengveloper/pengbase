@@ -8,7 +8,7 @@
 ```sh
 git config core.hooksPath tools/hooks
 git config user.name  pengveloper
-git config user.email jason.jang.ko@gmail.com
+git config user.email pengbase.team@gmail.com
 ```
 
 ## 넣지 않는 것
