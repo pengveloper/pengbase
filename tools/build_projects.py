@@ -268,7 +268,7 @@ def page(p, lang, prev, nxt):
     <div>
       <p class="foot__p"><b class="f-display">PENGBASE</b> {t["foot"]}</p>
       <p class="foot__meta">
-        <a href="mailto:jason.jang.ko@gmail.com">{t["mail"]}</a>
+        <a href="mailto:pengbase.team@gmail.com">{t["mail"]}</a>
         <a href="{t["privacy"]}">{t["priv"]}</a>
         <a href="https://games.pengbase.com/">{"게임" if lang == "ko" else "Games"}</a>
         <a href="{other_path}" hreflang="{t["other"]}" lang="{t["other"]}">{t["other_label"]}</a>
