@@ -358,6 +358,11 @@
     setTimeout(function () { cform.querySelector('[name="title"]').focus(); }, 30);
   }
   function closeComposer() { composer.close ? composer.close() : composer.removeAttribute("open"); }
+  (function () {
+    var fab = document.querySelector("[data-fab]"), band = document.querySelector(".band");
+    if (!fab || !band || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { fab.hidden = es[0].isIntersecting; }).observe(band);
+  })();
   [].forEach.call(document.querySelectorAll("[data-write]"), function (b) {
     b.addEventListener("click", function (e) { e.preventDefault(); openComposer(); });
   });
